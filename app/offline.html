@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline - SRCA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Libre Baskerville', serif;
+            background-color: #f5f1e6;
+            color: #4a3f35;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        
+        .dark {
+            background-color: #2d2621;
+            color: #ece5d8;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 0.25rem;
+            padding: 2rem;
+            text-align: center;
+            max-width: 28rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .dark .container {
+            background: #3a322c;
+        }
+        
+        .icon {
+            width: 3rem;
+            height: 3rem;
+            margin: 0 auto 1.5rem;
+            opacity: 0.6;
+        }
+        
+        h1 {
+            font-size: 1.875rem;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        p {
+            color: #7d6b56;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+        
+        .dark p {
+            color: #c5bcac;
+        }
+        
+        ul {
+            text-align: left;
+            background: #ece5d8;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            margin: 1.5rem 0;
+            line-height: 1.8;
+        }
+        
+        .dark ul {
+            background: #4a4039;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-direction: column;
+            margin-top: 2rem;
+        }
+        
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.25rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Libre Baskerville', serif;
+        }
+        
+        .btn-primary {
+            background-color: #a67c52;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #8d6e4c;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: #a67c52;
+            border: 1px solid #a67c52;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #a67c52;
+            color: white;
+        }
+        
+        .dark .btn-secondary {
+            color: #c0a080;
+            border-color: #c0a080;
+        }
+        
+        .dark .btn-secondary:hover {
+            background-color: #c0a080;
+            color: #2d2621;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c3.31-3.31 8.69-3.31 12 0l2-2C13.86 7.86 6.14 7.86 5 13z"/>
+        </svg>
+
+        <h1>You're Offline</h1>
+        <p>It looks like you've lost your internet connection. Some features may be limited.</p>
+
+        <ul>
+            <li>View cached pages and data</li>
+            <li>Access previously loaded dashboards</li>
+            <li>View your offline profile</li>
+        </ul>
+
+        <div class="actions">
+            <button class="btn-primary" onclick="location.reload()">Retry Connection</button>
+            <button class="btn-secondary" onclick="goHome()">Go Home</button>
+        </div>
+    </div>
+
+    <script>
+        function goHome() {
+            window.location.href = '/';
+        }
+        
+        window.addEventListener('online', function() {
+            window.location.href = '/';
+        });
+    </script>
+</body>
+</html>
