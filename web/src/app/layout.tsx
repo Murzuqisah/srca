@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { OfflineIndicator } from "@/components/offline-indicator";
+import { PWAInit } from "@/components/pwa-init";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,6 +45,8 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <PWAInit />
+          <OfflineIndicator />
           {children}
         </ThemeProvider>
       </body>

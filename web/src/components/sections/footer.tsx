@@ -1,66 +1,89 @@
 'use client';
 
 import Link from 'next/link';
+import { Globe, Phone, Mail, MapPin } from 'lucide-react';
 
 export function Footer() {
   return (
-    <>
-      {/* EYEBROW: Footer Section */}
-      <footer className="relative border-t border-white/10 glass-nav px-4 sm:px-6 lg:px-8 py-16">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-4 gap-8 mb-12">
-            <div>
-              <h4 className="font-bold text-2xl mb-4 bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
-                SRCA
-              </h4>
-              <p className="text-muted-foreground leading-relaxed">
-                AI-powered connectivity mapping for rural Africa. Bridging the digital divide with intelligent insights.
-              </p>
+    <footer className="bg-earth-darkGreen/40 border-t border-earth-cream/10 py-8 sm:py-12 px-3 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
+          {/* Brand */}
+          <div className="sm:col-span-2 lg:col-span-1">
+            <div className="flex items-center space-x-2 mb-3 sm:mb-4">
+              <Globe className="w-6 h-6 sm:w-8 sm:h-8 text-earth-gold" />
+              <span className="text-lg sm:text-xl font-bold text-earth-cream">SRCA</span>
             </div>
-            <div>
-              <h4 className="font-semibold mb-6 text-white">Product</h4>
-              <ul className="space-y-3 text-gray-300">
-                <li><Link href="#features" className="hover:text-blue-400 transition-colors">Features</Link></li>
-                <li><Link href="#pricing" className="hover:text-blue-400 transition-colors">Pricing</Link></li>
-                <li><Link href="#about" className="hover:text-blue-400 transition-colors">About</Link></li>
-                <li><Link href="/contact" className="hover:text-blue-400 transition-colors">Contact</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-6 text-white">Resources</h4>
-              <ul className="space-y-3 text-gray-300">
-                <li><Link href="/blog" className="hover:text-blue-400 transition-colors">Blog</Link></li>
-                <li><Link href="/faq" className="hover:text-blue-400 transition-colors">FAQ</Link></li>
-                <li><Link href="/docs" className="hover:text-blue-400 transition-colors">Documentation</Link></li>
-                <li><Link href="/support" className="hover:text-blue-400 transition-colors">Support</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-6 text-white">Legal</h4>
-              <ul className="space-y-3 text-gray-300">
-                <li><Link href="/privacy" className="hover:text-blue-400 transition-colors">Privacy Policy</Link></li>
-                <li><Link href="/terms" className="hover:text-blue-400 transition-colors">Terms of Service</Link></li>
-                <li><Link href="/cookies" className="hover:text-blue-400 transition-colors">Cookie Policy</Link></li>
-                <li><Link href="/security" className="hover:text-blue-400 transition-colors">Security</Link></li>
-              </ul>
+            <p className="text-sm text-earth-cream/70 mb-3 sm:mb-4 max-w-xs">
+              AI-powered connectivity mapping for rural African communities.
+            </p>
+            <div className="text-xs text-earth-cream/60">
+              Emergency: *123*1#
             </div>
           </div>
-          
-          <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-400 text-sm">
-              © 2025 SRCA. All rights reserved.
-            </p>
-            <div className="flex gap-6 mt-4 md:mt-0">
-              <Link href="/auth/login" className="text-gray-400 hover:text-blue-400 transition-colors text-sm">
-                Login
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-sm font-semibold text-earth-cream mb-3">Quick Links</h3>
+            <ul className="space-y-2">
+              <li><Link href="#features" className="text-sm text-earth-cream/70 hover:text-earth-cream">Features</Link></li>
+              <li><Link href="#coverage" className="text-sm text-earth-cream/70 hover:text-earth-cream">Coverage</Link></li>
+              <li><Link href="/dashboard" className="text-sm text-earth-cream/70 hover:text-earth-cream">Dashboard</Link></li>
+              <li><Link href="/docs" className="text-sm text-earth-cream/70 hover:text-earth-cream">Documentation</Link></li>
+            </ul>
+          </div>
+
+          {/* Support */}
+          <div>
+            <h3 className="text-sm font-semibold text-earth-cream mb-3">Support</h3>
+            <ul className="space-y-2">
+              <li><Link href="/help" className="text-sm text-earth-cream/70 hover:text-earth-cream">Help Center</Link></li>
+              <li><Link href="/contact" className="text-sm text-earth-cream/70 hover:text-earth-cream">Contact Us</Link></li>
+              <li><Link href="/status" className="text-sm text-earth-cream/70 hover:text-earth-cream">System Status</Link></li>
+              <li><Link href="/privacy" className="text-sm text-earth-cream/70 hover:text-earth-cream">Privacy Policy</Link></li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="text-sm font-semibold text-earth-cream mb-3">Contact</h3>
+            <ul className="space-y-2">
+              <li className="flex items-center text-sm text-earth-cream/70">
+                <Phone className="w-4 h-4 mr-2" />
+                *123*1#
+              </li>
+              <li className="flex items-center text-sm text-earth-cream/70">
+                <Mail className="w-4 h-4 mr-2" />
+                support@srca.com
+              </li>
+              <li className="flex items-start text-sm text-earth-cream/70">
+                <MapPin className="w-4 h-4 mr-2 mt-0.5 flex-shrink-0" />
+                Rural Africa
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom */}
+        <div className="border-t border-earth-cream/10 pt-6 sm:pt-8">
+          <div className="flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
+            <div className="text-xs sm:text-sm text-earth-cream/60 text-center sm:text-left">
+              © 2024 SRCA. Built for African rural communities with ❤️
+            </div>
+            <div className="flex space-x-4 sm:space-x-6">
+              <Link href="/terms" className="text-xs sm:text-sm text-earth-cream/60 hover:text-earth-cream">
+                Terms
               </Link>
-              <Link href="/auth/signup" className="text-gray-400 hover:text-blue-400 transition-colors text-sm">
-                Sign Up
+              <Link href="/privacy" className="text-xs sm:text-sm text-earth-cream/60 hover:text-earth-cream">
+                Privacy
+              </Link>
+              <Link href="/cookies" className="text-xs sm:text-sm text-earth-cream/60 hover:text-earth-cream">
+                Cookies
               </Link>
             </div>
           </div>
         </div>
-      </footer>
-    </>
+      </div>
+    </footer>
   );
 }

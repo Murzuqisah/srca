@@ -19,6 +19,14 @@ export default {
     },
     extend: {
       colors: {
+        // Earth-tone palette as documented in SRCA-docs.txt
+        earth: {
+          olive: "#606c38",
+          darkGreen: "#283618", 
+          cream: "#fefae0",
+          gold: "#dda15e",
+          brown: "#bc6c25",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           50: "hsl(var(--primary-50))",

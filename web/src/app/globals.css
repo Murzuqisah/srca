@@ -58,35 +58,63 @@
 
 /* Custom styles */
 .glass-nav {
-  background: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(40, 54, 24, 0.9) !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-}
-
-.dark .glass-nav {
-  background: rgba(0, 0, 0, 0.2) !important;
+  border-bottom: 1px solid rgba(254, 250, 224, 0.1) !important;
 }
 
 .btn-curvy {
-  border-radius: 50px !important;
+  border-radius: 25px !important;
   position: relative;
   overflow: hidden;
   transition: all 0.3s ease;
 }
 
+@media (min-width: 640px) {
+  .btn-curvy {
+    border-radius: 50px !important;
+  }
+}
+
 .btn-curvy:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+@media (min-width: 640px) {
+  .btn-curvy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  }
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.05) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: rgba(254, 250, 224, 0.05) !important;
+  backdrop-filter: blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+  border: 1px solid rgba(254, 250, 224, 0.1) !important;
 }
 
-.dark .glass-card {
-  background: rgba(0, 0, 0, 0.2) !important;
+@media (min-width: 640px) {
+  .glass-card {
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+  }
+}
+
+/* Mobile-first responsive text */
+@media (max-width: 639px) {
+  .text-responsive {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
+/* Touch-friendly interactive elements */
+@media (max-width: 1023px) {
+  button, a {
+    min-height: 44px;
+    min-width: 44px;
+  }
 }

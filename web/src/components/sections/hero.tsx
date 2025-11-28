@@ -8,33 +8,33 @@ export function Hero() {
   return (
     <>
       {/* EYEBROW: Hero Section */}
-      <section className="relative px-4 sm:px-6 lg:px-8 py-20 pt-32 max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-8">
+      <section className="relative px-3 sm:px-6 lg:px-8 py-12 pt-20 sm:py-16 sm:pt-24 lg:py-20 lg:pt-32 max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div className="space-y-6 lg:space-y-8 text-center lg:text-left">
             <div className="animate-fade-in-up">
-              <h1 className="text-5xl md:text-6xl font-bold leading-tight mb-6">
-                <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                  Blazing-Fast.
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4 lg:mb-6">
+                <span className="bg-gradient-to-r from-earth-gold to-earth-olive bg-clip-text text-transparent">
+                  Smart Rural
                 </span>
                 <br />
-                <span className="text-foreground">
-                  Unbreakable Security
+                <span className="text-earth-cream">
+                  Connectivity Assist
                 </span>
               </h1>
-              <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                Protect your digital life with our advanced AI-powered security platform. 
-                Real-time threat detection for rural connectivity across Africa.
+              <p className="text-base sm:text-lg lg:text-xl text-earth-cream/80 mb-6 lg:mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                AI-powered connectivity mapping for rural African communities. 
+                Report via USSD (*123*1#), get SMS alerts, access real-time insights.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up delay-300">
-              <Link href="/auth/signup">
-                <Button size="lg" className="bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white px-8 py-4 text-lg font-semibold border-0 btn-curvy">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 animate-fade-in-up delay-300 justify-center lg:justify-start">
+              <Link href="/auth/signup" className="w-full sm:w-auto">
+                <Button size="lg" className="bg-gradient-to-r from-earth-gold to-earth-olive hover:from-earth-brown hover:to-earth-darkGreen text-earth-cream px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-semibold border-0 btn-curvy w-full sm:w-auto">
                   Get Started
                 </Button>
               </Link>
-              <Link href="#features">
-                <Button size="lg" variant="outline" className="px-8 py-4 text-lg btn-curvy glass-card">
+              <Link href="#features" className="w-full sm:w-auto">
+                <Button size="lg" variant="outline" className="px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg btn-curvy glass-card border-earth-cream/30 text-earth-cream hover:bg-earth-cream/10 w-full sm:w-auto">
                   Learn More
                 </Button>
               </Link>
@@ -42,25 +42,25 @@ export function Hero() {
           </div>
 
           {/* Hero Visual */}
-          <div className="relative animate-fade-in-up delay-500">
+          <div className="relative animate-fade-in-up delay-500 mt-8 lg:mt-0">
             <div className="relative">
               {/* Main illustration placeholder */}
-              <div className="w-full h-96 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-3xl border border-white/10 flex items-center justify-center">
-                <div className="text-center">
-                  <Globe className="w-24 h-24 text-blue-400 mx-auto mb-4 animate-spin-slow" />
-                  <p className="text-muted-foreground">Interactive Security Dashboard</p>
+              <div className="w-full h-64 sm:h-80 lg:h-96 bg-gradient-to-br from-earth-olive/20 to-earth-brown/20 rounded-2xl lg:rounded-3xl border border-earth-cream/10 flex items-center justify-center">
+                <div className="text-center px-4">
+                  <Globe className="w-16 sm:w-20 lg:w-24 h-16 sm:h-20 lg:h-24 text-earth-gold mx-auto mb-3 lg:mb-4 animate-spin-slow" />
+                  <p className="text-earth-cream/70 text-sm sm:text-base">Rural Connectivity Dashboard</p>
                 </div>
               </div>
               
-              {/* Floating elements */}
-              <div className="absolute -top-4 -left-4 w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center animate-float">
-                <Shield className="w-8 h-8 text-white" />
+              {/* Floating elements - responsive sizes */}
+              <div className="absolute -top-2 sm:-top-4 -left-2 sm:-left-4 w-12 sm:w-16 h-12 sm:h-16 bg-earth-olive rounded-xl sm:rounded-2xl flex items-center justify-center animate-float">
+                <Shield className="w-6 sm:w-8 h-6 sm:h-8 text-earth-cream" />
               </div>
-              <div className="absolute -top-4 -right-4 w-16 h-16 bg-purple-500 rounded-2xl flex items-center justify-center animate-float delay-1000">
-                <Zap className="w-8 h-8 text-white" />
+              <div className="absolute -top-2 sm:-top-4 -right-2 sm:-right-4 w-12 sm:w-16 h-12 sm:h-16 bg-earth-gold rounded-xl sm:rounded-2xl flex items-center justify-center animate-float delay-1000">
+                <Zap className="w-6 sm:w-8 h-6 sm:h-8 text-earth-darkGreen" />
               </div>
-              <div className="absolute -bottom-4 -right-4 w-16 h-16 bg-pink-500 rounded-2xl flex items-center justify-center animate-float delay-2000">
-                <Wifi className="w-8 h-8 text-white" />
+              <div className="absolute -bottom-2 sm:-bottom-4 -right-2 sm:-right-4 w-12 sm:w-16 h-12 sm:h-16 bg-earth-brown rounded-xl sm:rounded-2xl flex items-center justify-center animate-float delay-2000">
+                <Wifi className="w-6 sm:w-8 h-6 sm:h-8 text-earth-cream" />
               </div>
             </div>
           </div>

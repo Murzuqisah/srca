@@ -1,52 +1,62 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { CheckCircle, Shield } from 'lucide-react';
+import { Smartphone, Brain, MapPin, Bell } from 'lucide-react';
+
+const features = [
+  {
+    icon: Smartphone,
+    title: 'USSD Reporting',
+    description: 'Dial *123*1# on any phone to report connectivity issues instantly.',
+  },
+  {
+    icon: Brain,
+    title: 'AI Analysis',
+    description: 'Vertex AI provides smart recommendations and network optimization.',
+  },
+  {
+    icon: MapPin,
+    title: 'Coverage Maps',
+    description: 'Real-time connectivity quality maps for rural African communities.',
+  },
+  {
+    icon: Bell,
+    title: 'SMS Alerts',
+    description: 'Get instant SMS notifications about network status and tips.',
+  },
+];
 
 export function Features() {
   return (
-    <>
-      {/* EYEBROW: Features Section */}
-      <section id="features" className="relative px-4 sm:px-6 lg:px-8 py-20">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              <span className="text-foreground">One App. Total</span>
-              <br />
-              <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                Protection. Zero Fuss.
-              </span>
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              A comprehensive security solution that protects your digital life without compromising performance.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
-            <div className="space-y-6">
-              {[
-                { icon: CheckCircle, text: "Protect all your devices with one app" },
-                { icon: CheckCircle, text: "Get instant alerts for security threats" },
-                { icon: CheckCircle, text: "Use advanced AI to block malware" },
-                { icon: CheckCircle, text: "Secure your network connections" }
-              ].map((item, idx) => (
-                <div key={idx} className="flex items-center gap-4">
-                  <item.icon className="w-6 h-6 text-blue-400" />
-                  <span className="text-foreground">{item.text}</span>
-                </div>
-              ))}
-              <Button className="bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white mt-8 border-0 btn-curvy">
-                Download Now
-              </Button>
-            </div>
-            <div className="relative">
-              <div className="w-full h-80 glass-card rounded-3xl flex items-center justify-center">
-                <Shield className="w-32 h-32 text-blue-400" />
-              </div>
-            </div>
-          </div>
+    <section id="features" className="py-12 sm:py-16 lg:py-20 px-3 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-8 sm:mb-12 lg:mb-16">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-earth-cream mb-3 sm:mb-4">
+            Connectivity for Everyone
+          </h2>
+          <p className="text-base sm:text-lg text-earth-cream/80 max-w-2xl mx-auto">
+            Designed for rural Africa with offline-first approach and universal access
+          </p>
         </div>
-      </section>
-    </>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+          {features.map((feature, index) => (
+            <div
+              key={index}
+              className="glass-card p-4 sm:p-6 rounded-xl sm:rounded-2xl text-center hover:bg-earth-cream/5 transition-colors"
+            >
+              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-earth-gold/20 rounded-xl sm:rounded-2xl flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                <feature.icon className="w-6 h-6 sm:w-8 sm:h-8 text-earth-gold" />
+              </div>
+              <h3 className="text-base sm:text-lg font-semibold text-earth-cream mb-2 sm:mb-3">
+                {feature.title}
+              </h3>
+              <p className="text-sm sm:text-base text-earth-cream/70 leading-relaxed">
+                {feature.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
