@@ -33,13 +33,13 @@ The Smart Rural Connectivity Assist (SRCA) system now has full Vertex AI integra
 ## 🔧 Technical Implementation
 
 ### Dependencies Installed
-```
+\`\`\`
 google-generativeai==0.3.2
 pydantic==2.9.2
 pydantic-settings==2.6.1
 httpx==0.28.1
 python-dotenv==1.2.1
-```
+\`\`\`
 
 ### Configuration
 - **API Key**: GEMINI_API_KEY configured in `.env`

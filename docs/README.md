@@ -12,28 +12,28 @@ SRCA is an AI-powered connectivity mapping and optimization system designed for 
 - PostgreSQL (optional - Docker available)
 
 ### 1. Clone & Setup
-```bash
+\`\`\`bash
 git clone <repository-url>
 cd smart-rural-connectivity-assist
 cp .env.example .env
 # Edit .env with your API keys
-```
+\`\`\`
 
 ### 2. Start Backend
-```bash
+\`\`\`bash
 cd api
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python main.py
-```
+\`\`\`
 
 ### 3. Start Frontend
-```bash
+\`\`\`bash
 cd web
 npm install
 npm run dev
-```
+\`\`\`
 
 ### 4. Access Application
 - **Frontend**: http://localhost:3000
@@ -66,13 +66,13 @@ Dial **\*123\*1#** to:
 
 ## 🏗️ Architecture
 
-```
+\`\`\`
 SRCA/
 ├── api/          # FastAPI backend
 ├── web/          # Next.js frontend  
 ├── docs/         # Documentation
 └── scripts/      # Utility scripts
-```
+\`\`\`
 
 ## 🤝 Support
 

@@ -12,7 +12,7 @@
 
 ## Button Component
 
-```jsx
+\`\`\`jsx
 import { Button } from '../components/ui';
 
 // Variants
@@ -25,11 +25,11 @@ import { Button } from '../components/ui';
 <Button size="sm">Small</Button>
 <Button size="md">Medium</Button>
 <Button size="lg">Large</Button>
-```
+\`\`\`
 
 ## Input Component
 
-```jsx
+\`\`\`jsx
 import { Input } from '../components/ui';
 
 <Input
@@ -37,21 +37,21 @@ import { Input } from '../components/ui';
   placeholder="Enter username"
   error="This field is required"
 />
-```
+\`\`\`
 
 ## Card Component
 
-```jsx
+\`\`\`jsx
 import { Card } from '../components/ui';
 
 <Card variant="default">Default Card</Card>
 <Card variant="elevated">Elevated Card</Card>
 <Card variant="outlined">Outlined Card</Card>
-```
+\`\`\`
 
 ## Badge Component
 
-```jsx
+\`\`\`jsx
 import { Badge } from '../components/ui';
 
 <Badge variant="default">Default</Badge>
@@ -59,7 +59,7 @@ import { Badge } from '../components/ui';
 <Badge variant="warning">Warning</Badge>
 <Badge variant="error">Error</Badge>
 <Badge variant="info">Info</Badge>
-```
+\`\`\`
 
 ## Global CSS Classes
 

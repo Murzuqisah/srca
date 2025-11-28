@@ -3,7 +3,7 @@
 ## Environment Variables
 
 ### Required Variables
-```bash
+\`\`\`bash
 # API Configuration
 SECRET_KEY=your_jwt_secret_key
 ACCESS_TOKEN_EXPIRE_MINUTES=120
@@ -20,15 +20,15 @@ AT_API_KEY=your_africastalking_api_key
 REACT_APP_API_URL=https://your-api-domain.com
 GENERATE_SOURCEMAP=false
 INLINE_RUNTIME_CHUNK=false
-```
+\`\`\`
 
 ### Optional OAuth Variables
-```bash
+\`\`\`bash
 GOOGLE_CLIENT_ID=your_google_client_id
 GOOGLE_CLIENT_SECRET=your_google_client_secret
 GITHUB_CLIENT_ID=your_github_client_id
 GITHUB_CLIENT_SECRET=your_github_client_secret
-```
+\`\`\`
 
 ## Vercel Deployment
 
@@ -47,7 +47,7 @@ GITHUB_CLIENT_SECRET=your_github_client_secret
 ## Content Security Policy
 
 The app includes CSP headers for security:
-```html
+\`\`\`html
 <meta http-equiv="Content-Security-Policy" content="
   default-src 'self';
   script-src 'self' 'unsafe-inline';
@@ -55,16 +55,16 @@ The app includes CSP headers for security:
   img-src 'self' data: https:;
   connect-src 'self' https://your-api-domain.com;
 ">
-```
+\`\`\`
 
 ## Database Migration
 
 Run database initialization:
-```bash
+\`\`\`bash
 cd api
 python3 init_db.py
 python3 populate_sample_data.py
-```
+\`\`\`
 
 ## Production Checklist
 

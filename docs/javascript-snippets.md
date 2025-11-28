@@ -1,4 +1,3 @@
-
 # Javascript snippets
 
 - `np` - nextPage
@@ -17,17 +16,17 @@
 
 ## `np` - nextPage
 
-```javascript
+\`\`\`javascript
 const FileName = ({}) => {
   return <div></div>
 }
 
 export default FileName
-```
+\`\`\`
 
 ## `npssp` - nextPageServerSideProps
 
-```javascript
+\`\`\`javascript
 const FileName = ({}) => {
   return <div></div>
 }
@@ -39,11 +38,11 @@ export const getServerSideProps = async (ctx) => {
 }
 
 export default FileName
-```
+\`\`\`
 
 ## `npsp` - nextPageStaticProps
 
-```javascript
+\`\`\`javascript
 const FileName = ({}) => {
   return <div></div>
 }
@@ -55,11 +54,11 @@ export const getStaticProps = async (ctx) => {
 }
 
 export default FileName
-```
+\`\`\`
 
 ## `npspth` - nextPageStaticPaths
 
-```javascript
+\`\`\`javascript
 const FileName = ({}) => {
   return <div></div>
 }
@@ -72,66 +71,66 @@ export const getStaticPaths = async () => {
 }
 
 export default FileName
-```
+\`\`\`
 
 ## `nssp` - nextServerSideProps
 
-```javascript
+\`\`\`javascript
 export const getServerSideProps = async (ctx) => {
   return {
     props: {}
   }
 }
-```
+\`\`\`
 
 ## `nsp` - nextStaticProps
 
-```javascript
+\`\`\`javascript
 export const getStaticProps = async (ctx) => {
   return {
     props: {},
   }
 }
-```
+\`\`\`
 
 ## `nspth` - nextStaticPaths
 
-```javascript
+\`\`\`javascript
 export const getStaticPaths = async () => {
   return {
     paths: [],
     fallback: false,
   }
 }
-```
+\`\`\`
 
 ## `nip` - nextInitialProps
 
-```javascript
+\`\`\`javascript
 FileName.getInitialProps = async (ctx) => {
   return {
     
   }
 }
-```
+\`\`\`
 
 ## `nimg` - nextImage
 
-```javascript
+\`\`\`javascript
 <Image src="" alt="" />
-```
+\`\`\`
 
 ## `napp` - nextApp
 
-```javascript
+\`\`\`javascript
 export default function MyApp({ Component, pageProps }) {
   return <Component {...pageProps} />
 }
-```
+\`\`\`
 
 ## `ndoc` - nextDocument
 
-```javascript
+\`\`\`javascript
 import Document, { Html, Head, Main, NextScript } from 'next/document'
 
 class MyDocument extends Document {
@@ -154,19 +153,19 @@ class MyDocument extends Document {
 }
 
 export default MyDocument
-```
+\`\`\`
 
 ## `napi` - nextApi
 
-```javascript
+\`\`\`javascript
 export default async function handler(req, res) {
   
 }
-```
+\`\`\`
 
 ## `nmid` - nextMiddleware
 
-```javascript
+\`\`\`javascript
 import { NextResponse } from 'next/server'
 export async function middleware(request) {
   
@@ -175,4 +174,4 @@ export async function middleware(request) {
 export const config = {
   matcher: '/about/:path*',
 }
-```
+\`\`\`

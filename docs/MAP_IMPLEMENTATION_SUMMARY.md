@@ -69,7 +69,7 @@ Interactive network coverage map with OpenStreetMap, cell tower integration, SMS
 
 ### USSD Menu Structure
 
-```
+\`\`\`
 *123*1# - Main Menu
 ├── 1. Check My Coverage
 │   ├── 1. Nairobi
@@ -82,7 +82,7 @@ Interactive network coverage map with OpenStreetMap, cell tower integration, SMS
 │   └── 4. Outage
 ├── 3. Find Best Signal
 └── 4. Network Tips
-```
+\`\`\`
 
 ## 🎯 User Location Features
 
@@ -104,13 +104,13 @@ Interactive network coverage map with OpenStreetMap, cell tower integration, SMS
 
 ### JSON Format (`data/network_coverage.json`)
 
-```json
+\`\`\`json
 {
   "cell_towers": [...],
   "coverage_zones": [...],
   "provider_info": {...}
 }
-```
+\`\`\`
 
 ### API Endpoints
 
@@ -158,12 +158,12 @@ Interactive network coverage map with OpenStreetMap, cell tower integration, SMS
 
 ### Frontend Dependencies
 
-```json
+\`\`\`json
 {
   "leaflet": "^1.9.4",
   "react-leaflet": "^4.2.1"
 }
-```
+\`\`\`
 
 ### Backend Dependencies
 

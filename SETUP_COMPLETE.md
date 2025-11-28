@@ -28,7 +28,7 @@ The Smart Rural Connectivity Assist (SRCA) application has been successfully con
 
 ## 📊 Verification Results
 
-```
+\`\`\`
 🚀 SRCA Setup Verification
 ==================================================
 ✅ PASS API Structure (8/8 files)
@@ -38,23 +38,23 @@ The Smart Rural Connectivity Assist (SRCA) application has been successfully con
 ✅ PASS Python Imports (FastAPI + Main App)
 ==================================================
 🎯 Overall: 5/5 checks passed
-```
+\`\`\`
 
 ## 🚀 Quick Start
 
 ### Option 1: One-Command Start
-```bash
+\`\`\`bash
 ./start.sh
-```
+\`\`\`
 
 ### Option 2: Manual Start
-```bash
+\`\`\`bash
 # Backend
 cd api && python main.py
 
 # Frontend (new terminal)
 cd web && npm run dev
-```
+\`\`\`
 
 ## 🌐 Access Points
 

@@ -26,27 +26,27 @@
 
 Use Conventional Commits format:
 
-```sh
+\`\`\`sh
 feat: add USSD menu system
 fix: resolve authentication bug
 docs: update API documentation
-```
+\`\`\`
 
 ## Testing
 
 ### API Tests
 
-```bash
+\`\`\`bash
 cd api
 pytest tests/ -v --cov=.
-```
+\`\`\`
 
 ### Frontend Tests
 
-```bash
+\`\`\`bash
 cd web
 npm test -- --coverage
-```
+\`\`\`
 
 ## Pull Request Process
 

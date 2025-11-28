@@ -38,7 +38,7 @@ The Smart Rural Connectivity Assist (SRCA) system now includes full Vertex AI in
 
 Located in `api/services/vertex_ai.py`, this service provides:
 
-```python
+\`\`\`python
 class VertexAIService:
     @staticmethod
     async def analyze_connectivity_data(location_data: Dict[str, Any]) -> Dict[str, Any]
@@ -54,37 +54,37 @@ class VertexAIService:
     
     @staticmethod
     async def generate_infrastructure_recommendations(area_data: Dict[str, Any]) -> List[str]
-```
+\`\`\`
 
 ## Configuration
 
 ### Environment Variables
 
 Add to your `.env` file:
-```bash
+\`\`\`bash
 GEMINI_API_KEY=your_google_gemini_api_key
-```
+\`\`\`
 
 ### Dependencies
 
 The following packages are required:
-```
+\`\`\`
 google-generativeai==0.3.2
 pydantic==2.9.2
 pydantic-settings==2.6.1
 python-dotenv==1.2.1
-```
+\`\`\`
 
 ## API Endpoints
 
 ### 1. Vertex AI Location Analysis
 
-```http
+\`\`\`http
 POST /connectivity/vertex-analyze/{location_id}
-```
+\`\`\`
 
 **Response Example:**
-```json
+\`\`\`json
 {
   "location_id": "uuid",
   "location_name": "Kibera, Nairobi",
@@ -99,16 +99,16 @@ POST /connectivity/vertex-analyze/{location_id}
   "data_points_analyzed": 20,
   "generated_at": "2024-01-15T10:30:00Z"
 }
-```
+\`\`\`
 
 ### 2. Network Quality Prediction
 
-```http
+\`\`\`http
 POST /connectivity/predict-quality?hour=14&weather=clear&day_of_week=monday&population_density=high&tower_distance=2.5
-```
+\`\`\`
 
 **Response Example:**
-```json
+\`\`\`json
 {
   "features": {
     "hour": 14,
@@ -126,11 +126,11 @@ POST /connectivity/predict-quality?hour=14&weather=clear&day_of_week=monday&popu
   },
   "generated_at": "2024-01-15T10:30:00Z"
 }
-```
+\`\`\`
 
 ### 3. USSD Report Analysis
 
-```http
+\`\`\`http
 POST /connectivity/analyze-report
 Content-Type: application/json
 
@@ -138,10 +138,10 @@ Content-Type: application/json
   "report_text": "Network very slow today, cannot load websites",
   "location": "Kibera"
 }
-```
+\`\`\`
 
 **Response Example:**
-```json
+\`\`\`json
 {
   "report_text": "Network very slow today, cannot load websites",
   "location": "Kibera",
@@ -154,7 +154,7 @@ Content-Type: application/json
   },
   "generated_at": "2024-01-15T10:30:00Z"
 }
-```
+\`\`\`
 
 ## Testing
 
@@ -162,24 +162,24 @@ Content-Type: application/json
 
 Run the comprehensive test suite:
 
-```bash
+\`\`\`bash
 cd api
 ./venv/bin/python test_vertex_integration.py
-```
+\`\`\`
 
 ### Individual Service Tests
 
-```bash
+\`\`\`bash
 cd api
 ./venv/bin/python test_vertex_ai.py
-```
+\`\`\`
 
 ### API Endpoint Tests
 
-```bash
+\`\`\`bash
 cd api
 ./venv/bin/python test_api_endpoints.py
-```
+\`\`\`
 
 ## Error Handling
 
@@ -226,19 +226,19 @@ The service includes robust error handling:
 
 The Vertex AI service integrates seamlessly with the existing USSD system:
 
-```python
+\`\`\`python
 # In USSD handler
 analysis = await VertexAIService.analyze_ussd_report(user_input, location)
 sms_response = await VertexAIService.generate_sms_recommendation(location, analysis['issue_category'])
-```
+\`\`\`
 
 ### SMS Service Integration
 
-```python
+\`\`\`python
 # In SMS service
 recommendation = await VertexAIService.generate_sms_recommendation(location, issue_type)
 await sms_service.send_sms(phone_number, recommendation)
-```
+\`\`\`
 
 ## Monitoring and Analytics
 
@@ -285,10 +285,10 @@ await sms_service.send_sms(phone_number, recommendation)
 ### Debug Mode
 
 Enable debug logging:
-```python
+\`\`\`python
 import logging
 logging.basicConfig(level=logging.DEBUG)
-```
+\`\`\`
 
 ## Support and Maintenance
 

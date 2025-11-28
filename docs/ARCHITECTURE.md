@@ -39,9 +39,9 @@
 - Role management
 
 ## Data Flow
-```
+\`\`\`
 USSD/SMS  Communication Module  Connectivity Engine  AI Module  Analytics  Dashboard
-```
+\`\`\`
 
 ## Technology Stack
 - **Backend**: FastAPI (modular)

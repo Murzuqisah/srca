@@ -102,7 +102,7 @@
 ## 🚀 **Routing Structure**
 
 ### **Main Routes** (`App.js`)
-```
+\`\`\`
 / - Landing Page
 /map - Network Coverage Map
 /dashboard - User Dashboard  
@@ -111,7 +111,7 @@
 /auth/register - User Registration
 /admin - Admin Dashboard
 /legal/terms - Terms of Service
-```
+\`\`\`
 
 ## 📱 **Mobile Optimization**
 
@@ -124,13 +124,13 @@
 ## 🔧 **Technical Implementation**
 
 ### **Dependencies Added**
-```json
+\`\`\`json
 {
   "leaflet": "^1.9.4",
   "react-leaflet": "^4.2.1",
   "react-router-dom": "^6.3.0"
 }
-```
+\`\`\`
 
 ### **Component Architecture**
 - **Modular Structure**: Reusable components

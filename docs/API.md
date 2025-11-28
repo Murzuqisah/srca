@@ -2,17 +2,17 @@
 
 ## Base URL
 
-```sh
+\`\`\`sh
 http://localhost:8000
-```
+\`\`\`
 
 ## Authentication ✅ IMPLEMENTED
 
 All protected endpoints require Bearer token:
 
-```bash
+\`\`\`bash
 Authorization: Bearer <jwt_token>
-```
+\`\`\`
 
 ### Default Admin Account
 - **Email**: admin@srca.com
@@ -76,18 +76,18 @@ Authorization: Bearer <jwt_token>
 
 ### Location
 
-```json
+\`\`\`json
 {
   "name": "string",
   "latitude": "number",
   "longitude": "number",
   "region": "string"
 }
-```
+\`\`\`
 
 ### Connectivity Data
 
-```json
+\`\`\`json
 {
   "location_id": "string",
   "signal_strength": "number",
@@ -96,13 +96,13 @@ Authorization: Bearer <jwt_token>
   "latency_ms": "number",
   "provider": "string"
 }
-```
+\`\`\`
 
 ## Error Responses
 
-```json
+\`\`\`json
 {
   "detail": "Error message",
   "status_code": 400
 }
-```
+\`\`\`

@@ -1,4 +1,3 @@
-
 # Typescript snippets
 
 - `np` - nextPage
@@ -17,7 +16,7 @@
 
 ## `np` - nextPage
 
-```typescript
+\`\`\`typescript
 import { NextPage } from 'next'
 
 interface Props {}
@@ -27,11 +26,11 @@ const FileName: NextPage<Props> = ({}) => {
 }
 
 export default FileName
-```
+\`\`\`
 
 ## `npssp` - nextPageServerSideProps
 
-```typescript
+\`\`\`typescript
 import { NextPage, GetServerSideProps } from 'next'
 
 interface Props {}
@@ -47,11 +46,11 @@ export const getServerSideProps: GetServerSideProps = async (ctx) => {
 }
 
 export default FileName
-```
+\`\`\`
 
 ## `npsp` - nextPageStaticProps
 
-```typescript
+\`\`\`typescript
 import { NextPage, GetStaticProps } from 'next'
 
 interface Props {}
@@ -67,11 +66,11 @@ export const getStaticProps: GetStaticProps = async (ctx) => {
 }
 
 export default FileName
-```
+\`\`\`
 
 ## `npspth` - nextPageStaticPaths
 
-```typescript
+\`\`\`typescript
 import { NextPage, GetStaticPaths } from 'next'
 
 interface Props {}
@@ -88,68 +87,68 @@ export const getStaticPaths: GetStaticPaths = async () => {
 }
 
 export default FileName
-```
+\`\`\`
 
 ## `nssp` - nextServerSideProps
 
-```typescript
+\`\`\`typescript
 export const getServerSideProps: GetServerSideProps = async (ctx) => {
   return {
     props: {}
   }
 }
-```
+\`\`\`
 
 ## `nsp` - nextStaticProps
 
-```typescript
+\`\`\`typescript
 export const getStaticProps: GetStaticProps = async (ctx) => {
   return {
     props: {},
   }
 }
-```
+\`\`\`
 
 ## `nspth` - nextStaticPaths
 
-```typescript
+\`\`\`typescript
 export const getStaticPaths: GetStaticPaths = async () => {
   return {
     paths: [],
     fallback: false,
   }
 }
-```
+\`\`\`
 
 ## `nip` - nextInitialProps
 
-```typescript
+\`\`\`typescript
 FileName.getInitialProps = async (ctx) => {
   return {
     
   }
 }
-```
+\`\`\`
 
 ## `nimg` - nextImage
 
-```typescript
+\`\`\`typescript
 <Image src="" alt="" />
-```
+\`\`\`
 
 ## `napp` - nextApp
 
-```typescript
+\`\`\`typescript
 import type { AppProps } from 'next/app'
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   return <Component {...pageProps} />
 }
-```
+\`\`\`
 
 ## `ndoc` - nextDocument
 
-```typescript
+\`\`\`typescript
 import Document, { Html, Head, Main, NextScript, DocumentContext } from 'next/document'
 
 class MyDocument extends Document {
@@ -172,11 +171,11 @@ class MyDocument extends Document {
 }
 
 export default MyDocument
-```
+\`\`\`
 
 ## `napi` - nextApi
 
-```typescript
+\`\`\`typescript
 import type { NextApiRequest, NextApiResponse } from 'next'
 
 interface Data {}
@@ -184,11 +183,11 @@ interface Data {}
 export default async function handler(req: NextApiRequest, res: NextApiResponse<Data>) {
   
 }
-```
+\`\`\`
 
 ## `nmid` - nextMiddleware
 
-```typescript
+\`\`\`typescript
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
@@ -199,4 +198,4 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: '/about/:path*',
 }
-```
+\`\`\`

@@ -3,7 +3,7 @@
 ## 🚀 Quick Setup
 
 ### Prerequisites
-```bash
+\`\`\`bash
 # Required
 Python 3.11+
 Node.js 18+
@@ -12,10 +12,10 @@ Git
 # Optional (Docker alternatives available)
 PostgreSQL 14+
 Redis 6+
-```
+\`\`\`
 
 ### Environment Setup
-```bash
+\`\`\`bash
 # 1. Clone repository
 git clone <repo-url>
 cd smart-rural-connectivity-assist
@@ -29,10 +29,10 @@ AT_USERNAME=your_africastalking_username
 AT_API_KEY=your_africastalking_api_key
 SECRET_KEY=your_jwt_secret_key
 DATABASE_URL=postgresql://user:pass@localhost/srca
-```
+\`\`\`
 
 ### Backend Setup
-```bash
+\`\`\`bash
 cd api
 
 # Create virtual environment
@@ -47,10 +47,10 @@ python init_db.py
 
 # Start server
 python main.py
-```
+\`\`\`
 
 ### Frontend Setup
-```bash
+\`\`\`bash
 cd web
 
 # Install dependencies
@@ -58,96 +58,96 @@ npm install
 
 # Start development server
 npm run dev
-```
+\`\`\`
 
 ## 🏗️ Architecture
 
 ### Backend (FastAPI)
-```
+\`\`\`
 api/
 ├── core/           # Configuration
 ├── models/         # Database models
 ├── routes/         # API endpoints
 ├── services/       # Business logic
 └── tests/          # Test suites
-```
+\`\`\`
 
 ### Frontend (Next.js)
-```
+\`\`\`
 web/src/
 ├── app/            # Pages (App Router)
 ├── components/     # Reusable components
 ├── lib/            # Utilities
 └── __tests__/      # Test files
-```
+\`\`\`
 
 ## 🔌 API Endpoints
 
 ### Authentication
-```http
+\`\`\`http
 POST /auth/login
 POST /auth/register
 POST /auth/refresh
-```
+\`\`\`
 
 ### Connectivity
-```http
+\`\`\`http
 GET  /connectivity/locations
 POST /connectivity/locations
 POST /connectivity/data
 GET  /connectivity/analyze/{id}
-```
+\`\`\`
 
 ### Analytics
-```http
+\`\`\`http
 GET /analytics/dashboard
 GET /analytics/heatmap
 GET /analytics/trends
-```
+\`\`\`
 
 ### Map Services
-```http
+\`\`\`http
 GET  /map/towers
 GET  /map/coverage
 POST /map/user-coverage
 GET  /map/heatmap
-```
+\`\`\`
 
 ### Communication
-```http
+\`\`\`http
 POST /ussd/callback
 POST /alerts/send-sms
 GET  /alerts/
-```
+\`\`\`
 
 ## 🧪 Testing
 
 ### Backend Tests
-```bash
+\`\`\`bash
 cd api
 pytest tests/ -v --cov=.
-```
+\`\`\`
 
 ### Frontend Tests
-```bash
+\`\`\`bash
 cd web
 npm test
 npm run test:watch
-```
+\`\`\`
 
 ### Integration Tests
-```bash
+\`\`\`bash
 # Start backend first
 cd api && python main.py
 
 # Run integration tests
 cd web && npm test -- --testPathPattern=integration
-```
+\`\`\`
 
 ## 🔧 Development Tools
 
 ### Code Quality
-```bash
+\`\`\`bash
 # Python formatting
 black api/
 flake8 api/
@@ -155,10 +155,10 @@ flake8 api/
 # JavaScript/TypeScript
 npm run lint
 npm run format
-```
+\`\`\`
 
 ### Database Management
-```bash
+\`\`\`bash
 # Create migration
 alembic revision --autogenerate -m "description"
 
@@ -167,12 +167,12 @@ alembic upgrade head
 
 # Reset database
 python init_db.py --reset
-```
+\`\`\`
 
 ## 📦 Adding Features
 
 ### 1. Backend Feature
-```bash
+\`\`\`bash
 # 1. Create service
 touch api/services/new_service.py
 
@@ -184,10 +184,10 @@ touch api/routes/new_route.py
 
 # 4. Create tests
 touch api/tests/test_new_feature.py
-```
+\`\`\`
 
 ### 2. Frontend Feature
-```bash
+\`\`\`bash
 # 1. Create component
 touch web/src/components/NewComponent.tsx
 
@@ -197,31 +197,31 @@ touch web/src/app/new-page/page.tsx
 
 # 3. Add tests
 touch web/src/__tests__/NewComponent.test.tsx
-```
+\`\`\`
 
 ## 🐛 Debugging
 
 ### Backend Debugging
-```python
+\`\`\`python
 # Add to any file
 import pdb; pdb.set_trace()
 
 # Or use logging
 import logging
 logging.basicConfig(level=logging.DEBUG)
-```
+\`\`\`
 
 ### Frontend Debugging
-```javascript
+\`\`\`javascript
 // Browser console
 console.log('Debug info:', data)
 
 // React DevTools
 // Install browser extension
-```
+\`\`\`
 
 ### API Testing
-```bash
+\`\`\`bash
 # Using curl
 curl -X POST http://localhost:8000/auth/login \
   -H "Content-Type: application/json" \
@@ -229,22 +229,22 @@ curl -X POST http://localhost:8000/auth/login \
 
 # Using httpie
 http POST localhost:8000/auth/login email=test@example.com password=password
-```
+\`\`\`
 
 ## 🚀 Deployment
 
 ### Development
-```bash
+\`\`\`bash
 # Start all services
 ./scripts/dev.sh
 
 # Or individually
 cd api && python main.py &
 cd web && npm run dev &
-```
+\`\`\`
 
 ### Production
-```bash
+\`\`\`bash
 # Build frontend
 cd web && npm run build
 
@@ -253,46 +253,46 @@ pm2 start ecosystem.config.js
 
 # Or with Docker
 docker-compose up -d
-```
+\`\`\`
 
 ## 🔐 Security
 
 ### Environment Variables
-```bash
+\`\`\`bash
 # Never commit .env files
 # Use strong secrets
 # Rotate API keys regularly
-```
+\`\`\`
 
 ### API Security
-```python
+\`\`\`python
 # All endpoints use JWT authentication
 # Rate limiting enabled
 # Input validation with Pydantic
 # CORS properly configured
-```
+\`\`\`
 
 ## 📊 Monitoring
 
 ### Health Checks
-```http
+\`\`\`http
 GET /health
 GET /docs  # API documentation
-```
+\`\`\`
 
 ### Logs
-```bash
+\`\`\`bash
 # Backend logs
 tail -f api/logs/app.log
 
 # Frontend logs
 # Check browser console
-```
+\`\`\`
 
 ## 🤝 Contributing
 
 ### Git Workflow
-```bash
+\`\`\`bash
 # 1. Create feature branch
 git checkout -b feature/new-feature
 
@@ -302,7 +302,7 @@ git commit -m "feat: add new feature"
 
 # 3. Push and create PR
 git push origin feature/new-feature
-```
+\`\`\`
 
 ### Code Standards
 - **Python**: PEP 8, Black formatting
@@ -320,7 +320,7 @@ git push origin feature/new-feature
 ## 🆘 Common Issues
 
 ### Backend Won't Start
-```bash
+\`\`\`bash
 # Check Python version
 python --version
 
@@ -329,26 +329,26 @@ pip list
 
 # Check database connection
 python -c "from core.config import settings; print(settings.DATABASE_URL)"
-```
+\`\`\`
 
 ### Frontend Won't Start
-```bash
+\`\`\`bash
 # Clear cache
 rm -rf .next node_modules
 npm install
 
 # Check Node version
 node --version
-```
+\`\`\`
 
 ### API Connection Issues
-```bash
+\`\`\`bash
 # Check if backend is running
 curl http://localhost:8000/health
 
 # Check CORS settings
 # Edit api/main_modular.py
-```
+\`\`\`
 
 ## 📚 Resources
 

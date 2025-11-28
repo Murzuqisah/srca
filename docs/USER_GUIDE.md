@@ -55,13 +55,13 @@
 4. **Track Improvements**: Monitor local progress
 
 ### USSD Menu Guide
-```
+\`\`\`
 *123*1# → Main Menu
 ├── 1. Check Coverage → Get local network info
 ├── 2. Report Issue → Submit problem
 ├── 3. Get Tips → Optimization advice
 └── 4. Emergency → Critical support
-```
+\`\`\`
 
 ## 🏫 School Users
 

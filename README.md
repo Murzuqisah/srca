@@ -13,16 +13,16 @@ SRCA provides real-time network analysis, USSD reporting (*123*1#), SMS alerts, 
 ## ⚡ Quick Start
 
 ### One-Command Setup
-```bash
+\`\`\`bash
 git clone <repository-url>
 cd smart-rural-connectivity-assist
 cp .env.example .env
 # Edit .env with your API keys
 ./scripts/dev.sh
-```
+\`\`\`
 
 ### Manual Setup
-```bash
+\`\`\`bash
 # Backend
 cd api
 python -m venv venv
@@ -34,7 +34,7 @@ python main.py
 cd web
 npm install
 npm run dev
-```
+\`\`\`
 
 ### Access Points
 - **Web App**: http://localhost:3000
@@ -53,14 +53,14 @@ npm run dev
 
 ## 🏗️ Architecture
 
-```
+\`\`\`
 smart-rural-connectivity-assist/
 ├── api/          # FastAPI backend
 ├── web/          # Next.js frontend
 ├── docs/         # Documentation
 ├── scripts/      # Utility scripts
 └── data/         # Sample data
-```
+\`\`\`
 
 ## 📚 Documentation
 
