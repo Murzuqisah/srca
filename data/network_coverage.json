@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "generated_at": "2024-01-15T10:30:00Z",
+    "version": "1.0",
+    "coverage_area": "East Africa",
+    "data_source": "SRCA Network Mapping System"
+  },
+  "cell_towers": [
+    {
+      "id": "tower_001",
+      "name": "Nairobi Central Tower",
+      "coordinates": {
+        "latitude": -1.2921,
+        "longitude": 36.8219
+      },
+      "provider": "Safaricom",
+      "technology": ["2G", "3G", "4G", "5G"],
+      "coverage_radius_meters": 5000,
+      "signal_strength_dbm": -65,
+      "bandwidth_mbps": 100,
+      "status": "active",
+      "installation_date": "2020-03-15",
+      "last_maintenance": "2024-01-10"
+    },
+    {
+      "id": "tower_002",
+      "name": "Kibera Tower",
+      "coordinates": {
+        "latitude": -1.3133,
+        "longitude": 36.7892
+      },
+      "provider": "Airtel",
+      "technology": ["3G", "4G"],
+      "coverage_radius_meters": 3000,
+      "signal_strength_dbm": -75,
+      "bandwidth_mbps": 50,
+      "status": "active",
+      "installation_date": "2019-08-22",
+      "last_maintenance": "2024-01-08"
+    },
+    {
+      "id": "tower_003",
+      "name": "Lagos Island Tower",
+      "coordinates": {
+        "latitude": 6.4541,
+        "longitude": 3.3947
+      },
+      "provider": "MTN",
+      "technology": ["2G", "3G", "4G"],
+      "coverage_radius_meters": 4000,
+      "signal_strength_dbm": -70,
+      "bandwidth_mbps": 75,
+      "status": "active",
+      "installation_date": "2021-01-12",
+      "last_maintenance": "2024-01-05"
+    },
+    {
+      "id": "tower_004",
+      "name": "Cape Town CBD Tower",
+      "coordinates": {
+        "latitude": -33.9249,
+        "longitude": 18.4241
+      },
+      "provider": "Vodacom",
+      "technology": ["3G", "4G", "5G"],
+      "coverage_radius_meters": 6000,
+      "signal_strength_dbm": -60,
+      "bandwidth_mbps": 120,
+      "status": "active",
+      "installation_date": "2020-11-30",
+      "last_maintenance": "2024-01-12"
+    }
+  ],
+  "coverage_zones": [
+    {
+      "tower_id": "tower_001",
+      "zone_type": "primary",
+      "radius_meters": 5000,
+      "signal_strength_range": {
+        "min": -65,
+        "max": -50
+      },
+      "coverage_quality": "excellent",
+      "color_code": "#00ff00",
+      "expected_speeds": {
+        "download_mbps": "80-100",
+        "upload_mbps": "20-30"
+      }
+    },
+    {
+      "tower_id": "tower_001",
+      "zone_type": "secondary",
+      "radius_meters": 3500,
+      "signal_strength_range": {
+        "min": -80,
+        "max": -65
+      },
+      "coverage_quality": "good",
+      "color_code": "#ffff00",
+      "expected_speeds": {
+        "download_mbps": "40-80",
+        "upload_mbps": "10-20"
+      }
+    }
+  ],
+  "provider_info": {
+    "Safaricom": {
+      "country": "Kenya",
+      "market_share": 65,
+      "technologies": ["2G", "3G", "4G", "5G"],
+      "coverage_percentage": 95
+    },
+    "Airtel": {
+      "country": "Kenya", 
+      "market_share": 25,
+      "technologies": ["3G", "4G"],
+      "coverage_percentage": 85
+    },
+    "MTN": {
+      "country": "Nigeria",
+      "market_share": 40,
+      "technologies": ["2G", "3G", "4G"],
+      "coverage_percentage": 80
+    },
+    "Vodacom": {
+      "country": "South Africa",
+      "market_share": 45,
+      "technologies": ["3G", "4G", "5G"],
+      "coverage_percentage": 90
+    }
+  }
+}

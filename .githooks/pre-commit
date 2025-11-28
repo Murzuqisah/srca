@@ -1,0 +1,75 @@
+#!/bin/bash
+
+# SRCA Pre-commit Hook - Automatic Linting and Formatting
+set -e
+
+echo "🔍 Running pre-commit linting and formatting..."
+
+# Check if we're in the right directory
+if [ ! -f "pyproject.toml" ] || [ ! -f ".flake8" ]; then
+    echo "❌ Not in SRCA root directory"
+    exit 1
+fi
+
+# Function to check if files exist in staging area
+has_python_files() {
+    git diff --cached --name-only | grep -E "^api/.*\.py$" > /dev/null
+}
+
+has_js_files() {
+    git diff --cached --name-only | grep -E "^web/src/.*\.(js|jsx)$" > /dev/null
+}
+
+# Python linting and formatting
+if has_python_files; then
+    echo "🐍 Formatting Python files..."
+    
+    # Get staged Python files
+    PYTHON_FILES=$(git diff --cached --name-only | grep -E "^api/.*\.py$")
+    
+    if [ ! -z "$PYTHON_FILES" ]; then
+        # Format with Black
+        cd api && . venv/bin/activate && echo "$PYTHON_FILES" | sed 's|^api/||' | xargs python -m black
+        
+        # Sort imports with isort
+        . venv/bin/activate && echo "$PYTHON_FILES" | sed 's|^api/||' | xargs python -m isort
+        
+        # Lint with flake8
+        . venv/bin/activate && echo "$PYTHON_FILES" | sed 's|^api/||' | xargs python -m flake8
+        
+        cd ..
+        
+        # Add formatted files back to staging
+        echo "$PYTHON_FILES" | xargs git add
+        
+        echo "✅ Python files formatted and linted"
+    fi
+fi
+
+# JavaScript linting and formatting
+if has_js_files; then
+    echo "🌐 Formatting JavaScript files..."
+    
+    # Get staged JS files
+    JS_FILES=$(git diff --cached --name-only | grep -E "^web/src/.*\.(js|jsx)$")
+    
+    if [ ! -z "$JS_FILES" ]; then
+        cd web
+        
+        # Format with Prettier
+        echo "$JS_FILES" | sed 's|^web/||' | xargs npx prettier --write
+        
+        # Lint with ESLint (auto-fix)
+        echo "$JS_FILES" | sed 's|^web/||' | xargs npx eslint --fix || echo "⚠️  ESLint warnings found"
+        
+        cd ..
+        
+        # Add formatted files back to staging
+        echo "$JS_FILES" | xargs git add
+        
+        echo "✅ JavaScript files formatted and linted"
+    fi
+fi
+
+echo "🎉 Pre-commit checks completed successfully!"
+exit 0

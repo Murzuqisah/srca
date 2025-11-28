@@ -1,0 +1,440 @@
+{
+  "info": {
+    "name": "Smart Rural Connectivity Assist API",
+    "description": "Complete API collection for SRCA system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"email\": \"test@example.com\",\n  \"password\": \"testpassword123\",\n  \"phone_number\": \"+254700000000\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('token', response.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "testuser"
+                },
+                {
+                  "key": "password",
+                  "value": "testpassword123"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Locations",
+      "item": [
+        {
+          "name": "Create Location",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('locationId', response.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kibera Village\",\n  \"latitude\": -1.3133,\n  \"longitude\": 36.7833,\n  \"population\": 15000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/connectivity/locations/",
+              "host": ["{{baseUrl}}"],
+              "path": ["connectivity", "locations", ""]
+            }
+          }
+        },
+        {
+          "name": "Get All Locations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/connectivity/locations/?skip=0&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["connectivity", "locations", ""],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Location by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/connectivity/locations/{{locationId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["connectivity", "locations", "{{locationId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Connectivity Data",
+      "item": [
+        {
+          "name": "Add Connectivity Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": \"{{locationId}}\",\n  \"signal_strength\": \"good\",\n  \"network_type\": \"4G\",\n  \"download_speed\": 25.5,\n  \"upload_speed\": 10.2,\n  \"latency\": 45.0,\n  \"provider\": \"Safaricom\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/connectivity/data/",
+              "host": ["{{baseUrl}}"],
+              "path": ["connectivity", "data", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Connectivity Data",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/connectivity/data/{{locationId}}?days=7",
+              "host": ["{{baseUrl}}"],
+              "path": ["connectivity", "data", "{{locationId}}"],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "7"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Location Stats",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/connectivity/stats/{{locationId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["connectivity", "stats", "{{locationId}}"]
+            }
+          }
+        },
+        {
+          "name": "Analyze Connectivity",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/connectivity/analyze/{{locationId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["connectivity", "analyze", "{{locationId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alerts",
+      "item": [
+        {
+          "name": "Create Alert",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('alertId', response.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": \"{{locationId}}\",\n  \"alert_type\": \"degraded\",\n  \"message\": \"Network performance degraded in area\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/alerts/",
+              "host": ["{{baseUrl}}"],
+              "path": ["alerts", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Alerts",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/alerts/?active_only=true&skip=0&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["alerts", ""],
+              "query": [
+                {
+                  "key": "active_only",
+                  "value": "true"
+                },
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Resolve Alert",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/alerts/{{alertId}}/resolve",
+              "host": ["{{baseUrl}}"],
+              "path": ["alerts", "{{alertId}}", "resolve"]
+            }
+          }
+        },
+        {
+          "name": "Send SMS Alert",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": \"{{locationId}}\",\n  \"alert_type\": \"outage\",\n  \"phone_numbers\": [\"+254700000000\", \"+254700000001\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/alerts/send-sms/",
+              "host": ["{{baseUrl}}"],
+              "path": ["alerts", "send-sms", ""]
+            }
+          }
+        },
+        {
+          "name": "USSD Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone_number\": \"+254700000000\",\n  \"session_id\": \"session123\",\n  \"text\": \"1*2\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/alerts/ussd/",
+              "host": ["{{baseUrl}}"],
+              "path": ["alerts", "ussd", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Dashboard Data",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/analytics/dashboard/",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "dashboard", ""]
+            }
+          }
+        },
+        {
+          "name": "Connectivity Trends",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/analytics/trends/?days=30",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "trends", ""],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "30"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Heatmap Data",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/analytics/heatmap/",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "heatmap", ""]
+            }
+          }
+        },
+        {
+          "name": "AI Predictions",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/analytics/predictions/",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "predictions", ""]
+            }
+          }
+        },
+        {
+          "name": "Generate Report",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/analytics/reports/?location_id={{locationId}}&days=7",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "reports", ""],
+              "query": [
+                {
+                  "key": "location_id",
+                  "value": "{{locationId}}"
+                },
+                {
+                  "key": "days",
+                  "value": "7"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
