@@ -17,24 +17,30 @@ export function Hero() {
                   Smart Rural
                 </span>
                 <br />
-                <span className="text-earth-cream">
-                  Connectivity Assist
-                </span>
+                <span className="text-earth-cream">Connectivity Assist</span>
               </h1>
               <p className="text-base sm:text-lg lg:text-xl text-earth-cream/80 mb-6 lg:mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                AI-powered connectivity mapping for rural African communities. 
-                Report via USSD (*123*1#), get SMS alerts, access real-time insights.
+                AI-powered connectivity mapping for rural African communities.
+                Report via USSD (*123*1#), get SMS alerts, access real-time
+                insights.
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 animate-fade-in-up delay-300 justify-center lg:justify-start">
               <Link href="/auth/signup" className="w-full sm:w-auto">
-                <Button size="lg" className="bg-gradient-to-r from-earth-gold to-earth-olive hover:from-earth-brown hover:to-earth-darkGreen text-earth-cream px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-semibold border-0 btn-curvy w-full sm:w-auto">
+                <Button
+                  size="lg"
+                  className="bg-gradient-to-r from-earth-gold to-earth-olive hover:from-earth-brown hover:to-earth-darkGreen text-earth-cream px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-semibold border-0 btn-curvy w-full sm:w-auto"
+                >
                   Get Started
                 </Button>
               </Link>
               <Link href="#features" className="w-full sm:w-auto">
-                <Button size="lg" variant="outline" className="px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg btn-curvy glass-card border-earth-cream/30 text-earth-cream hover:bg-earth-cream/10 w-full sm:w-auto">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg btn-curvy glass-card border-earth-cream/30 text-earth-cream hover:bg-earth-cream/10 w-full sm:w-auto"
+                >
                   Learn More
                 </Button>
               </Link>
@@ -48,10 +54,12 @@ export function Hero() {
               <div className="w-full h-64 sm:h-80 lg:h-96 bg-gradient-to-br from-earth-olive/20 to-earth-brown/20 rounded-2xl lg:rounded-3xl border border-earth-cream/10 flex items-center justify-center">
                 <div className="text-center px-4">
                   <Globe className="w-16 sm:w-20 lg:w-24 h-16 sm:h-20 lg:h-24 text-earth-gold mx-auto mb-3 lg:mb-4 animate-spin-slow" />
-                  <p className="text-earth-cream/70 text-sm sm:text-base">Rural Connectivity Dashboard</p>
+                  <p className="text-earth-cream/70 text-sm sm:text-base">
+                    Rural Connectivity Dashboard
+                  </p>
                 </div>
               </div>
-              
+
               {/* Floating elements - responsive sizes */}
               <div className="absolute -top-2 sm:-top-4 -left-2 sm:-left-4 w-12 sm:w-16 h-12 sm:h-16 bg-earth-olive rounded-xl sm:rounded-2xl flex items-center justify-center animate-float">
                 <Shield className="w-6 sm:w-8 h-6 sm:h-8 text-earth-cream" />

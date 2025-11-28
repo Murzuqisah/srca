@@ -1,28 +1,28 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { OfflineIndicator } from "@/components/offline-indicator";
-import { PWAInit } from "@/components/pwa-init";
+import type { Metadata } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
+import './globals.css';
+import { ThemeProvider } from '@/components/theme-provider';
+import { OfflineIndicator } from '@/components/offline-indicator';
+import { PWAInit } from '@/components/pwa-init';
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
 });
 
 export const metadata: Metadata = {
-  title: "SRCA - Smart Rural Connectivity Assist",
-  description: "AI-powered connectivity mapping for rural Africa",
-  manifest: "/manifest.json",
+  title: 'SRCA - Smart Rural Connectivity Assist',
+  description: 'AI-powered connectivity mapping for rural Africa',
+  manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
-    statusBarStyle: "default",
-    title: "SRCA",
+    statusBarStyle: 'default',
+    title: 'SRCA',
   },
 };
 

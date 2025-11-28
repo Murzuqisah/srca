@@ -15,7 +15,7 @@ export function InstallPrompt() {
     <div className="fixed bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 md:left-auto md:right-4 md:w-80 bg-earth-olive text-earth-cream p-3 sm:p-4 rounded-lg shadow-lg z-50">
       <div className="flex items-start justify-between mb-2">
         <h3 className="font-semibold text-sm sm:text-base">Install SRCA</h3>
-        <button 
+        <button
           onClick={() => setDismissed(true)}
           className="text-earth-cream/70 hover:text-earth-cream p-1 -m-1"
         >
@@ -25,7 +25,7 @@ export function InstallPrompt() {
       <p className="text-xs sm:text-sm mb-3 text-earth-cream/90 leading-relaxed">
         Install for offline access and faster reporting.
       </p>
-      <Button 
+      <Button
         onClick={installApp}
         size="sm"
         className="bg-earth-gold text-earth-darkGreen hover:bg-earth-cream w-full text-sm font-medium"

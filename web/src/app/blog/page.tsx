@@ -1,44 +1,48 @@
-"use client"
+'use client';
 
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
-import { ArrowRight, Calendar, User } from "lucide-react"
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { ArrowRight, Calendar, User } from 'lucide-react';
 
 const posts = [
   {
-    slug: "connectivity-gap-africa",
+    slug: 'connectivity-gap-africa',
     title: "Understanding Africa's Connectivity Gap",
-    excerpt: "A deep dive into the challenges and opportunities in bridging Africa's digital divide.",
-    author: "Amara Mensah",
-    date: "2025-02-15",
-    category: "Insights",
+    excerpt:
+      "A deep dive into the challenges and opportunities in bridging Africa's digital divide.",
+    author: 'Amara Mensah',
+    date: '2025-02-15',
+    category: 'Insights',
   },
   {
-    slug: "ai-connectivity-analysis",
-    title: "How AI is Revolutionizing Connectivity Analysis",
-    excerpt: "Discover how machine learning algorithms are transforming how we understand network performance.",
-    author: "Alex Okonkwo",
-    date: "2025-02-10",
-    category: "Technology",
+    slug: 'ai-connectivity-analysis',
+    title: 'How AI is Revolutionizing Connectivity Analysis',
+    excerpt:
+      'Discover how machine learning algorithms are transforming how we understand network performance.',
+    author: 'Alex Okonkwo',
+    date: '2025-02-10',
+    category: 'Technology',
   },
   {
-    slug: "government-role-connectivity",
-    title: "The Role of Government in Connectivity Planning",
-    excerpt: "Why strategic government initiatives are crucial for infrastructure development.",
-    author: "David Kipchoge",
-    date: "2025-02-05",
-    category: "Policy",
+    slug: 'government-role-connectivity',
+    title: 'The Role of Government in Connectivity Planning',
+    excerpt:
+      'Why strategic government initiatives are crucial for infrastructure development.',
+    author: 'David Kipchoge',
+    date: '2025-02-05',
+    category: 'Policy',
   },
   {
-    slug: "school-connectivity-impact",
-    title: "Impact of Connectivity on Educational Outcomes",
-    excerpt: "Research findings on how reliable internet access improves learning outcomes.",
-    author: "Sarah Johnson",
-    date: "2025-01-30",
-    category: "Research",
+    slug: 'school-connectivity-impact',
+    title: 'Impact of Connectivity on Educational Outcomes',
+    excerpt:
+      'Research findings on how reliable internet access improves learning outcomes.',
+    author: 'Sarah Johnson',
+    date: '2025-01-30',
+    category: 'Research',
   },
-]
+];
 
 export default function BlogPage() {
   return (
@@ -59,7 +63,8 @@ export default function BlogPage() {
       <section className="px-4 sm:px-6 lg:px-8 py-16 md:py-24 max-w-4xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-bold mb-6">Blog</h1>
         <p className="text-lg text-muted-foreground">
-          Insights, research, and perspectives on connectivity, technology, and digital transformation in Africa.
+          Insights, research, and perspectives on connectivity, technology, and
+          digital transformation in Africa.
         </p>
       </section>
 
@@ -74,7 +79,9 @@ export default function BlogPage() {
               <span className="text-sm text-muted-foreground">Featured</span>
             </div>
             <h2 className="text-3xl font-bold mb-4">{posts[0].title}</h2>
-            <p className="text-lg text-muted-foreground mb-6">{posts[0].excerpt}</p>
+            <p className="text-lg text-muted-foreground mb-6">
+              {posts[0].excerpt}
+            </p>
             <div className="flex justify-between items-center">
               <div className="flex gap-4 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1">
@@ -104,8 +111,12 @@ export default function BlogPage() {
                     {post.category}
                   </span>
                 </div>
-                <h3 className="text-xl font-bold mb-3 flex-grow">{post.title}</h3>
-                <p className="text-muted-foreground mb-4 flex-grow">{post.excerpt}</p>
+                <h3 className="text-xl font-bold mb-3 flex-grow">
+                  {post.title}
+                </h3>
+                <p className="text-muted-foreground mb-4 flex-grow">
+                  {post.excerpt}
+                </p>
                 <div className="flex justify-between items-center text-sm text-muted-foreground border-t border-border pt-4">
                   <span>{post.author}</span>
                   <span>{new Date(post.date).toLocaleDateString()}</span>
@@ -119,9 +130,12 @@ export default function BlogPage() {
       {/* Newsletter CTA */}
       <section className="px-4 sm:px-6 lg:px-8 py-16 md:py-24 bg-secondary/30">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4">Subscribe to Our Newsletter</h2>
+          <h2 className="text-3xl font-bold mb-4">
+            Subscribe to Our Newsletter
+          </h2>
           <p className="text-lg text-muted-foreground mb-8">
-            Get the latest insights on connectivity and digital transformation in Africa.
+            Get the latest insights on connectivity and digital transformation
+            in Africa.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
             <input
@@ -129,7 +143,9 @@ export default function BlogPage() {
               placeholder="Enter your email"
               className="flex-1 px-4 py-2 border border-border rounded-lg bg-background"
             />
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90">Subscribe</Button>
+            <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
+              Subscribe
+            </Button>
           </div>
         </div>
       </section>
@@ -141,5 +157,5 @@ export default function BlogPage() {
         </div>
       </footer>
     </div>
-  )
+  );
 }

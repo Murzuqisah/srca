@@ -6,17 +6,20 @@ const features = [
   {
     icon: Smartphone,
     title: 'USSD Reporting',
-    description: 'Dial *123*1# on any phone to report connectivity issues instantly.',
+    description:
+      'Dial *123*1# on any phone to report connectivity issues instantly.',
   },
   {
     icon: Brain,
     title: 'AI Analysis',
-    description: 'Vertex AI provides smart recommendations and network optimization.',
+    description:
+      'Vertex AI provides smart recommendations and network optimization.',
   },
   {
     icon: MapPin,
     title: 'Coverage Maps',
-    description: 'Real-time connectivity quality maps for rural African communities.',
+    description:
+      'Real-time connectivity quality maps for rural African communities.',
   },
   {
     icon: Bell,
@@ -27,14 +30,18 @@ const features = [
 
 export function Features() {
   return (
-    <section id="features" className="py-12 sm:py-16 lg:py-20 px-3 sm:px-6 lg:px-8">
+    <section
+      id="features"
+      className="py-12 sm:py-16 lg:py-20 px-3 sm:px-6 lg:px-8"
+    >
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-8 sm:mb-12 lg:mb-16">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-earth-cream mb-3 sm:mb-4">
             Connectivity for Everyone
           </h2>
           <p className="text-base sm:text-lg text-earth-cream/80 max-w-2xl mx-auto">
-            Designed for rural Africa with offline-first approach and universal access
+            Designed for rural Africa with offline-first approach and universal
+            access
           </p>
         </div>
 

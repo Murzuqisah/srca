@@ -1,28 +1,42 @@
-"use client"
+'use client';
 
-import { useEffect, useState } from "react"
-import { Card } from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend, ResponsiveContainer } from "recharts"
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
-import { Wifi, Activity, Clock, Zap, AlertCircle } from "lucide-react"
+import { useEffect, useState } from 'react';
+import { Card } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import {
+  LineChart,
+  Line,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Legend,
+  ResponsiveContainer,
+} from 'recharts';
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from '@/components/ui/chart';
+import { Wifi, Activity, Clock, Zap, AlertCircle } from 'lucide-react';
 
-import { ConnectivityMap } from "@/components/connectivity-map"
-import { ThemeSwitcher } from "@/components/theme-switcher"
-import { Badge } from "@/components/ui/badge"
+import { ConnectivityMap } from '@/components/connectivity-map';
+import { ThemeSwitcher } from '@/components/theme-switcher';
+import { Badge } from '@/components/ui/badge';
 
 interface SchoolDashboardStats {
-  current_speed: number
-  signal_strength: number
-  uptime: number
-  latency: number
-  performance_data: Array<{ time: string; speed: number; signal: number }>
-  usage_data: Array<{ hour: string; users: number; bandwidth: number }>
+  current_speed: number;
+  signal_strength: number;
+  uptime: number;
+  latency: number;
+  performance_data: Array<{ time: string; speed: number; signal: number }>;
+  usage_data: Array<{ hour: string; users: number; bandwidth: number }>;
 }
 
 export default function SchoolDashboard() {
-  const [stats, setStats] = useState<SchoolDashboardStats | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [stats, setStats] = useState<SchoolDashboardStats | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -33,51 +47,55 @@ export default function SchoolDashboard() {
           uptime: 99.8,
           latency: 24,
           performance_data: [
-            { time: "08:00", speed: 35, signal: 75 },
-            { time: "09:00", speed: 42, signal: 78 },
-            { time: "10:00", speed: 48, signal: 82 },
-            { time: "11:00", speed: 52, signal: 85 },
-            { time: "12:00", speed: 45, signal: 80 },
-            { time: "13:00", speed: 38, signal: 76 },
+            { time: '08:00', speed: 35, signal: 75 },
+            { time: '09:00', speed: 42, signal: 78 },
+            { time: '10:00', speed: 48, signal: 82 },
+            { time: '11:00', speed: 52, signal: 85 },
+            { time: '12:00', speed: 45, signal: 80 },
+            { time: '13:00', speed: 38, signal: 76 },
           ],
           usage_data: [
-            { hour: "08:00", users: 120, bandwidth: 15 },
-            { hour: "09:00", users: 180, bandwidth: 28 },
-            { hour: "10:00", users: 220, bandwidth: 42 },
-            { hour: "11:00", users: 240, bandwidth: 55 },
-            { hour: "12:00", users: 200, bandwidth: 38 },
-            { hour: "13:00", users: 150, bandwidth: 22 },
+            { hour: '08:00', users: 120, bandwidth: 15 },
+            { hour: '09:00', users: 180, bandwidth: 28 },
+            { hour: '10:00', users: 220, bandwidth: 42 },
+            { hour: '11:00', users: 240, bandwidth: 55 },
+            { hour: '12:00', users: 200, bandwidth: 38 },
+            { hour: '13:00', users: 150, bandwidth: 22 },
           ],
-        })
+        });
       } catch (error) {
-        console.error("Failed to fetch school dashboard data:", error)
+        console.error('Failed to fetch school dashboard data:', error);
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
-    }
+    };
 
-    fetchData()
-  }, [])
+    fetchData();
+  }, []);
 
   const getSignalColor = (strength: number) => {
-    if (strength >= 80) return "text-green-600"
-    if (strength >= 60) return "text-yellow-600"
-    return "text-red-600"
-  }
+    if (strength >= 80) return 'text-green-600';
+    if (strength >= 60) return 'text-yellow-600';
+    return 'text-red-600';
+  };
 
   const getSignalBadgeVariant = (strength: number) => {
-    if (strength >= 80) return "default"
-    if (strength >= 60) return "secondary"
-    return "destructive"
-  }
+    if (strength >= 80) return 'default';
+    if (strength >= 60) return 'secondary';
+    return 'destructive';
+  };
 
   return (
     <div className="min-h-screen bg-background">
       <main className="p-4 sm:p-6 lg:p-8">
         <div className="flex justify-between items-start mb-8">
           <div>
-            <h1 className="text-3xl font-bold">School Connectivity Dashboard</h1>
-            <p className="text-muted-foreground mt-2">Real-time network performance monitoring</p>
+            <h1 className="text-3xl font-bold">
+              School Connectivity Dashboard
+            </h1>
+            <p className="text-muted-foreground mt-2">
+              Real-time network performance monitoring
+            </p>
           </div>
           <ThemeSwitcher />
         </div>
@@ -86,8 +104,12 @@ export default function SchoolDashboard() {
           <Card className="p-6 border-l-4 border-l-blue-600 bg-card/50 backdrop-blur-sm">
             <div className="flex justify-between items-start">
               <div>
-                <p className="text-sm text-muted-foreground font-medium">Internet Speed</p>
-                <p className="text-3xl font-bold mt-2">{stats?.current_speed || 0} Mbps</p>
+                <p className="text-sm text-muted-foreground font-medium">
+                  Internet Speed
+                </p>
+                <p className="text-3xl font-bold mt-2">
+                  {stats?.current_speed || 0} Mbps
+                </p>
                 <Badge className="mt-3">Good</Badge>
               </div>
               <div className="p-3 bg-blue-600/10 rounded-lg">
@@ -98,11 +120,18 @@ export default function SchoolDashboard() {
           <Card className="p-6 border-l-4 border-l-green-600 bg-card/50 backdrop-blur-sm">
             <div className="flex justify-between items-start">
               <div>
-                <p className="text-sm text-muted-foreground font-medium">Signal Strength</p>
-                <p className={`text-3xl font-bold mt-2 ${getSignalColor(stats?.signal_strength || 0)}`}>
+                <p className="text-sm text-muted-foreground font-medium">
+                  Signal Strength
+                </p>
+                <p
+                  className={`text-3xl font-bold mt-2 ${getSignalColor(stats?.signal_strength || 0)}`}
+                >
                   {stats?.signal_strength || 0}%
                 </p>
-                <Badge variant={getSignalBadgeVariant(stats?.signal_strength || 0)} className="mt-3">
+                <Badge
+                  variant={getSignalBadgeVariant(stats?.signal_strength || 0)}
+                  className="mt-3"
+                >
                   Excellent
                 </Badge>
               </div>
@@ -114,7 +143,9 @@ export default function SchoolDashboard() {
           <Card className="p-6 border-l-4 border-l-purple-600 bg-card/50 backdrop-blur-sm">
             <div className="flex justify-between items-start">
               <div>
-                <p className="text-sm text-muted-foreground font-medium">Uptime</p>
+                <p className="text-sm text-muted-foreground font-medium">
+                  Uptime
+                </p>
                 <p className="text-3xl font-bold mt-2">{stats?.uptime || 0}%</p>
                 <div className="flex items-center gap-1 mt-3">
                   <Activity className="w-3 h-3 text-green-600" />
@@ -129,8 +160,12 @@ export default function SchoolDashboard() {
           <Card className="p-6 border-l-4 border-l-amber-600 bg-card/50 backdrop-blur-sm">
             <div className="flex justify-between items-start">
               <div>
-                <p className="text-sm text-muted-foreground font-medium">Latency</p>
-                <p className="text-3xl font-bold mt-2">{stats?.latency || 0}ms</p>
+                <p className="text-sm text-muted-foreground font-medium">
+                  Latency
+                </p>
+                <p className="text-3xl font-bold mt-2">
+                  {stats?.latency || 0}ms
+                </p>
                 <Badge variant="outline" className="mt-3">
                   Optimal
                 </Badge>
@@ -153,16 +188,18 @@ export default function SchoolDashboard() {
           {/* Performance Tab */}
           <TabsContent value="performance">
             <Card className="p-6">
-              <h2 className="text-xl font-semibold mb-4">Today's Performance</h2>
+              <h2 className="text-xl font-semibold mb-4">
+                Today's Performance
+              </h2>
               <ChartContainer
                 config={{
                   speed: {
-                    label: "Speed (Mbps)",
-                    color: "hsl(var(--chart-1))",
+                    label: 'Speed (Mbps)',
+                    color: 'hsl(var(--chart-1))',
                   },
                   signal: {
-                    label: "Signal (%)",
-                    color: "hsl(var(--chart-2))",
+                    label: 'Signal (%)',
+                    color: 'hsl(var(--chart-2))',
                   },
                 }}
                 className="h-[300px]"
@@ -174,8 +211,20 @@ export default function SchoolDashboard() {
                     <YAxis />
                     <ChartTooltip content={<ChartTooltipContent />} />
                     <Legend />
-                    <Line type="monotone" dataKey="speed" stroke="var(--color-speed)" strokeWidth={2} name="Speed" />
-                    <Line type="monotone" dataKey="signal" stroke="var(--color-signal)" strokeWidth={2} name="Signal" />
+                    <Line
+                      type="monotone"
+                      dataKey="speed"
+                      stroke="var(--color-speed)"
+                      strokeWidth={2}
+                      name="Speed"
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="signal"
+                      stroke="var(--color-signal)"
+                      strokeWidth={2}
+                      name="Signal"
+                    />
                   </LineChart>
                 </ResponsiveContainer>
               </ChartContainer>
@@ -184,7 +233,9 @@ export default function SchoolDashboard() {
 
           <TabsContent value="map">
             <Card className="p-6">
-              <h2 className="text-xl font-semibold mb-4">School Network Coverage</h2>
+              <h2 className="text-xl font-semibold mb-4">
+                School Network Coverage
+              </h2>
               <ConnectivityMap
                 connectivityData={[
                   { latitude: -1.3521, longitude: 36.7784, weight: 0.82 },
@@ -205,8 +256,8 @@ export default function SchoolDashboard() {
                 <ChartContainer
                   config={{
                     users: {
-                      label: "Users",
-                      color: "hsl(var(--chart-1))",
+                      label: 'Users',
+                      color: 'hsl(var(--chart-1))',
                     },
                   }}
                   className="h-[300px]"
@@ -217,7 +268,11 @@ export default function SchoolDashboard() {
                       <XAxis dataKey="hour" />
                       <YAxis />
                       <ChartTooltip content={<ChartTooltipContent />} />
-                      <Bar dataKey="users" fill="var(--color-users)" name="Users" />
+                      <Bar
+                        dataKey="users"
+                        fill="var(--color-users)"
+                        name="Users"
+                      />
                     </BarChart>
                   </ResponsiveContainer>
                 </ChartContainer>
@@ -228,8 +283,8 @@ export default function SchoolDashboard() {
                 <ChartContainer
                   config={{
                     bandwidth: {
-                      label: "Bandwidth (GB)",
-                      color: "hsl(var(--chart-2))",
+                      label: 'Bandwidth (GB)',
+                      color: 'hsl(var(--chart-2))',
                     },
                   }}
                   className="h-[300px]"
@@ -257,26 +312,29 @@ export default function SchoolDashboard() {
           {/* Status History Tab */}
           <TabsContent value="status">
             <Card className="p-6">
-              <h2 className="text-xl font-semibold mb-4">Recent Network Events</h2>
+              <h2 className="text-xl font-semibold mb-4">
+                Recent Network Events
+              </h2>
               <div className="space-y-3">
                 {[
                   {
-                    type: "success",
-                    title: "Network Stable",
-                    time: "2 hours ago",
-                    description: "All systems operating normally",
+                    type: 'success',
+                    title: 'Network Stable',
+                    time: '2 hours ago',
+                    description: 'All systems operating normally',
                   },
                   {
-                    type: "warning",
-                    title: "Signal Fluctuation",
-                    time: "4 hours ago",
-                    description: "Temporary signal drops detected but recovered",
+                    type: 'warning',
+                    title: 'Signal Fluctuation',
+                    time: '4 hours ago',
+                    description:
+                      'Temporary signal drops detected but recovered',
                   },
                   {
-                    type: "info",
-                    title: "Speed Test Completed",
-                    time: "6 hours ago",
-                    description: "Average speed: 45 Mbps",
+                    type: 'info',
+                    title: 'Speed Test Completed',
+                    time: '6 hours ago',
+                    description: 'Average speed: 45 Mbps',
                   },
                 ].map((event, idx) => (
                   <div
@@ -286,8 +344,12 @@ export default function SchoolDashboard() {
                     <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-primary" />
                     <div className="flex-1">
                       <p className="font-semibold">{event.title}</p>
-                      <p className="text-sm text-muted-foreground">{event.description}</p>
-                      <p className="text-xs text-muted-foreground mt-1">{event.time}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {event.description}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {event.time}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -297,5 +359,5 @@ export default function SchoolDashboard() {
         </Tabs>
       </main>
     </div>
-  )
+  );
 }

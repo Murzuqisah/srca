@@ -1,57 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SRCA - Offline</title>
     <style>
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background: linear-gradient(135deg, #283618, #606c38);
-            color: #fefae0;
-            margin: 0;
-            padding: 20px;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .container {
-            text-align: center;
-            max-width: 400px;
-            padding: 40px;
-            background: rgba(254, 250, 224, 0.1);
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-        }
-        h1 { color: #dda15e; margin-bottom: 20px; }
-        .icon { font-size: 64px; margin-bottom: 20px; }
-        button {
-            background: #bc6c25;
-            color: #fefae0;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 25px;
-            cursor: pointer;
-            margin-top: 20px;
-        }
-        button:hover { background: #dda15e; }
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: linear-gradient(135deg, #283618, #606c38);
+        color: #fefae0;
+        margin: 0;
+        padding: 20px;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .container {
+        text-align: center;
+        max-width: 400px;
+        padding: 40px;
+        background: rgba(254, 250, 224, 0.1);
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+      }
+      h1 {
+        color: #dda15e;
+        margin-bottom: 20px;
+      }
+      .icon {
+        font-size: 64px;
+        margin-bottom: 20px;
+      }
+      button {
+        background: #bc6c25;
+        color: #fefae0;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 25px;
+        cursor: pointer;
+        margin-top: 20px;
+      }
+      button:hover {
+        background: #dda15e;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <div class="container">
-        <div class="icon">📡</div>
-        <h1>You're Offline</h1>
-        <p>SRCA works offline! You can still:</p>
-        <ul style="text-align: left; margin: 20px 0;">
-            <li>View cached connectivity data</li>
-            <li>Report issues (synced when online)</li>
-            <li>Access emergency contacts</li>
-        </ul>
-        <button onclick="window.location.reload()">Try Again</button>
-        <p style="margin-top: 20px; font-size: 14px; opacity: 0.8;">
-            Emergency: Police 999 | Ambulance 911
-        </p>
+      <div class="icon">📡</div>
+      <h1>You're Offline</h1>
+      <p>SRCA works offline! You can still:</p>
+      <ul style="text-align: left; margin: 20px 0">
+        <li>View cached connectivity data</li>
+        <li>Report issues (synced when online)</li>
+        <li>Access emergency contacts</li>
+      </ul>
+      <button onclick="window.location.reload()">Try Again</button>
+      <p style="margin-top: 20px; font-size: 14px; opacity: 0.8">
+        Emergency: Police 999 | Ambulance 911
+      </p>
     </div>
-</body>
+  </body>
 </html>

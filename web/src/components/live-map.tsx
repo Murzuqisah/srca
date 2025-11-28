@@ -1,15 +1,15 @@
-"use client"
+'use client';
 
-import { useEffect, useRef } from 'react'
-import L from 'leaflet'
-import 'leaflet/dist/leaflet.css'
+import { useEffect, useRef } from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 
 const LiveMap = () => {
-  const mapRef = useRef<HTMLDivElement>(null)
-  const mapInstanceRef = useRef<L.Map | null>(null)
+  const mapRef = useRef<HTMLDivElement>(null);
+  const mapInstanceRef = useRef<L.Map | null>(null);
 
   useEffect(() => {
-    if (!mapRef.current || mapInstanceRef.current) return
+    if (!mapRef.current || mapInstanceRef.current) return;
 
     // Initialize map
     const map = L.map(mapRef.current, {
@@ -20,15 +20,18 @@ const LiveMap = () => {
       dragging: false,
       scrollWheelZoom: false,
       doubleClickZoom: false,
-      touchZoom: false
-    })
+      touchZoom: false,
+    });
 
     // Dark tile layer
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '',
-      subdomains: 'abcd',
-      maxZoom: 19
-    }).addTo(map)
+    L.tileLayer(
+      'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+      {
+        attribution: '',
+        subdomains: 'abcd',
+        maxZoom: 19,
+      }
+    ).addTo(map);
 
     // Network coverage points
     const coveragePoints = [
@@ -40,23 +43,27 @@ const LiveMap = () => {
       { lat: -17.8252, lng: 31.0335, strength: 'high', name: 'Harare' },
       { lat: -26.2041, lng: 28.0473, strength: 'high', name: 'Johannesburg' },
       { lat: 9.0579, lng: 7.4951, strength: 'medium', name: 'Abuja' },
-      { lat: 5.6037, lng: -0.1870, strength: 'low', name: 'Accra' },
-      { lat: 15.5007, lng: 32.5599, strength: 'medium', name: 'Khartoum' }
-    ]
+      { lat: 5.6037, lng: -0.187, strength: 'low', name: 'Accra' },
+      { lat: 15.5007, lng: 32.5599, strength: 'medium', name: 'Khartoum' },
+    ];
 
     // Add coverage circles with pulsing animation
     coveragePoints.forEach((point, index) => {
-      const color = point.strength === 'high' ? '#606c38' : 
-                   point.strength === 'medium' ? '#dda15e' : '#bc6c25'
-      
+      const color =
+        point.strength === 'high'
+          ? '#606c38'
+          : point.strength === 'medium'
+            ? '#dda15e'
+            : '#bc6c25';
+
       // Main coverage circle
       const circle = L.circle([point.lat, point.lng], {
         color: color,
         fillColor: color,
         fillOpacity: 0.2,
         radius: 100000,
-        weight: 2
-      }).addTo(map)
+        weight: 2,
+      }).addTo(map);
 
       // Pulsing marker
       const pulsingIcon = L.divIcon({
@@ -68,21 +75,21 @@ const LiveMap = () => {
           </div>
         `,
         iconSize: [20, 20],
-        iconAnchor: [10, 10]
-      })
+        iconAnchor: [10, 10],
+      });
 
-      L.marker([point.lat, point.lng], { icon: pulsingIcon }).addTo(map)
-    })
+      L.marker([point.lat, point.lng], { icon: pulsingIcon }).addTo(map);
+    });
 
-    mapInstanceRef.current = map
+    mapInstanceRef.current = map;
 
     return () => {
       if (mapInstanceRef.current) {
-        mapInstanceRef.current.remove()
-        mapInstanceRef.current = null
+        mapInstanceRef.current.remove();
+        mapInstanceRef.current = null;
       }
-    }
-  }, [])
+    };
+  }, []);
 
   return (
     <>
@@ -92,7 +99,7 @@ const LiveMap = () => {
           width: 20px;
           height: 20px;
         }
-        
+
         .pulse-dot {
           position: absolute;
           width: 8px;
@@ -102,7 +109,7 @@ const LiveMap = () => {
           left: 6px;
           z-index: 2;
         }
-        
+
         .pulse-ring {
           position: absolute;
           width: 20px;
@@ -112,7 +119,7 @@ const LiveMap = () => {
           animation: pulse 2s infinite;
           opacity: 0.6;
         }
-        
+
         @keyframes pulse {
           0% {
             transform: scale(0.5);
@@ -124,13 +131,13 @@ const LiveMap = () => {
           }
         }
       `}</style>
-      <div 
-        ref={mapRef} 
+      <div
+        ref={mapRef}
         className="w-full h-full rounded-2xl overflow-hidden"
         style={{ minHeight: '320px' }}
       />
     </>
-  )
-}
+  );
+};
 
-export default LiveMap
+export default LiveMap;

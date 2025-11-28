@@ -1,41 +1,46 @@
-"use client"
+'use client';
 
-import type React from "react"
+import type React from 'react';
 
-import { useState, useCallback } from "react"
-import { useRouter } from "next/navigation"
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { LoadingSpinner } from "@/components/ui/loading-spinner"
-import { AlertCircle } from "lucide-react"
-import { authService } from "@/lib/auth"
+import { useState, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { LoadingSpinner } from '@/components/ui/loading-spinner';
+import { AlertCircle } from 'lucide-react';
+import { authService } from '@/lib/auth';
 
 export default function LoginPage() {
-  const router = useRouter()
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState("")
+  const router = useRouter();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = useCallback(async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (loading) return
-    
-    setError("")
-    setLoading(true)
+  const handleSubmit = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (loading) return;
 
-    try {
-      await authService.login(email.trim(), password)
-      router.push("/dashboard")
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed. Please try again.")
-    } finally {
-      setLoading(false)
-    }
-  }, [email, password, router])
+      setError('');
+      setLoading(true);
+
+      try {
+        await authService.login(email.trim(), password);
+        router.push('/dashboard');
+      } catch (err) {
+        setError(
+          err instanceof Error ? err.message : 'Login failed. Please try again.'
+        );
+      } finally {
+        setLoading(false);
+      }
+    },
+    [email, password, router]
+  );
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -53,7 +58,9 @@ export default function LoginPage() {
         <Card className="w-full max-w-md p-8">
           <div className="mb-8">
             <h1 className="text-3xl font-bold mb-2">Welcome Back</h1>
-            <p className="text-muted-foreground">Sign in to your SRCA account</p>
+            <p className="text-muted-foreground">
+              Sign in to your SRCA account
+            </p>
           </div>
 
           {error && (
@@ -98,27 +105,40 @@ export default function LoginPage() {
               {loading ? (
                 <LoadingSpinner size="sm" text="Signing in..." />
               ) : (
-                "Sign In"
+                'Sign In'
               )}
             </Button>
           </form>
 
           <div className="mt-6 text-center">
             <p className="text-sm text-muted-foreground">
-              Don't have an account?{" "}
-              <Link href="/auth/signup" className="text-primary font-semibold hover:underline">
+              Don't have an account?{' '}
+              <Link
+                href="/auth/signup"
+                className="text-primary font-semibold hover:underline"
+              >
                 Sign Up
               </Link>
             </p>
           </div>
 
           <div className="mt-6 pt-6 border-t border-border">
-            <p className="text-xs text-muted-foreground text-center mb-4">Other login methods coming soon</p>
+            <p className="text-xs text-muted-foreground text-center mb-4">
+              Other login methods coming soon
+            </p>
             <div className="space-y-2">
-              <Button variant="outline" className="w-full bg-transparent" disabled>
+              <Button
+                variant="outline"
+                className="w-full bg-transparent"
+                disabled
+              >
                 Continue with Google
               </Button>
-              <Button variant="outline" className="w-full bg-transparent" disabled>
+              <Button
+                variant="outline"
+                className="w-full bg-transparent"
+                disabled
+              >
                 Continue with Phone
               </Button>
             </div>
@@ -126,5 +146,5 @@ export default function LoginPage() {
         </Card>
       </div>
     </div>
-  )
+  );
 }

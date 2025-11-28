@@ -26,7 +26,10 @@ export function usePWA() {
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
 
     return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener(
+        'beforeinstallprompt',
+        handleBeforeInstallPrompt
+      );
     };
   }, []);
 
@@ -56,6 +59,6 @@ export function usePWA() {
     canInstall,
     installApp,
     requestNotifications,
-    showNotification
+    showNotification,
   };
 }

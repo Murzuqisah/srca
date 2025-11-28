@@ -64,7 +64,7 @@ export function Pricing() {
                   </span>
                 </div>
               )}
-              
+
               <div className="text-center mb-4 sm:mb-6">
                 <h3 className="text-lg sm:text-xl font-bold text-earth-cream mb-2">
                   {plan.name}
@@ -89,10 +89,10 @@ export function Pricing() {
               </ul>
 
               <Link href={plan.href} className="block">
-                <Button 
+                <Button
                   className={`w-full ${
-                    plan.popular 
-                      ? 'bg-earth-gold text-earth-darkGreen hover:bg-earth-cream' 
+                    plan.popular
+                      ? 'bg-earth-gold text-earth-darkGreen hover:bg-earth-cream'
                       : 'bg-earth-olive text-earth-cream hover:bg-earth-brown'
                   }`}
                 >

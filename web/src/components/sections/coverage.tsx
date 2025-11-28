@@ -3,15 +3,38 @@
 import { MapPin, Users, Signal, Zap } from 'lucide-react';
 
 const stats = [
-  { icon: MapPin, label: 'Locations', value: '5+', description: 'Kenyan communities' },
-  { icon: Users, label: 'Reports', value: '500+', description: 'Community reports' },
-  { icon: Signal, label: 'Coverage', value: '85%', description: 'Network availability' },
-  { icon: Zap, label: 'Response', value: '<2min', description: 'USSD response time' },
+  {
+    icon: MapPin,
+    label: 'Locations',
+    value: '5+',
+    description: 'Kenyan communities',
+  },
+  {
+    icon: Users,
+    label: 'Reports',
+    value: '500+',
+    description: 'Community reports',
+  },
+  {
+    icon: Signal,
+    label: 'Coverage',
+    value: '85%',
+    description: 'Network availability',
+  },
+  {
+    icon: Zap,
+    label: 'Response',
+    value: '<2min',
+    description: 'USSD response time',
+  },
 ];
 
 export function Coverage() {
   return (
-    <section id="coverage" className="py-12 sm:py-16 lg:py-20 px-3 sm:px-6 lg:px-8 bg-earth-darkGreen/20">
+    <section
+      id="coverage"
+      className="py-12 sm:py-16 lg:py-20 px-3 sm:px-6 lg:px-8 bg-earth-darkGreen/20"
+    >
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-8 sm:mb-12 lg:mb-16">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-earth-cream mb-3 sm:mb-4">
@@ -50,16 +73,25 @@ export function Coverage() {
               Emergency Access: *123*1#
             </h3>
             <p className="text-sm sm:text-base text-earth-cream/80 mb-4 sm:mb-6">
-              Works on any phone, even basic feature phones. No internet required.
+              Works on any phone, even basic feature phones. No internet
+              required.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-left">
               <div className="bg-earth-cream/5 p-3 sm:p-4 rounded-lg">
-                <div className="text-sm font-medium text-earth-gold mb-1">Report Issues</div>
-                <div className="text-xs sm:text-sm text-earth-cream/70">Signal, speed, outages</div>
+                <div className="text-sm font-medium text-earth-gold mb-1">
+                  Report Issues
+                </div>
+                <div className="text-xs sm:text-sm text-earth-cream/70">
+                  Signal, speed, outages
+                </div>
               </div>
               <div className="bg-earth-cream/5 p-3 sm:p-4 rounded-lg">
-                <div className="text-sm font-medium text-earth-gold mb-1">Get Help</div>
-                <div className="text-xs sm:text-sm text-earth-cream/70">Tips, status, emergency</div>
+                <div className="text-sm font-medium text-earth-gold mb-1">
+                  Get Help
+                </div>
+                <div className="text-xs sm:text-sm text-earth-cream/70">
+                  Tips, status, emergency
+                </div>
               </div>
             </div>
           </div>

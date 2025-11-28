@@ -8,7 +8,9 @@ export function PWAInit() {
 
   useEffect(() => {
     // Request notification permission on first visit
-    const hasRequestedNotifications = localStorage.getItem('srca-notifications-requested');
+    const hasRequestedNotifications = localStorage.getItem(
+      'srca-notifications-requested'
+    );
     if (!hasRequestedNotifications) {
       setTimeout(() => {
         requestNotifications().then(() => {

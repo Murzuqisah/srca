@@ -1,73 +1,90 @@
-"use client"
+'use client';
 
-import type React from "react"
+import type React from 'react';
 
-import { useState } from "react"
-import { useRouter } from "next/navigation"
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { AlertCircle, Loader2, CheckCircle } from "lucide-react"
-import { authService } from "@/lib/auth"
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { AlertCircle, Loader2, CheckCircle } from 'lucide-react';
+import { authService } from '@/lib/auth';
 
-type UserRole = "admin" | "ngo" | "government" | "school" | "community"
+type UserRole = 'admin' | 'ngo' | 'government' | 'school' | 'community';
 
 export default function SignupPage() {
-  const router = useRouter()
+  const router = useRouter();
   const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-    confirmPassword: "",
-    firstName: "",
-    lastName: "",
-    organization: "",
-    role: "" as UserRole,
-    region: "",
-  })
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState("")
-  const [success, setSuccess] = useState(false)
+    email: '',
+    password: '',
+    confirmPassword: '',
+    firstName: '',
+    lastName: '',
+    organization: '',
+    role: '' as UserRole,
+    region: '',
+  });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState(false);
 
   const roles: { value: UserRole; label: string }[] = [
-    { value: "admin", label: "System Administrator" },
-    { value: "ngo", label: "NGO Representative" },
-    { value: "government", label: "Government Official" },
-    { value: "school", label: "School Representative" },
-    { value: "community", label: "Community Member" },
-  ]
+    { value: 'admin', label: 'System Administrator' },
+    { value: 'ngo', label: 'NGO Representative' },
+    { value: 'government', label: 'Government Official' },
+    { value: 'school', label: 'School Representative' },
+    { value: 'community', label: 'Community Member' },
+  ];
 
-  const regions = ["East Africa", "West Africa", "Central Africa", "Southern Africa", "North Africa"]
+  const regions = [
+    'East Africa',
+    'West Africa',
+    'Central Africa',
+    'Southern Africa',
+    'North Africa',
+  ];
 
   const handleInputChange = (field: string, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }))
-  }
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
 
   const validateForm = () => {
-    if (!formData.email || !formData.password || !formData.firstName || !formData.lastName) {
-      setError("Please fill in all required fields")
-      return false
+    if (
+      !formData.email ||
+      !formData.password ||
+      !formData.firstName ||
+      !formData.lastName
+    ) {
+      setError('Please fill in all required fields');
+      return false;
     }
     if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match")
-      return false
+      setError('Passwords do not match');
+      return false;
     }
     if (formData.password.length < 8) {
-      setError("Password must be at least 8 characters")
-      return false
+      setError('Password must be at least 8 characters');
+      return false;
     }
-    return true
-  }
+    return true;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError("")
+    e.preventDefault();
+    setError('');
 
-    if (!validateForm()) return
+    if (!validateForm()) return;
 
-    setLoading(true)
+    setLoading(true);
 
     try {
       await authService.register({
@@ -76,18 +93,22 @@ export default function SignupPage() {
         password: formData.password,
         full_name: `${formData.firstName} ${formData.lastName}`,
         role: formData.role,
-      })
+      });
 
-      setSuccess(true)
+      setSuccess(true);
       setTimeout(() => {
-        router.push("/auth/login")
-      }, 2000)
+        router.push('/auth/login');
+      }, 2000);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Registration failed. Please try again.")
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Registration failed. Please try again.'
+      );
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   if (success) {
     return (
@@ -104,12 +125,13 @@ export default function SignupPage() {
             <CheckCircle className="w-16 h-16 text-primary mx-auto mb-4" />
             <h2 className="text-2xl font-bold mb-2">Account Created!</h2>
             <p className="text-muted-foreground mb-4">
-              Your account has been successfully created. Redirecting to login...
+              Your account has been successfully created. Redirecting to
+              login...
             </p>
           </Card>
         </div>
       </div>
-    )
+    );
   }
 
   return (
@@ -128,7 +150,9 @@ export default function SignupPage() {
         <Card className="w-full max-w-2xl p-8">
           <div className="mb-8">
             <h1 className="text-3xl font-bold mb-2">Create Your Account</h1>
-            <p className="text-muted-foreground">Join SRCA to start mapping connectivity</p>
+            <p className="text-muted-foreground">
+              Join SRCA to start mapping connectivity
+            </p>
           </div>
 
           {error && (
@@ -146,7 +170,9 @@ export default function SignupPage() {
                   id="firstName"
                   placeholder="John"
                   value={formData.firstName}
-                  onChange={(e) => handleInputChange("firstName", e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange('firstName', e.target.value)
+                  }
                   required
                   className="mt-2"
                 />
@@ -157,7 +183,9 @@ export default function SignupPage() {
                   id="lastName"
                   placeholder="Doe"
                   value={formData.lastName}
-                  onChange={(e) => handleInputChange("lastName", e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange('lastName', e.target.value)
+                  }
                   required
                   className="mt-2"
                 />
@@ -171,7 +199,7 @@ export default function SignupPage() {
                 type="email"
                 placeholder="you@example.com"
                 value={formData.email}
-                onChange={(e) => handleInputChange("email", e.target.value)}
+                onChange={(e) => handleInputChange('email', e.target.value)}
                 required
                 className="mt-2"
               />
@@ -180,7 +208,10 @@ export default function SignupPage() {
             <div className="grid md:grid-cols-2 gap-4">
               <div>
                 <Label htmlFor="role">User Role*</Label>
-                <Select value={formData.role} onValueChange={(value) => handleInputChange("role", value)}>
+                <Select
+                  value={formData.role}
+                  onValueChange={(value) => handleInputChange('role', value)}
+                >
                   <SelectTrigger className="mt-2">
                     <SelectValue placeholder="Select role" />
                   </SelectTrigger>
@@ -195,7 +226,10 @@ export default function SignupPage() {
               </div>
               <div>
                 <Label htmlFor="region">Region*</Label>
-                <Select value={formData.region} onValueChange={(value) => handleInputChange("region", value)}>
+                <Select
+                  value={formData.region}
+                  onValueChange={(value) => handleInputChange('region', value)}
+                >
                   <SelectTrigger className="mt-2">
                     <SelectValue placeholder="Select region" />
                   </SelectTrigger>
@@ -216,7 +250,9 @@ export default function SignupPage() {
                 id="organization"
                 placeholder="Your organization name"
                 value={formData.organization}
-                onChange={(e) => handleInputChange("organization", e.target.value)}
+                onChange={(e) =>
+                  handleInputChange('organization', e.target.value)
+                }
                 className="mt-2"
               />
             </div>
@@ -229,7 +265,9 @@ export default function SignupPage() {
                   type="password"
                   placeholder="••••••••"
                   value={formData.password}
-                  onChange={(e) => handleInputChange("password", e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange('password', e.target.value)
+                  }
                   required
                   className="mt-2"
                 />
@@ -241,7 +279,9 @@ export default function SignupPage() {
                   type="password"
                   placeholder="••••••••"
                   value={formData.confirmPassword}
-                  onChange={(e) => handleInputChange("confirmPassword", e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange('confirmPassword', e.target.value)
+                  }
                   required
                   className="mt-2"
                 />
@@ -259,15 +299,18 @@ export default function SignupPage() {
                   Creating Account...
                 </>
               ) : (
-                "Create Account"
+                'Create Account'
               )}
             </Button>
           </form>
 
           <div className="mt-6 text-center">
             <p className="text-sm text-muted-foreground">
-              Already have an account?{" "}
-              <Link href="/auth/login" className="text-primary font-semibold hover:underline">
+              Already have an account?{' '}
+              <Link
+                href="/auth/login"
+                className="text-primary font-semibold hover:underline"
+              >
                 Sign In
               </Link>
             </p>
@@ -275,5 +318,5 @@ export default function SignupPage() {
         </Card>
       </div>
     </div>
-  )
+  );
 }

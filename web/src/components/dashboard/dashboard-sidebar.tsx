@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 import {
   Sidebar,
@@ -8,45 +8,65 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarFooter,
-} from "@/components/ui/sidebar"
-import { BarChart3, MapPin, AlertCircle, FileText, LogOut } from "lucide-react"
-import Link from "next/link"
-import { useAuth } from "@/lib/auth-context"
+} from '@/components/ui/sidebar';
+import { BarChart3, MapPin, AlertCircle, FileText, LogOut } from 'lucide-react';
+import Link from 'next/link';
+import { useAuth } from '@/lib/auth-context';
 
 interface DashboardSidebarProps {
-  role: "ngo" | "government" | "school" | "community"
+  role: 'ngo' | 'government' | 'school' | 'community';
 }
 
 export function DashboardSidebar({ role }: DashboardSidebarProps) {
-  const { logout } = useAuth()
+  const { logout } = useAuth();
 
   const menuItems = {
     ngo: [
-      { icon: BarChart3, label: "Dashboard", href: "/dashboard/ngo" },
-      { icon: MapPin, label: "Coverage Map", href: "/dashboard/ngo/map" },
-      { icon: FileText, label: "Reports", href: "/dashboard/ngo/reports" },
-      { icon: AlertCircle, label: "Alerts", href: "/dashboard/ngo/alerts" },
+      { icon: BarChart3, label: 'Dashboard', href: '/dashboard/ngo' },
+      { icon: MapPin, label: 'Coverage Map', href: '/dashboard/ngo/map' },
+      { icon: FileText, label: 'Reports', href: '/dashboard/ngo/reports' },
+      { icon: AlertCircle, label: 'Alerts', href: '/dashboard/ngo/alerts' },
     ],
     government: [
-      { icon: BarChart3, label: "Dashboard", href: "/dashboard/government" },
-      { icon: MapPin, label: "Infrastructure", href: "/dashboard/government/infrastructure" },
-      { icon: FileText, label: "Projects", href: "/dashboard/government/projects" },
-      { icon: AlertCircle, label: "Reports", href: "/dashboard/government/reports" },
+      { icon: BarChart3, label: 'Dashboard', href: '/dashboard/government' },
+      {
+        icon: MapPin,
+        label: 'Infrastructure',
+        href: '/dashboard/government/infrastructure',
+      },
+      {
+        icon: FileText,
+        label: 'Projects',
+        href: '/dashboard/government/projects',
+      },
+      {
+        icon: AlertCircle,
+        label: 'Reports',
+        href: '/dashboard/government/reports',
+      },
     ],
     school: [
-      { icon: BarChart3, label: "Dashboard", href: "/dashboard/school" },
-      { icon: MapPin, label: "Connectivity", href: "/dashboard/school/connectivity" },
-      { icon: FileText, label: "Usage", href: "/dashboard/school/usage" },
+      { icon: BarChart3, label: 'Dashboard', href: '/dashboard/school' },
+      {
+        icon: MapPin,
+        label: 'Connectivity',
+        href: '/dashboard/school/connectivity',
+      },
+      { icon: FileText, label: 'Usage', href: '/dashboard/school/usage' },
     ],
     community: [
-      { icon: BarChart3, label: "Dashboard", href: "/dashboard/community" },
-      { icon: MapPin, label: "My Area", href: "/dashboard/community/area" },
-      { icon: FileText, label: "My Reports", href: "/dashboard/community/reports" },
+      { icon: BarChart3, label: 'Dashboard', href: '/dashboard/community' },
+      { icon: MapPin, label: 'My Area', href: '/dashboard/community/area' },
+      {
+        icon: FileText,
+        label: 'My Reports',
+        href: '/dashboard/community/reports',
+      },
     ],
-  }
+  };
 
-  const items = menuItems[role]
-  const roleLabel = role.charAt(0).toUpperCase() + role.slice(1)
+  const items = menuItems[role];
+  const roleLabel = role.charAt(0).toUpperCase() + role.slice(1);
 
   return (
     <Sidebar>
@@ -77,5 +97,5 @@ export function DashboardSidebar({ role }: DashboardSidebarProps) {
         </button>
       </SidebarFooter>
     </Sidebar>
-  )
+  );
 }
