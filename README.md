@@ -13,28 +13,33 @@ SRCA provides real-time network analysis, USSD reporting (*123*1#), SMS alerts, 
 ## ⚡ Quick Start
 
 ### One-Command Setup
-\`\`\`bash
+```bash
 git clone <repository-url>
 cd smart-rural-connectivity-assist
 cp .env.example .env
 # Edit .env with your API keys
 ./scripts/dev.sh
-\`\`\`
+```
 
 ### Manual Setup
-\`\`\`bash
+```bash
 # Backend
 cd api
 python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+
+# Run migrations and seed data
+python run_migrations.py
+
+# Start API server
 python main.py
 
 # Frontend (new terminal)
 cd web
 npm install
 npm run dev
-\`\`\`
+```
 
 ### Access Points
 - **Web App**: http://localhost:3000
@@ -51,16 +56,95 @@ npm run dev
 - **👥 Multi-User**: Government, NGO, Community, School dashboards
 - **📊 Analytics**: Comprehensive reporting and trends
 
+## 🗄️ Database Schema
+
+The platform uses a comprehensive PostgreSQL schema with the following key tables:
+
+### Core Tables
+- **users**: User accounts with role-based access
+- **locations**: Geographic locations with coordinates
+- **network_providers**: Telecom operators (Safaricom, Airtel, etc.)
+- **connectivity_data**: Network performance measurements
+- **ussd_reports**: Community reports via USSD (*123*1#)
+- **alerts**: System-generated connectivity alerts
+- **sms_notifications**: SMS delivery tracking
+
+### AI & Analytics
+- **ai_analysis**: Vertex AI analysis results
+- **network_predictions**: AI-powered network forecasts
+- **infrastructure_recommendations**: AI-generated upgrade suggestions
+- **analytics_aggregations**: Pre-computed metrics and trends
+
+### Infrastructure
+- **network_towers**: Cell tower locations and specifications
+- **coverage_zones**: Network coverage polygons
+- **infrastructure_issues**: Tower and equipment problems
+- **weather_data**: Weather impact on connectivity
+
+### System Monitoring
+- **audit_logs**: User activity tracking
+- **system_health_metrics**: Platform performance monitoring
+- **api_usage_stats**: API endpoint usage analytics
+- **error_logs**: System error tracking
+- **background_jobs**: Async task management
+
+## 🚀 Database Migrations
+
+### Running Migrations
+```bash
+# Run all migrations and seed data
+cd api
+python run_migrations.py
+
+# Or run migrations manually
+python migrations/migrate.py up
+
+# Check migration status
+python migrations/migrate.py status
+
+# Rollback to specific version
+python migrations/migrate.py down --target 002
+```
+
+### Seeding Data
+```bash
+# Seed all sample data
+python migrations/seed_data.py
+
+# Seed specific data types
+python migrations/seed_data.py --locations
+python migrations/seed_data.py --connectivity 1000
+python migrations/seed_data.py --admin
+```
+
+### Sample Data Included
+- **10 Kenyan locations** (Kibera, Mathare, Mukuru, etc.)
+- **4 network providers** (Safaricom, Airtel, Telkom, Faiba)
+- **500+ connectivity measurements**
+- **100+ USSD reports**
+- **50+ alerts and notifications**
+- **Admin user** (username: admin, password: admin123)
+
 ## 🏗️ Architecture
 
-\`\`\`
+```
 smart-rural-connectivity-assist/
-├── api/          # FastAPI backend
-├── web/          # Next.js frontend
-├── docs/         # Documentation
-├── scripts/      # Utility scripts
-└── data/         # Sample data
-\`\`\`
+├── api/                    # FastAPI backend
+│   ├── migrations/         # Database migrations
+│   │   ├── 001_initial_schema.py
+│   │   ├── 002_ai_analytics_schema.py
+│   │   ├── 003_infrastructure_data.py
+│   │   ├── 004_audit_logs.py
+│   │   ├── migrate.py      # Migration runner
+│   │   └── seed_data.py    # Sample data seeder
+│   ├── models/            # SQLAlchemy models
+│   ├── routes/            # API endpoints
+│   ├── services/          # Business logic
+│   └── run_migrations.py  # Easy setup script
+├── web/                   # Next.js frontend
+├── docs/                  # Documentation
+└── scripts/               # Utility scripts
+```
 
 ## 📚 Documentation
 
@@ -73,7 +157,9 @@ smart-rural-connectivity-assist/
 
 ### Backend
 - **FastAPI** - Modern Python web framework
-- **PostgreSQL** - Primary database
+- **PostgreSQL** - Primary database with UUID primary keys
+- **SQLAlchemy** - ORM with async support
+- **Alembic** - Database migration management
 - **Vertex AI** - Google's AI platform
 - **Africa's Talking** - SMS/USSD services
 
@@ -83,13 +169,46 @@ smart-rural-connectivity-assist/
 - **Tailwind CSS** - Styling
 - **Leaflet** - Interactive maps
 
+## 🔧 Development
+
+### Database Management
+```bash
+# Create new migration
+python migrations/migrate.py create --name "add_new_feature"
+
+# Apply migrations
+python migrations/migrate.py up
+
+# Rollback migrations
+python migrations/migrate.py down --target 001
+
+# Reset database (careful!)
+python migrations/migrate.py down --target 000
+python migrations/migrate.py up
+```
+
+### Adding Sample Data
+```bash
+# Add more connectivity data
+python migrations/seed_data.py --connectivity 2000
+
+# Add more locations
+python migrations/seed_data.py --locations
+
+# Create test users
+python migrations/seed_data.py --admin
+```
+
 ## 🤝 Contributing
 
 1. Fork the repository
 2. Create feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open Pull Request
+3. Run migrations: `python run_migrations.py`
+4. Make your changes
+5. Test thoroughly
+6. Commit changes (`git commit -m 'Add amazing feature'`)
+7. Push to branch (`git push origin feature/amazing-feature`)
+8. Open Pull Request
 
 ## 📄 License
 
