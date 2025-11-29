@@ -50,8 +50,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
 
-  // Skip non-GET requests
-  if (request.method !== 'GET') return;
+  // Skip non-GET requests and non-http(s) schemes
+  if (request.method !== 'GET' || !request.url.startsWith('http')) return;
 
   // API requests - network first with cache fallback
   if (request.url.includes('/api/')) {

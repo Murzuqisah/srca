@@ -30,9 +30,6 @@ const nextConfig = {
       },
     ];
   },
-  // Enable static export for better PWA support
-  output: 'export',
-  trailingSlash: true,
   images: {
     unoptimized: true,
   },
