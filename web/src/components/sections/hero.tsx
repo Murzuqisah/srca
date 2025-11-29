@@ -13,11 +13,11 @@ export function Hero() {
           <div className="space-y-6 lg:space-y-8 text-center lg:text-left">
             <div className="animate-fade-in-up">
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4 lg:mb-6">
-                <span className="bg-gradient-to-r from-earth-gold to-earth-olive bg-clip-text text-transparent">
+                <span style={{background: 'linear-gradient(to right, #dda15e, #606c38)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text'}}>
                   Smart Rural
                 </span>
                 <br />
-                <span className="text-earth-cream">Connectivity Assist</span>
+                <span style={{color: '#fefae0'}}>Connectivity Assist</span>
               </h1>
               <p className="text-base sm:text-lg lg:text-xl text-earth-cream/80 mb-6 lg:mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                 AI-powered connectivity mapping for rural African communities.
@@ -30,7 +30,8 @@ export function Hero() {
               <Link href="/auth/signup" className="w-full sm:w-auto">
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-earth-gold to-earth-olive hover:from-earth-brown hover:to-earth-darkGreen text-earth-cream px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-semibold border-0 btn-curvy w-full sm:w-auto"
+                  className="px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-semibold border-0 btn-curvy w-full sm:w-auto"
+                  style={{background: 'linear-gradient(to right, #dda15e, #606c38)', color: '#fefae0'}}
                 >
                   Get Started
                 </Button>
@@ -39,7 +40,8 @@ export function Hero() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg btn-curvy glass-card border-earth-cream/30 text-earth-cream hover:bg-earth-cream/10 w-full sm:w-auto"
+                  className="px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg btn-curvy w-full sm:w-auto"
+                  style={{border: '2px solid rgba(254, 250, 224, 0.3)', color: '#fefae0', background: 'rgba(254, 250, 224, 0.05)'}}
                 >
                   Learn More
                 </Button>
