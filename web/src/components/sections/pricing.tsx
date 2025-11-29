@@ -40,7 +40,7 @@ export function Pricing() {
   return (
     <section className="py-12 sm:py-16 lg:py-20 px-3 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-8 sm:mb-12 lg:mb-16">
+        <div className="mb-8 sm:mb-12 lg:mb-16">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-earth-cream mb-3 sm:mb-4">
             Accessible Pricing
           </h2>
