@@ -1,10 +1,14 @@
 """Map and location routes"""
 
 from typing import List, Dict, Any
+import logging
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from core.auth import get_current_user
 from services.vertex_ai import VertexAIService
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
@@ -81,21 +85,34 @@ SAMPLE_LOCATIONS = [
 @router.get("/locations", response_model=List[LocationData])
 async def get_locations(current_user: dict = Depends(get_current_user)):
     """Get all monitored locations"""
-    return [LocationData(**location) for location in SAMPLE_LOCATIONS]
+    try:
+        return [LocationData(**location) for location in SAMPLE_LOCATIONS]
+    except Exception as e:
+        return JSONResponse(
+            status_code=200,
+            content={"success": False, "error": "Location service unavailable", "data": []}
+        )
 
 @router.get("/heatmap", response_model=List[HeatmapPoint])
 async def get_heatmap_data(current_user: dict = Depends(get_current_user)):
     """Get heatmap data for coverage visualization"""
-    heatmap_points = []
-    for location in SAMPLE_LOCATIONS:
-        intensity = location["quality_score"] / 10.0  # Normalize to 0-1
-        heatmap_points.append(HeatmapPoint(
-            lat=location["latitude"],
-            lng=location["longitude"], 
-            intensity=intensity,
-            location=location["name"]
-        ))
-    return heatmap_points
+    try:
+        heatmap_points = []
+        for location in SAMPLE_LOCATIONS:
+            intensity = location["quality_score"] / 10.0  # Normalize to 0-1
+            heatmap_points.append(HeatmapPoint(
+                lat=location["latitude"],
+                lng=location["longitude"], 
+                intensity=intensity,
+                location=location["name"]
+            ))
+        return heatmap_points
+    except Exception as e:
+        logger.error(f"Heatmap data error: {e}")
+        return JSONResponse(
+            status_code=200,
+            content={"success": False, "error": "Heatmap service unavailable", "data": []}
+        )
 
 @router.get("/location/{location_id}")
 async def get_location_details(location_id: str, current_user: dict = Depends(get_current_user)):
@@ -126,9 +143,10 @@ async def get_location_details(location_id: str, current_user: dict = Depends(ge
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(
-            status_code=500,
-            detail="Failed to retrieve location details"
+        logger.error(f"Location details error: {e}")
+        return JSONResponse(
+            status_code=200,
+            content={"success": False, "error": "Location details unavailable"}
         )
 
 @router.get("/coverage/summary")

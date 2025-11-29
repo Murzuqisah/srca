@@ -1,10 +1,14 @@
 """Authentication routes"""
 
 from datetime import timedelta
+import logging
 from fastapi import APIRouter, HTTPException, status, Depends
+from fastapi.responses import JSONResponse
 from models.user import UserCreate, UserLogin, Token, User
 from services.user_service import user_service, create_default_users
 from core.auth import auth_manager, get_current_user, ACCESS_TOKEN_EXPIRE_MINUTES
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
@@ -19,9 +23,10 @@ async def register(user_data: UserCreate):
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Registration failed"
+        logger.error(f"Registration error: {e}")
+        return JSONResponse(
+            status_code=200,
+            content={"success": False, "error": "Registration service unavailable"}
         )
 
 @router.post("/login", response_model=Token)
@@ -37,9 +42,10 @@ async def login(login_data: UserLogin):
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Authentication service unavailable"
+        logger.error(f"Login error: {e}")
+        return JSONResponse(
+            status_code=200,
+            content={"success": False, "error": "Authentication service unavailable"}
         )
     
     if not user.is_active:

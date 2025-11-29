@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from core.middleware import SecurityHeadersMiddleware, RateLimitMiddleware, LoggingMiddleware
+from middleware.exception_handler import catch_all_exceptions_middleware
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -32,6 +33,7 @@ app = FastAPI(
 )
 
 # Add middleware
+app.middleware("http")(catch_all_exceptions_middleware)
 app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(RateLimitMiddleware, calls=100, period=60)
 app.add_middleware(LoggingMiddleware)
@@ -91,10 +93,19 @@ async def validation_exception_handler(request, exc):
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request, exc):
-    logger.error(f"Unhandled exception: {exc}")
+    import traceback
+    error_id = str(hash(str(exc)))[:8]
+    logger.error(f"Unhandled exception [{error_id}]: {exc}\n{traceback.format_exc()}")
+    
+    # Never return 500 - always return 200 with error info
     return JSONResponse(
-        status_code=500, 
-        content={"detail": "Internal server error", "type": "server_error"}
+        status_code=200,
+        content={
+            "success": False,
+            "error": "Service temporarily unavailable",
+            "error_id": error_id,
+            "type": "service_error"
+        }
     )
 
 
