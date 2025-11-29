@@ -36,11 +36,11 @@ export function Coverage() {
       className="py-12 sm:py-16 lg:py-20 px-3 sm:px-6 lg:px-8 bg-earth-darkGreen/20"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="mb-8 sm:mb-12 lg:mb-16">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-earth-cream mb-3 sm:mb-4">
+        <div className="text-center mb-8 sm:mb-12 lg:mb-16">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3 sm:mb-4" style={{color: '#fefae0'}}>
             Real Impact Across Africa
           </h2>
-          <p className="text-base sm:text-lg text-earth-cream/80 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg max-w-2xl mx-auto" style={{color: 'rgba(254, 250, 224, 0.8)'}}>
             Supporting rural communities with reliable connectivity insights
           </p>
         </div>

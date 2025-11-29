@@ -40,11 +40,11 @@ export function Pricing() {
   return (
     <section className="py-12 sm:py-16 lg:py-20 px-3 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
-        <div className="mb-8 sm:mb-12 lg:mb-16">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-earth-cream mb-3 sm:mb-4">
+        <div className="text-center mb-8 sm:mb-12 lg:mb-16">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3 sm:mb-4" style={{color: '#fefae0'}}>
             Accessible Pricing
           </h2>
-          <p className="text-base sm:text-lg text-earth-cream/80">
+          <p className="text-base sm:text-lg" style={{color: 'rgba(254, 250, 224, 0.8)'}}>
             Free for communities, affordable for organizations
           </p>
         </div>
