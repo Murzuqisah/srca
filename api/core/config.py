@@ -49,6 +49,15 @@ class Settings(BaseSettings):
         env_file = None
 
 
+    @property
+    def database_url(self) -> str:
+        return self.DATABASE_URL
+
+
+def get_settings() -> Settings:
+    return Settings()
+
+
 try:
     settings = Settings()
 except Exception:
