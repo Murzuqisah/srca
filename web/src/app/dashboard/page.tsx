@@ -1,247 +1,118 @@
 'use client';
 
-import { useEffect, useState, useCallback, memo } from 'react';
-import { useRouter } from 'next/navigation';
-import { Card } from '@/components/ui/card';
+import { useState } from 'react';
+import { Globe, Users, Signal, AlertTriangle, MapPin, Smartphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { DashboardSkeleton } from '@/components/dashboard-skeleton';
-import { AuthGuard } from '@/components/auth-guard';
-import { apiClient } from '@/lib/api-client';
-import { authService } from '@/lib/auth';
-import {
-  MapPin,
-  TrendingUp,
-  AlertCircle,
-  Users,
-  Zap,
-  Activity,
-} from 'lucide-react';
 
-interface DashboardStats {
-  total_locations: number;
-  total_data_points: number;
-  active_alerts: number;
-  avg_signal_strength: number;
-  top_providers: Array<{ provider: string; count: number }>;
-  recent_reports: Array<{
-    id: string;
-    location: string;
-    signal_strength: number;
-    provider: string;
-    timestamp: string;
-  }>;
-}
+const stats = [
+  { icon: MapPin, label: 'Locations', value: '5', change: '+2 this month' },
+  { icon: Users, label: 'Reports', value: '523', change: '+47 today' },
+  { icon: Signal, label: 'Avg Quality', value: '7.2/10', change: '+0.3 this week' },
+  { icon: AlertTriangle, label: 'Active Alerts', value: '3', change: '2 resolved' },
+];
 
-// Memoized stat card component
-const StatCard = memo(
-  ({
-    icon: Icon,
-    title,
-    value,
-    className = '',
-  }: {
-    icon: React.ComponentType<{ className?: string }>;
-    title: string;
-    value: string | number;
-    className?: string;
-  }) => (
-    <Card className="p-6">
-      <div className="flex items-center gap-4">
-        <Icon className={`w-8 h-8 ${className}`} />
-        <div>
-          <p className="text-sm text-muted-foreground">{title}</p>
-          <p className="text-2xl font-bold">{value}</p>
-        </div>
-      </div>
-    </Card>
-  )
-);
-
-StatCard.displayName = 'StatCard';
+const recentReports = [
+  { location: 'Kibera', issue: 'Slow Internet', time: '2 hours ago', severity: 'medium' },
+  { location: 'Mathare', issue: 'No Signal', time: '4 hours ago', severity: 'high' },
+  { location: 'Mukuru', issue: 'High Cost', time: '6 hours ago', severity: 'low' },
+];
 
 export default function DashboardPage() {
-  const router = useRouter();
-  const [stats, setStats] = useState<DashboardStats | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  const fetchDashboardData = useCallback(async () => {
-    try {
-      setError('');
-      const data = await apiClient.get<DashboardStats>('/analytics/dashboard');
-      setStats(data);
-    } catch (err) {
-      setError('Failed to load dashboard data');
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  const handleLogout = useCallback(async () => {
-    await authService.logout();
-    apiClient.clearCache();
-    router.push('/');
-  }, [router]);
-
-  const handleNavigation = useCallback(
-    (path: string) => {
-      router.push(path);
-    },
-    [router]
-  );
-
-  useEffect(() => {
-    fetchDashboardData();
-  }, [fetchDashboardData]);
-
-  if (loading) {
-    return <DashboardSkeleton />;
-  }
+  const [activeTab, setActiveTab] = useState('overview');
 
   return (
-    <AuthGuard>
-      <div className="min-h-screen bg-background">
-        {/* Header */}
-        <div className="border-b border-border bg-background/95 backdrop-blur">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-            <h1 className="text-2xl font-bold text-primary">SRCA Dashboard</h1>
-            <div className="flex gap-4">
-              <Button
-                variant="outline"
-                onClick={() => handleNavigation('/dashboard/admin')}
-              >
-                Admin Panel
-              </Button>
-              <Button variant="outline" onClick={handleLogout}>
-                Logout
+    <div className="min-h-screen" style={{background: 'linear-gradient(135deg, #283618 0%, #606c38 50%, #bc6c25 100%)'}}>
+      {/* Header */}
+      <header className="border-b" style={{background: 'rgba(254, 250, 224, 0.1)', backdropFilter: 'blur(20px)', borderColor: 'rgba(254, 250, 224, 0.2)'}}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            <div className="flex items-center space-x-3">
+              <Globe className="w-8 h-8" style={{color: '#dda15e'}} />
+              <h1 className="text-xl font-bold" style={{color: '#fefae0'}}>SRCA Dashboard</h1>
+            </div>
+            <div className="flex items-center space-x-4">
+              <Button size="sm" style={{background: '#bc6c25', color: '#fefae0'}}>
+                <Smartphone className="w-4 h-4 mr-2" />
+                USSD: *123*1#
               </Button>
             </div>
           </div>
         </div>
+      </header>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          {error && (
-            <div className="mb-6 p-4 bg-destructive/10 border border-destructive rounded-lg flex gap-3">
-              <AlertCircle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
-              <p className="text-sm text-destructive">{error}</p>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Stats Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          {stats.map((stat, index) => (
+            <div key={index} className="p-6 rounded-xl" style={{background: 'rgba(254, 250, 224, 0.1)', backdropFilter: 'blur(20px)', border: '1px solid rgba(254, 250, 224, 0.2)'}}>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium" style={{color: 'rgba(254, 250, 224, 0.8)'}}>{stat.label}</p>
+                  <p className="text-2xl font-bold mt-1" style={{color: '#fefae0'}}>{stat.value}</p>
+                  <p className="text-xs mt-1" style={{color: '#dda15e'}}>{stat.change}</p>
+                </div>
+                <div className="p-3 rounded-lg" style={{background: 'rgba(221, 161, 94, 0.2)'}}>
+                  <stat.icon className="w-6 h-6" style={{color: '#dda15e'}} />
+                </div>
+              </div>
             </div>
-          )}
+          ))}
+        </div>
 
-          {/* Stats Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <StatCard
-              icon={MapPin}
-              title="Total Locations"
-              value={stats?.total_locations || 0}
-              className="text-primary"
-            />
-            <StatCard
-              icon={TrendingUp}
-              title="Data Points"
-              value={stats?.total_data_points || 0}
-              className="text-primary"
-            />
-            <StatCard
-              icon={AlertCircle}
-              title="Active Alerts"
-              value={stats?.active_alerts || 0}
-              className="text-destructive"
-            />
-            <StatCard
-              icon={Zap}
-              title="Avg Signal"
-              value={`${stats?.avg_signal_strength || 0} dBm`}
-              className="text-primary"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Top Providers */}
-            <Card className="p-6">
-              <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                <Users className="w-5 h-5" />
-                Top Providers
-              </h3>
-              <div className="space-y-3">
-                {stats?.top_providers?.map((provider, index) => (
-                  <div
-                    key={provider.provider}
-                    className="flex justify-between items-center"
-                  >
-                    <span className="font-medium">{provider.provider}</span>
-                    <Badge variant="secondary">{provider.count} reports</Badge>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Recent Reports */}
+          <div className="p-6 rounded-xl" style={{background: 'rgba(254, 250, 224, 0.1)', backdropFilter: 'blur(20px)', border: '1px solid rgba(254, 250, 224, 0.2)'}}>
+            <h3 className="text-lg font-semibold mb-4" style={{color: '#fefae0'}}>Recent Reports</h3>
+            <div className="space-y-4">
+              {recentReports.map((report, index) => (
+                <div key={index} className="flex items-center justify-between p-3 rounded-lg" style={{background: 'rgba(254, 250, 224, 0.05)'}}>
+                  <div>
+                    <p className="font-medium" style={{color: '#fefae0'}}>{report.location}</p>
+                    <p className="text-sm" style={{color: 'rgba(254, 250, 224, 0.7)'}}>{report.issue}</p>
                   </div>
-                )) || (
-                  <p className="text-muted-foreground">
-                    No provider data available
-                  </p>
-                )}
-              </div>
-            </Card>
-
-            {/* Recent Reports */}
-            <Card className="p-6">
-              <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                <Activity className="w-5 h-5" />
-                Recent Reports
-              </h3>
-              <div className="space-y-3">
-                {stats?.recent_reports?.map((report) => (
-                  <div
-                    key={report.id}
-                    className="flex justify-between items-start"
-                  >
-                    <div>
-                      <p className="font-medium">{report.location}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {report.provider} • {report.signal_strength} dBm
-                      </p>
-                    </div>
-                    <Badge variant="outline" className="text-xs">
-                      {new Date(report.timestamp).toLocaleDateString()}
-                    </Badge>
+                  <div className="text-right">
+                    <p className="text-xs" style={{color: 'rgba(254, 250, 224, 0.6)'}}>{report.time}</p>
+                    <span className={`text-xs px-2 py-1 rounded-full ${
+                      report.severity === 'high' ? 'bg-red-500/20 text-red-300' :
+                      report.severity === 'medium' ? 'bg-yellow-500/20 text-yellow-300' :
+                      'bg-green-500/20 text-green-300'
+                    }`}>
+                      {report.severity}
+                    </span>
                   </div>
-                )) || (
-                  <p className="text-muted-foreground">No recent reports</p>
-                )}
-              </div>
-            </Card>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Quick Actions */}
-          <div className="mt-8">
-            <h3 className="text-lg font-semibold mb-4">Quick Actions</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Button
-                variant="outline"
-                className="h-auto p-6 flex flex-col gap-2"
-                onClick={() => handleNavigation('/dashboard/admin')}
-              >
-                <MapPin className="w-6 h-6" />
-                <span>View Coverage Map</span>
+          <div className="p-6 rounded-xl" style={{background: 'rgba(254, 250, 224, 0.1)', backdropFilter: 'blur(20px)', border: '1px solid rgba(254, 250, 224, 0.2)'}}>
+            <h3 className="text-lg font-semibold mb-4" style={{color: '#fefae0'}}>Quick Actions</h3>
+            <div className="space-y-3">
+              <Button className="w-full justify-start" style={{background: 'rgba(221, 161, 94, 0.2)', color: '#fefae0', border: '1px solid rgba(221, 161, 94, 0.3)'}}>
+                <MapPin className="w-4 h-4 mr-2" />
+                View Coverage Map
               </Button>
-              <Button
-                variant="outline"
-                className="h-auto p-6 flex flex-col gap-2"
-                onClick={() => handleNavigation('/dashboard/community')}
-              >
-                <Users className="w-6 h-6" />
-                <span>Community Reports</span>
+              <Button className="w-full justify-start" style={{background: 'rgba(221, 161, 94, 0.2)', color: '#fefae0', border: '1px solid rgba(221, 161, 94, 0.3)'}}>
+                <Signal className="w-4 h-4 mr-2" />
+                Generate Report
               </Button>
-              <Button
-                variant="outline"
-                className="h-auto p-6 flex flex-col gap-2"
-                onClick={() => handleNavigation('/dashboard/government')}
-              >
-                <TrendingUp className="w-6 h-6" />
-                <span>Analytics</span>
+              <Button className="w-full justify-start" style={{background: 'rgba(221, 161, 94, 0.2)', color: '#fefae0', border: '1px solid rgba(221, 161, 94, 0.3)'}}>
+                <Users className="w-4 h-4 mr-2" />
+                Manage Alerts
               </Button>
+            </div>
+
+            <div className="mt-6 p-4 rounded-lg" style={{background: 'rgba(96, 108, 56, 0.2)', border: '1px solid rgba(96, 108, 56, 0.3)'}}>
+              <h4 className="font-medium mb-2" style={{color: '#fefae0'}}>USSD Access</h4>
+              <p className="text-sm mb-2" style={{color: 'rgba(254, 250, 224, 0.8)'}}>
+                Community members can report issues by dialing:
+              </p>
+              <p className="text-lg font-mono font-bold" style={{color: '#dda15e'}}>*123*1#</p>
             </div>
           </div>
         </div>
       </div>
-    </AuthGuard>
+    </div>
   );
 }

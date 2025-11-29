@@ -1,149 +1,80 @@
 'use client';
 
-import type React from 'react';
-
-import { useState, useCallback } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { LoadingSpinner } from '@/components/ui/loading-spinner';
-import { AlertCircle } from 'lucide-react';
-import { authService } from '@/lib/auth';
+import { Globe } from 'lucide-react';
 
 export default function LoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
 
-  const handleSubmit = useCallback(
-    async (e: React.FormEvent) => {
-      e.preventDefault();
-      if (loading) return;
-
-      setError('');
-      setLoading(true);
-
-      try {
-        await authService.login(email.trim(), password);
-        router.push('/dashboard');
-      } catch (err) {
-        setError(
-          err instanceof Error ? err.message : 'Login failed. Please try again.'
-        );
-      } finally {
-        setLoading(false);
-      }
-    },
-    [email, password, router]
-  );
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Demo login - redirect to dashboard
+    window.location.href = '/dashboard';
+  };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      {/* Header */}
-      <div className="border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <Link href="/" className="text-2xl font-bold text-primary">
-            SRCA
-          </Link>
-        </div>
-      </div>
-
-      {/* Login Form */}
-      <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12">
-        <Card className="w-full max-w-md p-8">
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold mb-2">Welcome Back</h1>
-            <p className="text-muted-foreground">
-              Sign in to your SRCA account
-            </p>
+    <div className="min-h-screen flex items-center justify-center" style={{background: 'linear-gradient(135deg, #283618 0%, #606c38 100%)'}}>
+      <div className="max-w-md w-full mx-4">
+        <div className="text-center mb-8">
+          <div className="flex items-center justify-center mb-4">
+            <Globe className="w-12 h-12" style={{color: '#dda15e'}} />
           </div>
+          <h1 className="text-3xl font-bold" style={{color: '#fefae0'}}>Welcome to SRCA</h1>
+          <p className="mt-2" style={{color: 'rgba(254, 250, 224, 0.8)'}}>Sign in to your account</p>
+        </div>
 
-          {error && (
-            <div className="mb-6 p-4 bg-destructive/10 border border-destructive rounded-lg flex gap-3">
-              <AlertCircle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
-              <p className="text-sm text-destructive">{error}</p>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="p-8 rounded-2xl" style={{background: 'rgba(254, 250, 224, 0.1)', backdropFilter: 'blur(20px)', border: '1px solid rgba(254, 250, 224, 0.2)'}}>
+          <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <Label htmlFor="email">Email Address</Label>
+              <label className="block text-sm font-medium mb-2" style={{color: '#fefae0'}}>Email</label>
               <Input
-                id="email"
                 type="email"
-                placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                required
-                className="mt-2"
+                placeholder="admin@srca.com"
+                className="w-full"
+                style={{background: 'rgba(254, 250, 224, 0.1)', border: '1px solid rgba(254, 250, 224, 0.3)', color: '#fefae0'}}
               />
             </div>
-
             <div>
-              <Label htmlFor="password">Password</Label>
+              <label className="block text-sm font-medium mb-2" style={{color: '#fefae0'}}>Password</label>
               <Input
-                id="password"
                 type="password"
-                placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                required
-                className="mt-2"
+                placeholder="password"
+                className="w-full"
+                style={{background: 'rgba(254, 250, 224, 0.1)', border: '1px solid rgba(254, 250, 224, 0.3)', color: '#fefae0'}}
               />
             </div>
-
             <Button
               type="submit"
-              disabled={loading || !email || !password}
-              className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+              className="w-full py-3"
+              style={{background: 'linear-gradient(to right, #dda15e, #bc6c25)', color: '#fefae0'}}
             >
-              {loading ? (
-                <LoadingSpinner size="sm" text="Signing in..." />
-              ) : (
-                'Sign In'
-              )}
+              Sign In
             </Button>
           </form>
 
           <div className="mt-6 text-center">
-            <p className="text-sm text-muted-foreground">
+            <p style={{color: 'rgba(254, 250, 224, 0.8)'}}>
               Don't have an account?{' '}
-              <Link
-                href="/auth/signup"
-                className="text-primary font-semibold hover:underline"
-              >
-                Sign Up
+              <Link href="/auth/signup" className="font-medium hover:underline" style={{color: '#dda15e'}}>
+                Sign up
               </Link>
             </p>
           </div>
 
-          <div className="mt-6 pt-6 border-t border-border">
-            <p className="text-xs text-muted-foreground text-center mb-4">
-              Other login methods coming soon
+          <div className="mt-4 text-center">
+            <p className="text-sm" style={{color: 'rgba(254, 250, 224, 0.6)'}}>
+              Demo: admin@srca.com / password
             </p>
-            <div className="space-y-2">
-              <Button
-                variant="outline"
-                className="w-full bg-transparent"
-                disabled
-              >
-                Continue with Google
-              </Button>
-              <Button
-                variant="outline"
-                className="w-full bg-transparent"
-                disabled
-              >
-                Continue with Phone
-              </Button>
-            </div>
           </div>
-        </Card>
+        </div>
       </div>
     </div>
   );
