@@ -13,6 +13,7 @@ SRCA provides real-time network analysis, USSD reporting (*123*1#), SMS alerts, 
 ## ⚡ Quick Start
 
 ### One-Command Setup
+
 ```bash
 git clone <repository-url>
 cd smart-rural-connectivity-assist
@@ -22,6 +23,7 @@ cp .env.example .env
 ```
 
 ### Manual Setup
+
 ```bash
 # Backend
 cd api
@@ -42,9 +44,10 @@ npm run dev
 ```
 
 ### Access Points
-- **Web App**: http://localhost:3000
-- **API**: http://localhost:8000
-- **API Docs**: http://localhost:8000/docs
+
+- **Web App**: <http://localhost:3000>
+- **API**: <http://localhost:8000>
+- **API Docs**: <http://localhost:8000/docs>
 - **USSD**: *123*1#
 
 ## 🎯 Key Features
@@ -61,6 +64,7 @@ npm run dev
 The platform uses a comprehensive PostgreSQL schema with the following key tables:
 
 ### Core Tables
+
 - **users**: User accounts with role-based access
 - **locations**: Geographic locations with coordinates
 - **network_providers**: Telecom operators (Safaricom, Airtel, etc.)
@@ -70,18 +74,21 @@ The platform uses a comprehensive PostgreSQL schema with the following key table
 - **sms_notifications**: SMS delivery tracking
 
 ### AI & Analytics
+
 - **ai_analysis**: Vertex AI analysis results
 - **network_predictions**: AI-powered network forecasts
 - **infrastructure_recommendations**: AI-generated upgrade suggestions
 - **analytics_aggregations**: Pre-computed metrics and trends
 
 ### Infrastructure
+
 - **network_towers**: Cell tower locations and specifications
 - **coverage_zones**: Network coverage polygons
 - **infrastructure_issues**: Tower and equipment problems
 - **weather_data**: Weather impact on connectivity
 
 ### System Monitoring
+
 - **audit_logs**: User activity tracking
 - **system_health_metrics**: Platform performance monitoring
 - **api_usage_stats**: API endpoint usage analytics
@@ -91,6 +98,7 @@ The platform uses a comprehensive PostgreSQL schema with the following key table
 ## 🚀 Database Migrations
 
 ### Running Migrations
+
 ```bash
 # Run all migrations and seed data
 cd api
@@ -107,6 +115,7 @@ python migrations/migrate.py down --target 002
 ```
 
 ### Seeding Data
+
 ```bash
 # Seed all sample data
 python migrations/seed_data.py
@@ -118,6 +127,7 @@ python migrations/seed_data.py --admin
 ```
 
 ### Sample Data Included
+
 - **10 Kenyan locations** (Kibera, Mathare, Mukuru, etc.)
 - **4 network providers** (Safaricom, Airtel, Telkom, Faiba)
 - **500+ connectivity measurements**
@@ -156,6 +166,7 @@ smart-rural-connectivity-assist/
 ## 🚀 Technology Stack
 
 ### Backend
+
 - **FastAPI** - Modern Python web framework
 - **PostgreSQL** - Primary database with UUID primary keys
 - **SQLAlchemy** - ORM with async support
@@ -164,6 +175,7 @@ smart-rural-connectivity-assist/
 - **Africa's Talking** - SMS/USSD services
 
 ### Frontend
+
 - **Next.js 15** - React framework
 - **TypeScript** - Type safety
 - **Tailwind CSS** - Styling
@@ -172,6 +184,7 @@ smart-rural-connectivity-assist/
 ## 🔧 Development
 
 ### Database Management
+
 ```bash
 # Create new migration
 python migrations/migrate.py create --name "add_new_feature"
@@ -188,6 +201,7 @@ python migrations/migrate.py up
 ```
 
 ### Adding Sample Data
+
 ```bash
 # Add more connectivity data
 python migrations/seed_data.py --connectivity 2000
@@ -217,7 +231,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🆘 Support
 
 - **Issues**: [GitHub Issues](https://github.com/your-repo/issues)
-- **Email**: support@srca.com
+- **Email**: <support@srca.com>
 - **USSD**: *123*1#
 - **Documentation**: [docs/](docs/)
 

@@ -18,6 +18,11 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['var(--font-sans)'],
+        serif: ['var(--font-serif)'],
+        mono: ['var(--font-mono)'],
+      },
       colors: {
         // Earth-tone palette as documented in SRCA-docs.txt
         earth: {
@@ -147,6 +152,8 @@ export default {
         float: 'float 3s ease-in-out infinite',
         'spin-slow': 'spin-slow 20s linear infinite',
         'spin-reverse': 'spin-reverse 15s linear infinite',
+        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'bounce-slow': 'bounce 2s infinite',
       },
     },
   },
