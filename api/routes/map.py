@@ -100,21 +100,36 @@ async def get_heatmap_data(current_user: dict = Depends(get_current_user)):
 @router.get("/location/{location_id}")
 async def get_location_details(location_id: str, current_user: dict = Depends(get_current_user)):
     """Get detailed information for a specific location"""
-    location = next((loc for loc in SAMPLE_LOCATIONS if loc["id"] == location_id), None)
-    if not location:
-        raise HTTPException(status_code=404, detail="Location not found")
-    
-    # Get AI insights for this location
-    ai_insights = await VertexAIService.get_enhanced_location_insights(
-        location["name"],
-        location["latitude"],
-        location["longitude"]
-    )
-    
-    return {
-        **location,
-        "ai_insights": ai_insights
-    }
+    try:
+        location = next((loc for loc in SAMPLE_LOCATIONS if loc["id"] == location_id), None)
+        if not location:
+            raise HTTPException(status_code=404, detail="Location not found")
+        
+        # Get AI insights for this location
+        try:
+            ai_insights = await VertexAIService.get_enhanced_location_insights(
+                location["name"],
+                location["latitude"],
+                location["longitude"]
+            )
+        except Exception as e:
+            # Fallback if AI service fails
+            ai_insights = {
+                "error": "AI insights temporarily unavailable",
+                "basic_info": f"Location: {location['name']}"
+            }
+        
+        return {
+            **location,
+            "ai_insights": ai_insights
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to retrieve location details"
+        )
 
 @router.get("/coverage/summary")
 async def get_coverage_summary(current_user: dict = Depends(get_current_user)):

@@ -97,6 +97,11 @@ async def handle_ussd(request: USSDRequest):
             end_session=True,
         )
     
+    except ValueError as e:
+        return USSDResponse(
+            response="END Invalid input. Please dial *123*1# to start again.",
+            end_session=True,
+        )
     except Exception as e:
         print(f"USSD error for {request.phone_number}: {str(e)}")
         return USSDResponse(

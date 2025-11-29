@@ -23,6 +23,17 @@ const sampleLocations: LocationData[] = [
 
 export function ConnectivityMap() {
   const [selectedLocation, setSelectedLocation] = useState<LocationData | null>(null);
+  const [locations, setLocations] = useState<LocationData[]>(sampleLocations);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleLocationClick = (location: LocationData) => {
+    try {
+      setSelectedLocation(location);
+    } catch (err) {
+      setError('Failed to load location details');
+    }
+  };
 
   const getQualityColor = (quality: number) => {
     if (quality >= 8) return '#606c38'; // Good - olive
@@ -74,7 +85,7 @@ export function ConnectivityMap() {
               left: `${((location.longitude + 37) / 2) * 100}%`,
               top: `${((location.latitude + 2) / 2) * 100}%`,
             }}
-            onClick={() => setSelectedLocation(location)}
+            onClick={() => handleLocationClick(location)}
           >
             <div
               className="w-6 h-6 rounded-full border-2 border-white flex items-center justify-center shadow-lg"

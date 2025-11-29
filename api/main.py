@@ -74,11 +74,27 @@ async def startup_event():
     await create_default_users()
     logger.info("Default users initialized")
 
-# Global exception handler
+# Global exception handlers
+@app.exception_handler(404)
+async def not_found_handler(request, exc):
+    return JSONResponse(
+        status_code=404, 
+        content={"detail": "Resource not found", "path": str(request.url)}
+    )
+
+@app.exception_handler(422)
+async def validation_exception_handler(request, exc):
+    return JSONResponse(
+        status_code=422,
+        content={"detail": "Validation error", "errors": exc.errors() if hasattr(exc, 'errors') else str(exc)}
+    )
+
 @app.exception_handler(Exception)
 async def global_exception_handler(request, exc):
+    logger.error(f"Unhandled exception: {exc}")
     return JSONResponse(
-        status_code=500, content={"detail": "Internal server error", "error": str(exc)}
+        status_code=500, 
+        content={"detail": "Internal server error", "type": "server_error"}
     )
 
 

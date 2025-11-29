@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Globe, Users, Signal, AlertTriangle, MapPin, Smartphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -19,6 +19,50 @@ const recentReports = [
 
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState('overview');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [dashboardData, setDashboardData] = useState(null);
+
+  useEffect(() => {
+    const loadDashboardData = async () => {
+      try {
+        setLoading(true);
+        // Simulate API call - replace with actual API client
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        setDashboardData({ loaded: true });
+      } catch (err) {
+        setError('Failed to load dashboard data');
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadDashboardData();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center" style={{background: 'linear-gradient(135deg, #283618 0%, #606c38 50%, #bc6c25 100%)'}}>
+        <div className="text-center">
+          <div className="w-8 h-8 border-4 border-t-transparent rounded-full animate-spin mx-auto mb-4" style={{borderColor: '#dda15e'}}></div>
+          <p style={{color: '#fefae0'}}>Loading dashboard...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center" style={{background: 'linear-gradient(135deg, #283618 0%, #606c38 50%, #bc6c25 100%)'}}>
+        <div className="text-center p-8 rounded-xl" style={{background: 'rgba(254, 250, 224, 0.1)', backdropFilter: 'blur(20px)'}}>
+          <p className="text-lg mb-4" style={{color: '#fefae0'}}>Error loading dashboard</p>
+          <p className="mb-4" style={{color: 'rgba(254, 250, 224, 0.8)'}}>{error}</p>
+          <Button onClick={() => window.location.reload()} style={{background: '#bc6c25', color: '#fefae0'}}>
+            Retry
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen" style={{background: 'linear-gradient(135deg, #283618 0%, #606c38 50%, #bc6c25 100%)'}}>
