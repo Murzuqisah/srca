@@ -11,10 +11,12 @@ import {
 } from "@/components/ui/sidebar"
 import { BarChart3, Users, MapPin, AlertCircle, Settings, LogOut } from "lucide-react"
 import Link from "next/link"
-import { useAuth } from "@/lib/auth-context"
+import { authService } from "@/lib/auth"
 
 export function AdminSidebar() {
-  const { logout } = useAuth()
+  const handleLogout = async () => {
+    await authService.logout()
+  }
 
   const menuItems = [
     { icon: BarChart3, label: "Dashboard", href: "/dashboard/admin" },
@@ -45,7 +47,7 @@ export function AdminSidebar() {
       </SidebarContent>
       <SidebarFooter className="border-t border-border p-4">
         <button
-          onClick={logout}
+          onClick={handleLogout}
           className="flex items-center gap-2 w-full px-2 py-2 rounded hover:bg-secondary transition"
         >
           <LogOut className="w-4 h-4" />

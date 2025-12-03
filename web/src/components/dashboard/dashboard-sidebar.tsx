@@ -11,14 +11,16 @@ import {
 } from "@/components/ui/sidebar"
 import { BarChart3, MapPin, AlertCircle, FileText, LogOut } from "lucide-react"
 import Link from "next/link"
-import { useAuth } from "@/lib/auth-context"
+import { authService } from "@/lib/auth"
 
 interface DashboardSidebarProps {
   role: "ngo" | "government" | "school" | "community"
 }
 
 export function DashboardSidebar({ role }: DashboardSidebarProps) {
-  const { logout } = useAuth()
+  const handleLogout = async () => {
+    await authService.logout()
+  }
 
   const menuItems = {
     ngo: [
@@ -69,7 +71,7 @@ export function DashboardSidebar({ role }: DashboardSidebarProps) {
       </SidebarContent>
       <SidebarFooter className="border-t border-border p-4">
         <button
-          onClick={logout}
+          onClick={handleLogout}
           className="flex items-center gap-2 w-full px-2 py-2 rounded hover:bg-secondary transition"
         >
           <LogOut className="w-4 h-4" />
