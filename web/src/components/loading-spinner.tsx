@@ -1,33 +1,25 @@
-'use client';
+"use client"
+
+import { Activity } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 interface LoadingSpinnerProps {
-  size?: 'sm' | 'md' | 'lg';
-  color?: string;
-  text?: string;
+  size?: "sm" | "md" | "lg"
+  className?: string
+  text?: string
 }
 
-export function LoadingSpinner({ 
-  size = 'md', 
-  color = '#dda15e',
-  text 
-}: LoadingSpinnerProps) {
+export function LoadingSpinner({ size = "md", className, text }: LoadingSpinnerProps) {
   const sizeClasses = {
-    sm: 'w-4 h-4',
-    md: 'w-8 h-8', 
-    lg: 'w-12 h-12'
-  };
+    sm: "w-4 h-4",
+    md: "w-6 h-6", 
+    lg: "w-8 h-8"
+  }
 
   return (
-    <div className="flex flex-col items-center justify-center">
-      <div 
-        className={`${sizeClasses[size]} border-4 border-t-transparent rounded-full animate-spin`}
-        style={{ borderColor: color, borderTopColor: 'transparent' }}
-      />
-      {text && (
-        <p className="mt-2 text-sm" style={{ color: '#fefae0' }}>
-          {text}
-        </p>
-      )}
+    <div className={cn("flex items-center justify-center gap-2", className)}>
+      <Activity className={cn("animate-spin text-primary", sizeClasses[size])} />
+      {text && <span className="text-sm text-muted-foreground">{text}</span>}
     </div>
-  );
+  )
 }

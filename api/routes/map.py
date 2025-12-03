@@ -1,171 +1,155 @@
-"""Map and location routes"""
+"""Map and coverage routes"""
 
-from typing import List, Dict, Any
-import logging
-from fastapi import APIRouter, Depends, HTTPException
-from fastapi.responses import JSONResponse
+from typing import List
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 from core.auth import get_current_user
-from services.vertex_ai import VertexAIService
-
-logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
-class LocationData(BaseModel):
+
+class CellTower(BaseModel):
     id: str
     name: str
     latitude: float
     longitude: float
-    quality_score: float
     provider: str
-    reports_count: int
-    last_updated: str
+    signal_strength: int
+    bandwidth: int
+    technology: List[str]
+    status: str
+    coverage_radius: int
 
-class HeatmapPoint(BaseModel):
-    lat: float
-    lng: float
-    intensity: float
-    location: str
 
-# Sample Kenyan locations data
-SAMPLE_LOCATIONS = [
-    {
-        "id": "1",
-        "name": "Kibera",
-        "latitude": -1.3133,
-        "longitude": 36.7833,
-        "quality_score": 6.5,
-        "provider": "Safaricom",
-        "reports_count": 23,
-        "last_updated": "2024-01-15T10:30:00Z"
-    },
-    {
-        "id": "2", 
-        "name": "Mathare",
-        "latitude": -1.2581,
-        "longitude": 36.8567,
-        "quality_score": 7.2,
-        "provider": "Airtel",
-        "reports_count": 15,
-        "last_updated": "2024-01-15T09:15:00Z"
-    },
-    {
-        "id": "3",
-        "name": "Mukuru",
-        "latitude": -1.3167,
-        "longitude": 36.8833,
-        "quality_score": 5.8,
-        "provider": "Telkom",
-        "reports_count": 31,
-        "last_updated": "2024-01-15T08:45:00Z"
-    },
-    {
-        "id": "4",
-        "name": "Kawangware", 
-        "latitude": -1.2833,
-        "longitude": 36.7333,
-        "quality_score": 8.1,
-        "provider": "Safaricom",
-        "reports_count": 8,
-        "last_updated": "2024-01-15T11:20:00Z"
-    },
-    {
-        "id": "5",
-        "name": "Dandora",
-        "latitude": -1.2500,
-        "longitude": 36.8833,
-        "quality_score": 6.9,
-        "provider": "Airtel", 
-        "reports_count": 19,
-        "last_updated": "2024-01-15T07:30:00Z"
-    }
-]
+class CoverageZone(BaseModel):
+    center_lat: float
+    center_lng: float
+    radius: int
+    color: str
+    provider: str
+    coverage_quality: str
+    signal_strength: int
 
-@router.get("/locations", response_model=List[LocationData])
-async def get_locations(current_user: dict = Depends(get_current_user)):
-    """Get all monitored locations"""
-    try:
-        return [LocationData(**location) for location in SAMPLE_LOCATIONS]
-    except Exception as e:
-        return JSONResponse(
-            status_code=200,
-            content={"success": False, "error": "Location service unavailable", "data": []}
+
+class MapData(BaseModel):
+    towers: List[CellTower]
+    coverage_zones: List[CoverageZone]
+    map_center: dict
+    zoom_level: int
+
+
+class UserCoverageRequest(BaseModel):
+    latitude: float
+    longitude: float
+    phone_number: str = None
+
+
+class Coverage(BaseModel):
+    provider: str
+    signal_strength: int
+    bandwidth: float
+    distance_to_tower: float
+    technology: List[str]
+
+
+class UserCoverageResponse(BaseModel):
+    coverage: Coverage
+    sms_sent: bool = False
+
+
+@router.get("/towers")
+async def get_towers(current_user: dict = Depends(get_current_user)):
+    """Get cell tower data"""
+    towers = [
+        CellTower(
+            id="1",
+            name="Nairobi Central",
+            latitude=-1.2921,
+            longitude=36.8219,
+            provider="Safaricom",
+            signal_strength=-65,
+            bandwidth=100,
+            technology=["5G", "4G"],
+            status="active",
+            coverage_radius=5000,
+        ),
+        CellTower(
+            id="2",
+            name="Kibera",
+            latitude=-1.3133,
+            longitude=36.7892,
+            provider="Airtel",
+            signal_strength=-72,
+            bandwidth=50,
+            technology=["4G"],
+            status="active",
+            coverage_radius=3000,
+        ),
+        CellTower(
+            id="3",
+            name="Lagos Island",
+            latitude=6.4541,
+            longitude=3.3947,
+            provider="MTN",
+            signal_strength=-68,
+            bandwidth=75,
+            technology=["4G"],
+            status="active",
+            coverage_radius=4000,
+        ),
+        CellTower(
+            id="4",
+            name="Cape Town CBD",
+            latitude=-33.9249,
+            longitude=18.4241,
+            provider="Vodacom",
+            signal_strength=-60,
+            bandwidth=120,
+            technology=["5G", "4G"],
+            status="active",
+            coverage_radius=6000,
+        ),
+    ]
+    return {"towers": towers}
+
+
+@router.get("/map-data")
+async def get_map_data(current_user: dict = Depends(get_current_user)):
+    """Get complete map data"""
+    towers_response = await get_towers()
+    towers = towers_response["towers"]
+
+    coverage_zones = [
+        CoverageZone(
+            center_lat=tower.latitude,
+            center_lng=tower.longitude,
+            radius=tower.coverage_radius,
+            color="#00ff00" if tower.signal_strength > -70 else "#ffff00",
+            provider=tower.provider,
+            coverage_quality="excellent" if tower.signal_strength > -70 else "good",
+            signal_strength=tower.signal_strength,
         )
+        for tower in towers
+    ]
 
-@router.get("/heatmap", response_model=List[HeatmapPoint])
-async def get_heatmap_data(current_user: dict = Depends(get_current_user)):
-    """Get heatmap data for coverage visualization"""
-    try:
-        heatmap_points = []
-        for location in SAMPLE_LOCATIONS:
-            intensity = location["quality_score"] / 10.0  # Normalize to 0-1
-            heatmap_points.append(HeatmapPoint(
-                lat=location["latitude"],
-                lng=location["longitude"], 
-                intensity=intensity,
-                location=location["name"]
-            ))
-        return heatmap_points
-    except Exception as e:
-        logger.error(f"Heatmap data error: {e}")
-        return JSONResponse(
-            status_code=200,
-            content={"success": False, "error": "Heatmap service unavailable", "data": []}
-        )
+    return MapData(
+        towers=towers,
+        coverage_zones=coverage_zones,
+        map_center={"lat": -1.2921, "lng": 36.8219},
+        zoom_level=10,
+    )
 
-@router.get("/location/{location_id}")
-async def get_location_details(location_id: str, current_user: dict = Depends(get_current_user)):
-    """Get detailed information for a specific location"""
-    try:
-        location = next((loc for loc in SAMPLE_LOCATIONS if loc["id"] == location_id), None)
-        if not location:
-            raise HTTPException(status_code=404, detail="Location not found")
-        
-        # Get AI insights for this location
-        try:
-            ai_insights = await VertexAIService.get_enhanced_location_insights(
-                location["name"],
-                location["latitude"],
-                location["longitude"]
-            )
-        except Exception as e:
-            # Fallback if AI service fails
-            ai_insights = {
-                "error": "AI insights temporarily unavailable",
-                "basic_info": f"Location: {location['name']}"
-            }
-        
-        return {
-            **location,
-            "ai_insights": ai_insights
-        }
-    except HTTPException:
-        raise
-    except Exception as e:
-        logger.error(f"Location details error: {e}")
-        return JSONResponse(
-            status_code=200,
-            content={"success": False, "error": "Location details unavailable"}
-        )
 
-@router.get("/coverage/summary")
-async def get_coverage_summary(current_user: dict = Depends(get_current_user)):
-    """Get overall coverage summary statistics"""
-    total_locations = len(SAMPLE_LOCATIONS)
-    avg_quality = sum(loc["quality_score"] for loc in SAMPLE_LOCATIONS) / total_locations
-    total_reports = sum(loc["reports_count"] for loc in SAMPLE_LOCATIONS)
-    
-    # Provider distribution
-    providers = {}
-    for location in SAMPLE_LOCATIONS:
-        provider = location["provider"]
-        providers[provider] = providers.get(provider, 0) + 1
-    
-    return {
-        "total_locations": total_locations,
-        "average_quality": round(avg_quality, 1),
-        "total_reports": total_reports,
-        "provider_distribution": providers,
-        "coverage_status": "Good" if avg_quality >= 7 else "Fair" if avg_quality >= 5 else "Poor"
-    }
+@router.post("/user-coverage", response_model=UserCoverageResponse)
+async def get_user_coverage(request: UserCoverageRequest, current_user: dict = Depends(get_current_user)):
+    """Get coverage for user location"""
+    # Mock coverage calculation
+    coverage = Coverage(
+        provider="Safaricom",
+        signal_strength=-72,
+        bandwidth=45.5,
+        distance_to_tower=2300.0,
+        technology=["4G"],
+    )
+
+    return UserCoverageResponse(coverage=coverage, sms_sent=bool(request.phone_number))

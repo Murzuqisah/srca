@@ -1,45 +1,21 @@
 {
   "name": "SRCA - Smart Rural Connectivity Assist",
   "short_name": "SRCA",
-  "description": "AI-powered connectivity mapping for rural Africa. Report issues via USSD (*123*1#) and get real-time network insights.",
+  "description": "AI-powered connectivity mapping for rural Africa",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#283618",
   "theme_color": "#606c38",
-  "orientation": "portrait-primary",
   "icons": [
     {
       "src": "/icon-192x192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable any"
+      "type": "image/png"
     },
     {
       "src": "/icon-512x512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable any"
-    }
-  ],
-  "categories": ["utilities", "productivity", "social"],
-  "lang": "en",
-  "dir": "ltr",
-  "scope": "/",
-  "prefer_related_applications": false,
-  "shortcuts": [
-    {
-      "name": "Report Issue",
-      "short_name": "Report",
-      "description": "Report connectivity issue",
-      "url": "/report",
-      "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "Dashboard",
-      "short_name": "Dashboard",
-      "description": "View connectivity dashboard",
-      "url": "/dashboard",
-      "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192" }]
+      "type": "image/png"
     }
   ]
 }

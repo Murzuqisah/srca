@@ -1,51 +1,49 @@
-'use client';
+"use client"
 
-import type React from 'react';
+import type React from "react"
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { AlertCircle, Loader2 } from 'lucide-react';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { useState } from "react"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { AlertCircle, Loader2 } from "lucide-react"
+import { Mail, Phone, MapPin } from "lucide-react"
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  });
-  const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState('');
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  })
+  const [loading, setLoading] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState("")
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-    setLoading(true);
+    e.preventDefault()
+    setError("")
+    setLoading(true)
 
     try {
       // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      setSubmitted(true);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setSubmitted(false), 5000);
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+      setSubmitted(true)
+      setFormData({ name: "", email: "", subject: "", message: "" })
+      setTimeout(() => setSubmitted(false), 5000)
     } catch (err) {
-      setError('Failed to send message. Please try again.');
+      setError("Failed to send message. Please try again.")
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -65,8 +63,7 @@ export default function ContactPage() {
       <section className="px-4 sm:px-6 lg:px-8 py-16 md:py-24 max-w-4xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-bold mb-6">Get In Touch</h1>
         <p className="text-lg text-muted-foreground">
-          Have questions? We'd love to hear from you. Send us a message and
-          we'll respond as soon as possible.
+          Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
         </p>
       </section>
 
@@ -173,7 +170,7 @@ export default function ContactPage() {
                   Sending...
                 </>
               ) : (
-                'Send Message'
+                "Send Message"
               )}
             </Button>
           </form>
@@ -187,5 +184,5 @@ export default function ContactPage() {
         </div>
       </footer>
     </div>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-'use client';
+"use client"
 
 import {
   Sidebar,
@@ -8,28 +8,21 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarFooter,
-} from '@/components/ui/sidebar';
-import {
-  BarChart3,
-  Users,
-  MapPin,
-  AlertCircle,
-  Settings,
-  LogOut,
-} from 'lucide-react';
-import Link from 'next/link';
-import { useAuth } from '@/lib/auth-context';
+} from "@/components/ui/sidebar"
+import { BarChart3, Users, MapPin, AlertCircle, Settings, LogOut } from "lucide-react"
+import Link from "next/link"
+import { useAuth } from "@/lib/auth-context"
 
 export function AdminSidebar() {
-  const { logout } = useAuth();
+  const { logout } = useAuth()
 
   const menuItems = [
-    { icon: BarChart3, label: 'Dashboard', href: '/dashboard/admin' },
-    { icon: Users, label: 'Users', href: '/dashboard/admin/users' },
-    { icon: MapPin, label: 'Locations', href: '/dashboard/admin/locations' },
-    { icon: AlertCircle, label: 'Alerts', href: '/dashboard/admin/alerts' },
-    { icon: Settings, label: 'Settings', href: '/dashboard/admin/settings' },
-  ];
+    { icon: BarChart3, label: "Dashboard", href: "/dashboard/admin" },
+    { icon: Users, label: "Users", href: "/dashboard/admin/users" },
+    { icon: MapPin, label: "Locations", href: "/dashboard/admin/locations" },
+    { icon: AlertCircle, label: "Alerts", href: "/dashboard/admin/alerts" },
+    { icon: Settings, label: "Settings", href: "/dashboard/admin/settings" },
+  ]
 
   return (
     <Sidebar>
@@ -60,5 +53,5 @@ export function AdminSidebar() {
         </button>
       </SidebarFooter>
     </Sidebar>
-  );
+  )
 }

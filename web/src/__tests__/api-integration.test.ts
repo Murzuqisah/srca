@@ -3,32 +3,32 @@
  * Tests all frontend-backend connections
  */
 
-import { apiClient } from '@/lib/api-client';
+import { apiClient } from '@/lib/api-client'
 
 // Mock fetch for testing
-global.fetch = jest.fn();
+global.fetch = jest.fn()
 
 describe('API Integration Tests', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
-  });
+    jest.clearAllMocks()
+  })
 
   describe('Authentication Endpoints', () => {
     test('POST /auth/login - should authenticate user', async () => {
       const mockResponse = {
         access_token: 'test-token',
-        token_type: 'bearer',
-      };
+        token_type: 'bearer'
+      }
 
-      (fetch as jest.Mock).mockResolvedValueOnce({
+      ;(fetch as jest.Mock).mockResolvedValueOnce({
         ok: true,
-        json: async () => mockResponse,
-      });
+        json: async () => mockResponse
+      })
 
       const result = await apiClient.post('/auth/login', {
         email: 'test@example.com',
-        password: 'password',
-      });
+        password: 'password'
+      })
 
       expect(fetch).toHaveBeenCalledWith(
         'http://localhost:8000/auth/login',
@@ -37,13 +37,13 @@ describe('API Integration Tests', () => {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             email: 'test@example.com',
-            password: 'password',
-          }),
+            password: 'password'
+          })
         })
-      );
-      expect(result).toEqual(mockResponse);
-    });
-  });
+      )
+      expect(result).toEqual(mockResponse)
+    })
+  })
 
   describe('Analytics Endpoints', () => {
     test('GET /analytics/dashboard - should fetch dashboard stats', async () => {
@@ -51,18 +51,18 @@ describe('API Integration Tests', () => {
         total_locations: 10,
         total_data_points: 150,
         active_alerts: 3,
-        avg_signal_strength: -75,
-      };
+        avg_signal_strength: -75
+      }
 
-      (fetch as jest.Mock).mockResolvedValueOnce({
+      ;(fetch as jest.Mock).mockResolvedValueOnce({
         ok: true,
-        json: async () => mockStats,
-      });
+        json: async () => mockStats
+      })
 
-      const result = await apiClient.get('/analytics/dashboard', 'test-token');
-      expect(result).toEqual(mockStats);
-    });
-  });
+      const result = await apiClient.get('/analytics/dashboard', 'test-token')
+      expect(result).toEqual(mockStats)
+    })
+  })
 
   describe('Map Endpoints', () => {
     test('GET /map/towers - should fetch cell tower data', async () => {
@@ -73,18 +73,18 @@ describe('API Integration Tests', () => {
             name: 'Nairobi Central',
             latitude: -1.2921,
             longitude: 36.8219,
-            provider: 'Safaricom',
-          },
-        ],
-      };
+            provider: 'Safaricom'
+          }
+        ]
+      }
 
-      (fetch as jest.Mock).mockResolvedValueOnce({
+      ;(fetch as jest.Mock).mockResolvedValueOnce({
         ok: true,
-        json: async () => mockTowers,
-      });
+        json: async () => mockTowers
+      })
 
-      const result = await apiClient.get('/map/towers');
-      expect(result).toEqual(mockTowers);
-    });
-  });
-});
+      const result = await apiClient.get('/map/towers')
+      expect(result).toEqual(mockTowers)
+    })
+  })
+})

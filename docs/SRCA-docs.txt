@@ -27,7 +27,7 @@ ________________
 A cloud-powered system that uses Vertex AI + Africa's Talking SMS/USSD to help communities map, monitor, and improve network connectivity in low-infrastructure regions.
 
 ✅ DEPLOYMENT STATUS:
-- Frontend: Deployed on Vercel with modern NextJS PWA
+- Frontend: Deployed on Vercel with modern React PWA
 - Backend: FastAPI with PostgreSQL database
 - Authentication: JWT + OAuth (Google, GitHub)
 - UI: Earth-tone design system with reusable components
@@ -84,7 +84,7 @@ Implemented for administrators, NGOs, local govts, schools:
 * Infrastructure upgrade recommendations
 
 ✅ TECHNICAL IMPLEMENTATION:
-- Modern NextJS dashboard with earth-tone design
+- Modern React dashboard with earth-tone design
 - Interactive data visualizations
 - Real-time updates
 - Mobile-responsive design
@@ -159,7 +159,7 @@ ________________
 🏗 6. Implemented Architecture
 
 ✅ CURRENT ARCHITECTURE:
-Frontend (NextJS PWA) → Vercel CDN → FastAPI Backend → PostgreSQL Database → Vertex AI Models → Africa's Talking APIs
+Frontend (React PWA) → Vercel CDN → FastAPI Backend → PostgreSQL Database → Vertex AI Models → Africa's Talking APIs
 
 ✅ TECHNOLOGY STACK:
 - Frontend: NextJS, Tailwind CSS, Framer Motion, PWA

@@ -1,69 +1,71 @@
 #!/usr/bin/env python3
 """
-Test script to verify all API endpoints work correctly
+Quick test script to verify all API endpoints are working
 """
 
 import asyncio
-import httpx
-import json
+import sys
+from fastapi.testclient import TestClient
 
-BASE_URL = "http://localhost:8000"
+# Import the main app
+try:
+    from main import app
+    client = TestClient(app)
+except ImportError as e:
+    print(f"Error importing app: {e}")
+    sys.exit(1)
 
-async def test_endpoints():
-    """Test all API endpoints"""
-    async with httpx.AsyncClient() as client:
-        print("🧪 Testing SRCA API Endpoints\n")
-        
-        # Test health check
+def test_endpoints():
+    """Test all critical API endpoints"""
+    
+    endpoints = [
+        ("GET", "/", "Root endpoint"),
+        ("GET", "/health", "Health check"),
+        ("GET", "/docs", "API documentation"),
+        ("POST", "/auth/login", "Login endpoint", {"email": "test@example.com", "password": "password"}),
+        ("GET", "/analytics/dashboard", "Analytics dashboard"),
+        ("GET", "/map/towers", "Map towers"),
+        ("GET", "/connectivity/locations/", "Connectivity locations"),
+        ("GET", "/alerts/", "Alerts list"),
+        ("POST", "/ussd/", "USSD handler", {"phone_number": "+254700000000", "session_id": "test123", "text": ""}),
+    ]
+    
+    results = []
+    
+    for method, endpoint, description, *data in endpoints:
         try:
-            response = await client.get(f"{BASE_URL}/health")
-            print(f"✅ Health Check: {response.status_code} - {response.json()}")
+            if method == "GET":
+                response = client.get(endpoint)
+            elif method == "POST":
+                payload = data[0] if data else {}
+                response = client.post(endpoint, json=payload)
+            
+            status = "✅ PASS" if response.status_code < 400 else f"❌ FAIL ({response.status_code})"
+            results.append(f"{status} {method} {endpoint} - {description}")
+            
         except Exception as e:
-            print(f"❌ Health Check failed: {e}")
-        
-        # Test USSD endpoint
-        try:
-            ussd_data = {
-                "phone_number": "+254700000000",
-                "session_id": "test123",
-                "text": ""
-            }
-            response = await client.post(f"{BASE_URL}/ussd/", json=ussd_data)
-            print(f"✅ USSD Endpoint: {response.status_code} - {response.json()}")
-        except Exception as e:
-            print(f"❌ USSD Endpoint failed: {e}")
-        
-        # Test analytics endpoint (without auth for demo)
-        try:
-            response = await client.get(f"{BASE_URL}/analytics/dashboard/summary")
-            if response.status_code == 401:
-                print("✅ Analytics Endpoint: Protected (requires auth)")
-            else:
-                print(f"✅ Analytics Endpoint: {response.status_code}")
-        except Exception as e:
-            print(f"❌ Analytics Endpoint failed: {e}")
-        
-        # Test map endpoints
-        try:
-            response = await client.get(f"{BASE_URL}/map/coverage/summary")
-            if response.status_code == 401:
-                print("✅ Map Endpoint: Protected (requires auth)")
-            else:
-                print(f"✅ Map Endpoint: {response.status_code}")
-        except Exception as e:
-            print(f"❌ Map Endpoint failed: {e}")
-        
-        # Test alerts endpoint
-        try:
-            response = await client.get(f"{BASE_URL}/alerts/stats")
-            if response.status_code == 401:
-                print("✅ Alerts Endpoint: Protected (requires auth)")
-            else:
-                print(f"✅ Alerts Endpoint: {response.status_code}")
-        except Exception as e:
-            print(f"❌ Alerts Endpoint failed: {e}")
-        
-        print("\n🎉 API endpoint testing completed!")
+            results.append(f"❌ ERROR {method} {endpoint} - {description}: {str(e)}")
+    
+    return results
 
 if __name__ == "__main__":
-    asyncio.run(test_endpoints())
+    print("🚀 Testing SRCA API Endpoints...")
+    print("=" * 50)
+    
+    results = test_endpoints()
+    
+    for result in results:
+        print(result)
+    
+    print("=" * 50)
+    
+    # Count results
+    passed = sum(1 for r in results if "✅ PASS" in r)
+    failed = sum(1 for r in results if "❌" in r)
+    
+    print(f"📊 Results: {passed} passed, {failed} failed")
+    
+    if failed == 0:
+        print("🎉 All endpoints are working correctly!")
+    else:
+        print("⚠️  Some endpoints need attention")

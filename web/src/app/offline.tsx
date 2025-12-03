@@ -1,31 +1,31 @@
-'use client';
+"use client"
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { WifiOff, RotateCcw, Home } from 'lucide-react';
+import { useEffect, useState } from "react"
+import Link from "next/link"
+import { Card } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { WifiOff, RotateCcw, Home } from "lucide-react"
 
 export default function OfflinePage() {
-  const [isOnline, setIsOnline] = useState(true);
+  const [isOnline, setIsOnline] = useState(true)
 
   useEffect(() => {
-    const handleOnline = () => setIsOnline(true);
-    const handleOffline = () => setIsOnline(false);
+    const handleOnline = () => setIsOnline(true)
+    const handleOffline = () => setIsOnline(false)
 
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
+    window.addEventListener("online", handleOnline)
+    window.addEventListener("offline", handleOffline)
 
-    setIsOnline(navigator.onLine);
+    setIsOnline(navigator.onLine)
 
     return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
-    };
-  }, []);
+      window.removeEventListener("online", handleOnline)
+      window.removeEventListener("offline", handleOffline)
+    }
+  }, [])
 
   if (isOnline) {
-    return null;
+    return null
   }
 
   return (
@@ -40,8 +40,7 @@ export default function OfflinePage() {
         <div>
           <h1 className="text-2xl font-bold mb-2">You're Offline</h1>
           <p className="text-muted-foreground">
-            It looks like you've lost your internet connection. Some features
-            may be limited.
+            It looks like you've lost your internet connection. Some features may be limited.
           </p>
         </div>
 
@@ -68,5 +67,5 @@ export default function OfflinePage() {
         </div>
       </Card>
     </div>
-  );
+  )
 }

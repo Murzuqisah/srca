@@ -1,29 +1,26 @@
-'use client';
+"use client"
 
-import { lazy, Suspense } from 'react';
-import { Skeleton } from '@/components/ui/skeleton';
+import { lazy, Suspense } from "react"
+import { Skeleton } from "@/components/ui/skeleton"
 
 // Lazy load the map component
-const ConnectivityMap = lazy(() =>
-  import('./connectivity-map').then((module) => ({
-    default: module.ConnectivityMap,
+const ConnectivityMap = lazy(() => 
+  import("./connectivity-map").then(module => ({ 
+    default: module.ConnectivityMap 
   }))
-);
+)
 
 interface LazyMapProps {
-  connectivityData?: any[];
-  userLocation?: { latitude: number; longitude: number };
-  onLocationChange?: (location: {
-    latitude: number;
-    longitude: number;
-  }) => void;
-  showUserLocation?: boolean;
-  showHeatmap?: boolean;
-  interactive?: boolean;
-  height?: string;
+  connectivityData?: any[]
+  userLocation?: { latitude: number; longitude: number }
+  onLocationChange?: (location: { latitude: number; longitude: number }) => void
+  showUserLocation?: boolean
+  showHeatmap?: boolean
+  interactive?: boolean
+  height?: string
 }
 
-function MapSkeleton({ height = 'h-96' }: { height?: string }) {
+function MapSkeleton({ height = "h-96" }: { height?: string }) {
   return (
     <div className="w-full space-y-4">
       <Skeleton className={`${height} rounded-lg`} />
@@ -40,7 +37,7 @@ function MapSkeleton({ height = 'h-96' }: { height?: string }) {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 export function LazyMap(props: LazyMapProps) {
@@ -48,5 +45,5 @@ export function LazyMap(props: LazyMapProps) {
     <Suspense fallback={<MapSkeleton height={props.height} />}>
       <ConnectivityMap {...props} />
     </Suspense>
-  );
+  )
 }

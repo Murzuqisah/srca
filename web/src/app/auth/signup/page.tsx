@@ -1,132 +1,279 @@
-'use client';
+"use client"
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Globe } from 'lucide-react';
+import type React from "react"
+
+import { useState } from "react"
+import { useRouter } from "next/navigation"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { AlertCircle, Loader2, CheckCircle } from "lucide-react"
+import { authService } from "@/lib/auth"
+
+type UserRole = "admin" | "ngo" | "government" | "school" | "community"
 
 export default function SignupPage() {
+  const router = useRouter()
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    password: '',
-    organization: '',
-    role: 'community'
-  });
-  const [loading, setLoading] = useState(false);
+    email: "",
+    password: "",
+    confirmPassword: "",
+    firstName: "",
+    lastName: "",
+    organization: "",
+    role: "" as UserRole,
+    region: "",
+  })
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState("")
+  const [success, setSuccess] = useState(false)
+
+  const roles: { value: UserRole; label: string }[] = [
+    { value: "admin", label: "System Administrator" },
+    { value: "ngo", label: "NGO Representative" },
+    { value: "government", label: "Government Official" },
+    { value: "school", label: "School Representative" },
+    { value: "community", label: "Community Member" },
+  ]
+
+  const regions = ["East Africa", "West Africa", "Central Africa", "Southern Africa", "North Africa"]
+
+  const handleInputChange = (field: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }))
+  }
+
+  const validateForm = () => {
+    if (!formData.email || !formData.password || !formData.firstName || !formData.lastName) {
+      setError("Please fill in all required fields")
+      return false
+    }
+    if (formData.password !== formData.confirmPassword) {
+      setError("Passwords do not match")
+      return false
+    }
+    if (formData.password.length < 8) {
+      setError("Password must be at least 8 characters")
+      return false
+    }
+    return true
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
+    e.preventDefault()
+    setError("")
+
+    if (!validateForm()) return
+
+    setLoading(true)
+
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      window.location.href = '/dashboard';
-    } catch (error) {
-      console.error('Signup failed:', error);
+      await authService.register({
+        email: formData.email,
+        username: formData.email.split('@')[0],
+        password: formData.password,
+        full_name: `${formData.firstName} ${formData.lastName}`,
+        role: formData.role,
+      })
+
+      setSuccess(true)
+      setTimeout(() => {
+        router.push("/auth/login")
+      }, 2000)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Registration failed. Please try again.")
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
-  return (
-    <div className="min-h-screen relative overflow-hidden">
-      {/* Animated Background */}
-      <div className="absolute inset-0" style={{background: 'linear-gradient(135deg, #283618 0%, #606c38 50%, #bc6c25 100%)'}}>
-        <div className="absolute top-10 right-10 w-80 h-80 rounded-full blur-3xl animate-pulse" style={{background: 'rgba(221, 161, 94, 0.15)'}}></div>
-        <div className="absolute bottom-10 left-10 w-96 h-96 rounded-full blur-3xl animate-pulse delay-1000" style={{background: 'rgba(96, 108, 56, 0.15)'}}></div>
-        <div className="absolute top-1/3 right-1/3 w-64 h-64 rounded-full blur-3xl animate-pulse delay-2000" style={{background: 'rgba(254, 250, 224, 0.08)'}}></div>
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 min-h-screen flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md">
-          {/* Header */}
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-6" style={{background: 'rgba(221, 161, 94, 0.2)', backdropFilter: 'blur(20px)'}}>
-              <Globe className="w-8 h-8" style={{color: '#dda15e'}} />
-            </div>
-            <h1 className="text-4xl font-bold mb-2" style={{color: '#fefae0'}}>
-              Join SRCA
-            </h1>
-            <p className="text-lg" style={{color: 'rgba(254, 250, 224, 0.7)'}}>
-              Create your account to get started
-            </p>
-          </div>
-
-          {/* Form */}
-          <div className="p-8 rounded-3xl" style={{background: 'rgba(254, 250, 224, 0.08)', backdropFilter: 'blur(20px)', border: '1px solid rgba(254, 250, 224, 0.15)'}}>
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-1 gap-4">
-                <Input
-                  type="text"
-                  value={formData.name}
-                  onChange={(e) => setFormData({...formData, name: e.target.value})}
-                  placeholder="Full name"
-                  className="h-12 px-4 rounded-xl border-0 text-base"
-                  style={{background: 'rgba(254, 250, 224, 0.1)', color: '#fefae0', fontSize: '16px'}}
-                  required
-                />
-                <Input
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  placeholder="Email address"
-                  className="h-12 px-4 rounded-xl border-0 text-base"
-                  style={{background: 'rgba(254, 250, 224, 0.1)', color: '#fefae0', fontSize: '16px'}}
-                  required
-                />
-                <Input
-                  type="text"
-                  value={formData.organization}
-                  onChange={(e) => setFormData({...formData, organization: e.target.value})}
-                  placeholder="Organization (optional)"
-                  className="h-12 px-4 rounded-xl border-0 text-base"
-                  style={{background: 'rgba(254, 250, 224, 0.1)', color: '#fefae0', fontSize: '16px'}}
-                />
-                <select
-                  value={formData.role}
-                  onChange={(e) => setFormData({...formData, role: e.target.value})}
-                  className="h-12 px-4 rounded-xl border-0 text-base"
-                  style={{background: 'rgba(254, 250, 224, 0.1)', color: '#fefae0', fontSize: '16px'}}
-                >
-                  <option value="community">Community Member</option>
-                  <option value="ngo">NGO</option>
-                  <option value="government">Government</option>
-                  <option value="school">School</option>
-                </select>
-                <Input
-                  type="password"
-                  value={formData.password}
-                  onChange={(e) => setFormData({...formData, password: e.target.value})}
-                  placeholder="Create password"
-                  className="h-12 px-4 rounded-xl border-0 text-base"
-                  style={{background: 'rgba(254, 250, 224, 0.1)', color: '#fefae0', fontSize: '16px'}}
-                  required
-                />
-              </div>
-
-              <Button
-                type="submit"
-                disabled={loading}
-                className="w-full h-12 rounded-xl font-semibold text-base transition-all duration-200 hover:scale-[1.02] mt-6"
-                style={{background: 'linear-gradient(135deg, #dda15e 0%, #bc6c25 100%)', color: '#fefae0', border: 'none'}}
-              >
-                {loading ? 'Creating account...' : 'Create account'}
-              </Button>
-            </form>
-
-            <div className="mt-8 text-center">
-              <p style={{color: 'rgba(254, 250, 224, 0.7)'}}>
-                Already have an account?{' '}
-                <Link href="/auth/login" className="font-semibold hover:underline transition-colors" style={{color: '#dda15e'}}>
-                  Sign in
-                </Link>
-              </p>
-            </div>
+  if (success) {
+    return (
+      <div className="min-h-screen bg-background flex flex-col">
+        <div className="border-b border-border">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <Link href="/" className="text-2xl font-bold text-primary">
+              SRCA
+            </Link>
           </div>
         </div>
+        <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8">
+          <Card className="w-full max-w-md p-8 text-center">
+            <CheckCircle className="w-16 h-16 text-primary mx-auto mb-4" />
+            <h2 className="text-2xl font-bold mb-2">Account Created!</h2>
+            <p className="text-muted-foreground mb-4">
+              Your account has been successfully created. Redirecting to login...
+            </p>
+          </Card>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="min-h-screen bg-background flex flex-col">
+      {/* Header */}
+      <div className="border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <Link href="/" className="text-2xl font-bold text-primary">
+            SRCA
+          </Link>
+        </div>
+      </div>
+
+      {/* Signup Form */}
+      <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12">
+        <Card className="w-full max-w-2xl p-8">
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold mb-2">Create Your Account</h1>
+            <p className="text-muted-foreground">Join SRCA to start mapping connectivity</p>
+          </div>
+
+          {error && (
+            <div className="mb-6 p-4 bg-destructive/10 border border-destructive rounded-lg flex gap-3">
+              <AlertCircle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
+              <p className="text-sm text-destructive">{error}</p>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="firstName">First Name*</Label>
+                <Input
+                  id="firstName"
+                  placeholder="John"
+                  value={formData.firstName}
+                  onChange={(e) => handleInputChange("firstName", e.target.value)}
+                  required
+                  className="mt-2"
+                />
+              </div>
+              <div>
+                <Label htmlFor="lastName">Last Name*</Label>
+                <Input
+                  id="lastName"
+                  placeholder="Doe"
+                  value={formData.lastName}
+                  onChange={(e) => handleInputChange("lastName", e.target.value)}
+                  required
+                  className="mt-2"
+                />
+              </div>
+            </div>
+
+            <div>
+              <Label htmlFor="email">Email Address*</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+                value={formData.email}
+                onChange={(e) => handleInputChange("email", e.target.value)}
+                required
+                className="mt-2"
+              />
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="role">User Role*</Label>
+                <Select value={formData.role} onValueChange={(value) => handleInputChange("role", value)}>
+                  <SelectTrigger className="mt-2">
+                    <SelectValue placeholder="Select role" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {roles.map((r) => (
+                      <SelectItem key={r.value} value={r.value}>
+                        {r.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label htmlFor="region">Region*</Label>
+                <Select value={formData.region} onValueChange={(value) => handleInputChange("region", value)}>
+                  <SelectTrigger className="mt-2">
+                    <SelectValue placeholder="Select region" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {regions.map((r) => (
+                      <SelectItem key={r} value={r}>
+                        {r}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <div>
+              <Label htmlFor="organization">Organization</Label>
+              <Input
+                id="organization"
+                placeholder="Your organization name"
+                value={formData.organization}
+                onChange={(e) => handleInputChange("organization", e.target.value)}
+                className="mt-2"
+              />
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="password">Password*</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  placeholder="••••••••"
+                  value={formData.password}
+                  onChange={(e) => handleInputChange("password", e.target.value)}
+                  required
+                  className="mt-2"
+                />
+              </div>
+              <div>
+                <Label htmlFor="confirmPassword">Confirm Password*</Label>
+                <Input
+                  id="confirmPassword"
+                  type="password"
+                  placeholder="••••••••"
+                  value={formData.confirmPassword}
+                  onChange={(e) => handleInputChange("confirmPassword", e.target.value)}
+                  required
+                  className="mt-2"
+                />
+              </div>
+            </div>
+
+            <Button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Creating Account...
+                </>
+              ) : (
+                "Create Account"
+              )}
+            </Button>
+          </form>
+
+          <div className="mt-6 text-center">
+            <p className="text-sm text-muted-foreground">
+              Already have an account?{" "}
+              <Link href="/auth/login" className="text-primary font-semibold hover:underline">
+                Sign In
+              </Link>
+            </p>
+          </div>
+        </Card>
       </div>
     </div>
-  );
+  )
 }

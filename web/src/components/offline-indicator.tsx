@@ -1,32 +1,39 @@
-'use client';
+"use client"
 
-import { useEffect, useState } from 'react';
-import { Wifi, WifiOff } from 'lucide-react';
+import { useEffect, useState } from "react"
+import { AlertCircle } from "lucide-react"
 
 export function OfflineIndicator() {
-  const [isOnline, setIsOnline] = useState(true);
+  const [isOnline, setIsOnline] = useState(true)
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setIsOnline(navigator.onLine);
+    setMounted(true)
+    setIsOnline(navigator.onLine)
 
-    const handleOnline = () => setIsOnline(true);
-    const handleOffline = () => setIsOnline(false);
+    const handleOnline = () => setIsOnline(true)
+    const handleOffline = () => setIsOnline(false)
 
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
+    window.addEventListener("online", handleOnline)
+    window.addEventListener("offline", handleOffline)
 
     return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
-    };
-  }, []);
+      window.removeEventListener("online", handleOnline)
+      window.removeEventListener("offline", handleOffline)
+    }
+  }, [])
 
-  if (isOnline) return null;
+  if (!mounted || isOnline) {
+    return null
+  }
 
   return (
-    <div className="fixed top-3 right-3 sm:top-4 sm:right-4 z-50 bg-earth-brown text-earth-cream px-3 sm:px-4 py-2 rounded-full shadow-lg flex items-center gap-2">
-      <WifiOff className="w-4 h-4" />
-      <span className="text-xs sm:text-sm font-medium">Offline</span>
+    <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-96 bg-destructive text-destructive-foreground p-4 rounded-lg flex items-center gap-2 shadow-lg z-50 animate-in slide-in-from-bottom">
+      <AlertCircle className="w-5 h-5 flex-shrink-0" />
+      <div>
+        <p className="font-semibold">You're offline</p>
+        <p className="text-sm opacity-90">Some features may be limited until you reconnect</p>
+      </div>
     </div>
-  );
+  )
 }
