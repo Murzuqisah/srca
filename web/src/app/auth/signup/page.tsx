@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -10,10 +10,19 @@ import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { AlertCircle, Loader2, CheckCircle } from "lucide-react"
+import { AlertCircle, Loader2, CheckCircle, MapPin } from "lucide-react"
 import { authService } from "@/lib/auth"
 
 type UserRole = "admin" | "ngo" | "government" | "school" | "community"
+
+interface LocationData {
+  latitude: number | null
+  longitude: number | null
+  accuracy: number | null
+  address: string | null
+  status: "idle" | "requesting" | "active" | "error"
+  error: string | null
+}
 
 export default function SignupPage() {
   const router = useRouter()
@@ -27,9 +36,88 @@ export default function SignupPage() {
     role: "" as UserRole,
     region: "",
   })
+  const [locationData, setLocationData] = useState<LocationData>({
+    latitude: null,
+    longitude: null,
+    accuracy: null,
+    address: null,
+    status: "idle",
+    error: null,
+  })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
   const [success, setSuccess] = useState(false)
+  const [locationWatchId, setLocationWatchId] = useState<number | null>(null)
+
+  useEffect(() => {
+    requestGeolocation()
+
+    return () => {
+      // Cleanup: Stop watching location on unmount
+      if (locationWatchId !== null) {
+        navigator.geolocation.clearWatch(locationWatchId)
+      }
+    }
+  }, [])
+
+  const requestGeolocation = () => {
+    if (!("geolocation" in navigator)) {
+      setLocationData((prev) => ({
+        ...prev,
+        status: "error",
+        error: "Geolocation is not supported by your browser",
+      }))
+      return
+    }
+
+    setLocationData((prev) => ({ ...prev, status: "requesting" }))
+
+    // Request one-time location
+    const id = navigator.geolocation.watchPosition(
+      (position) => {
+        const { latitude, longitude, accuracy } = position.coords
+        setLocationData((prev) => ({
+          ...prev,
+          latitude,
+          longitude,
+          accuracy,
+          status: "active",
+          error: null,
+        }))
+
+        // Try to get address from coordinates using reverse geocoding
+        reverseGeocode(latitude, longitude)
+      },
+      (err) => {
+        setLocationData((prev) => ({
+          ...prev,
+          status: "error",
+          error: err.message || "Failed to access location",
+        }))
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0,
+      },
+    )
+
+    setLocationWatchId(id)
+  }
+
+  const reverseGeocode = async (lat: number, lon: number) => {
+    try {
+      const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`)
+      const data = await response.json()
+      setLocationData((prev) => ({
+        ...prev,
+        address: data.address?.city || data.address?.town || data.address?.village || "Unknown location",
+      }))
+    } catch (err) {
+      // Silently fail - we have coordinates which is enough
+      console.log("[v0] Reverse geocoding failed, continuing with coordinates only")
+    }
+  }
 
   const roles: { value: UserRole; label: string }[] = [
     { value: "admin", label: "System Administrator" },
@@ -72,10 +160,16 @@ export default function SignupPage() {
     try {
       await authService.register({
         email: formData.email,
-        username: formData.email.split('@')[0],
+        username: formData.email.split("@")[0],
         password: formData.password,
         full_name: `${formData.firstName} ${formData.lastName}`,
         role: formData.role,
+        location: {
+          latitude: locationData.latitude,
+          longitude: locationData.longitude,
+          accuracy: locationData.accuracy,
+          address: locationData.address,
+        },
       })
 
       setSuccess(true)
@@ -114,7 +208,6 @@ export default function SignupPage() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* Header */}
       <div className="border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <Link href="/" className="text-2xl font-bold text-primary">
@@ -123,7 +216,6 @@ export default function SignupPage() {
         </div>
       </div>
 
-      {/* Signup Form */}
       <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12">
         <Card className="w-full max-w-2xl p-8">
           <div className="mb-8">
@@ -137,6 +229,57 @@ export default function SignupPage() {
               <p className="text-sm text-destructive">{error}</p>
             </div>
           )}
+
+          <div
+            className={`mb-6 p-4 rounded-lg flex gap-3 ${
+              locationData.status === "active"
+                ? "bg-green-500/10 border border-green-500"
+                : locationData.status === "error"
+                  ? "bg-amber-500/10 border border-amber-500"
+                  : "bg-blue-500/10 border border-blue-500"
+            }`}
+          >
+            <MapPin
+              className={`w-5 h-5 flex-shrink-0 mt-0.5 ${
+                locationData.status === "active"
+                  ? "text-green-500"
+                  : locationData.status === "error"
+                    ? "text-amber-500"
+                    : "text-blue-500"
+              }`}
+            />
+            <div className="text-sm">
+              {locationData.status === "active" && (
+                <>
+                  <p className="font-semibold text-green-700 dark:text-green-400">Location Detected</p>
+                  <p className="text-green-600 dark:text-green-300">
+                    {locationData.address ||
+                      `${locationData.latitude?.toFixed(4)}, ${locationData.longitude?.toFixed(4)}`}
+                  </p>
+                </>
+              )}
+              {locationData.status === "requesting" && (
+                <>
+                  <p className="font-semibold text-blue-700 dark:text-blue-400">Detecting Location...</p>
+                  <p className="text-blue-600 dark:text-blue-300">
+                    Requesting access to your location for connectivity tracking
+                  </p>
+                </>
+              )}
+              {locationData.status === "error" && (
+                <>
+                  <p className="font-semibold text-amber-700 dark:text-amber-400">Location Access Denied</p>
+                  <p className="text-amber-600 dark:text-amber-300">{locationData.error}</p>
+                  <button
+                    onClick={requestGeolocation}
+                    className="text-amber-700 dark:text-amber-400 underline mt-1 text-xs font-semibold"
+                  >
+                    Try Again
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid md:grid-cols-2 gap-4">

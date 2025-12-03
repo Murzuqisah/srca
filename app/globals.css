@@ -79,15 +79,15 @@
   --sidebar-border: #4a4039;
   --sidebar-ring: #c0a080;
   --shadow-x: 0px;
-  --shadow-y: 1px;
-  --shadow-blur: 2px;
+  --shadow-y: 2px;
+  --shadow-blur: 6px;
   --shadow-spread: 0px;
-  --shadow-opacity: 0.05;
+  --shadow-opacity: 0.4;
   --shadow-color: #000000;
 }
 
 @theme inline {
-  --font-sans: 'Libre Baskerville', 'Libre Baskerville Fallback';
+  --font-sans: 'Montserrat', 'Montserrat Fallback';
   --font-mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback';
   --color-background: var(--background);
   --color-foreground: var(--foreground);

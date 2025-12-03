@@ -8,6 +8,8 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+import os
 from core.middleware import SecurityHeadersMiddleware, RateLimitMiddleware, LoggingMiddleware
 
 # Configure logging
@@ -36,10 +38,17 @@ app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(RateLimitMiddleware, calls=100, period=60)
 app.add_middleware(LoggingMiddleware)
 
-# CORS middleware
+# CORS middleware - Allow dynamic origins and common dev ports
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:3001",
+        "http://127.0.0.1:3001",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -74,13 +83,22 @@ async def startup_event():
     await create_default_users()
     logger.info("Default users initialized")
 
-# Global exception handler
 @app.exception_handler(Exception)
 async def global_exception_handler(request, exc):
+    logger.error(f"Unhandled exception: {str(exc)}", exc_info=True)
+    
+    # Return user-friendly error message without exposing stack trace
     return JSONResponse(
-        status_code=500, content={"detail": "Internal server error", "error": str(exc)}
+        status_code=500,
+        content={
+            "detail": "An error occurred while processing your request",
+            "error": "internal_server_error",
+        }
     )
 
+frontend_build_path = os.path.join(os.path.dirname(__file__), "..", "web", ".next", "static")
+if os.path.exists(frontend_build_path):
+    app.mount("/static", StaticFiles(directory=frontend_build_path), name="static")
 
 if __name__ == "__main__":
     uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True, log_level="info")
