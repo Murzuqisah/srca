@@ -28,7 +28,7 @@ export default function LoginPage() {
     setLoading(true)
 
     try {
-      await authService.login(email.trim(), password)
+      await authService.login({ email: email.trim(), password })
       router.push("/dashboard")
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed. Please try again.")

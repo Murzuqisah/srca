@@ -1,6 +1,6 @@
 # SRCA User Guide
 
-## 👥 For All Users
+## For All Users
 
 ### Getting Started
 1. **Visit**: https://srca.app (or your deployment URL)
@@ -12,7 +12,7 @@
 - **Follow Menu**: Choose options 1-4
 - **Get SMS**: Receive results via SMS
 
-## 🏛️ Government Users
+## Government Users
 
 ### Dashboard Features
 - **Regional Coverage Maps**: View connectivity across regions
@@ -26,7 +26,7 @@
 3. **Track Progress**: Monitor infrastructure improvements
 4. **Budget Analysis**: Cost-benefit analysis tools
 
-## 🤝 NGO Users
+## NGO Users
 
 ### Dashboard Features
 - **Community Impact**: Track connectivity improvements
@@ -40,7 +40,7 @@
 3. **Funding Reports**: Generate donor reports
 4. **Community Engagement**: Connect with local users
 
-## 🏘️ Community Users
+## Community Users
 
 ### Dashboard Features
 - **Local Coverage**: View neighborhood connectivity
@@ -63,7 +63,7 @@
 └── 4. Emergency → Critical support
 \`\`\`
 
-## 🏫 School Users
+## School Users
 
 ### Dashboard Features
 - **Campus Coverage**: Monitor school connectivity
@@ -77,7 +77,7 @@
 3. **Report Issues**: Submit technical problems
 4. **Track Progress**: Monitor improvements
 
-## 👨‍💼 Admin Users
+## Admin Users
 
 ### Dashboard Features
 - **System Overview**: Monitor entire platform
@@ -91,7 +91,7 @@
 3. **Data Export**: Generate comprehensive reports
 4. **Configuration**: Manage system settings
 
-## 📱 Mobile Access
+## Mobile Access
 
 ### Web App (PWA)
 - **Install**: Add to home screen
@@ -103,7 +103,7 @@
 - **No Internet**: SMS-based responses
 - **Simple**: Easy menu navigation
 
-## 🆘 Getting Help
+## Getting Help
 
 ### Self-Service
 1. **FAQ**: Check common questions
@@ -116,7 +116,7 @@
 - **USSD**: *123*1# → Emergency
 - **Web**: Contact form on website
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -150,7 +150,7 @@
 - **Data Saving**: Use USSD for quick checks
 - **Offline Mode**: Install PWA for offline access
 
-## 📊 Understanding Data
+## Understanding Data
 
 ### Signal Strength
 - **Excellent**: -50 to -65 dBm (Green)

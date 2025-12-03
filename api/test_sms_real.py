@@ -15,7 +15,7 @@ async def test_real_sms():
 
     phone_number = "<your-phone-number>"
 
-    print(f"📱 Testing SMS to {phone_number}")
+    print(f"Testing SMS to {phone_number}")
     print("=" * 40)
 
     # Test 1: Coverage alert
@@ -38,7 +38,7 @@ async def test_real_sms():
     print(f"Result: {result2}")
 
     print("\n" + "=" * 40)
-    print("📱 SMS tests completed!")
+    print("SMS tests completed!")
 
 
 if __name__ == "__main__":

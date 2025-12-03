@@ -6,7 +6,7 @@
 http://localhost:8000
 \`\`\`
 
-## Authentication ✅ IMPLEMENTED
+## Authentication - IMPLEMENTED
 
 All protected endpoints require Bearer token:
 

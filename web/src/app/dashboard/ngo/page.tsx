@@ -30,7 +30,7 @@ export default function NGODashboard() {
     const fetchData = async () => {
       try {
         const token = localStorage.getItem("auth_token")
-        const data = await apiClient.get<NGODashboardStats>("/analytics/dashboard", token || undefined)
+        const data = await apiClient.get<NGODashboardStats>("/analytics/dashboard")
         setStats({
           communities_served: 24,
           reports_submitted: 156,

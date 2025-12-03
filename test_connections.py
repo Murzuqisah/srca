@@ -15,7 +15,7 @@ WEB_BASE = "http://localhost:3000"
 
 async def test_api_endpoints():
     """Test all API endpoints"""
-    print("🔧 Testing API endpoints...")
+    print("Testing API endpoints...")
 
     async with aiohttp.ClientSession() as session:
         endpoints = [
@@ -31,16 +31,16 @@ async def test_api_endpoints():
             try:
                 async with session.get(f"{API_BASE}{endpoint}") as response:
                     if response.status == 200:
-                        print(f"✅ {description}: OK")
+                        print(f"PASS {description}: OK")
                     else:
-                        print(f"❌ {description}: HTTP {response.status}")
+                        print(f"FAIL {description}: HTTP {response.status}")
             except Exception as e:
-                print(f"❌ {description}: {str(e)}")
+                print(f"FAIL {description}: {str(e)}")
 
 
 async def test_ussd_functionality():
     """Test USSD functionality"""
-    print("\n📱 Testing USSD functionality...")
+    print("\nTesting USSD functionality...")
 
     async with aiohttp.ClientSession() as session:
         # Test USSD menu
@@ -54,31 +54,31 @@ async def test_ussd_functionality():
             async with session.post(f"{API_BASE}/ussd/", json=ussd_data) as response:
                 if response.status == 200:
                     result = await response.json()
-                    print(f"✅ USSD Menu: {result.get('response', 'OK')}")
+                    print(f"PASS USSD Menu: {result.get('response', 'OK')}")
                 else:
-                    print(f"❌ USSD Menu: HTTP {response.status}")
+                    print(f"FAIL USSD Menu: HTTP {response.status}")
         except Exception as e:
-            print(f"❌ USSD Menu: {str(e)}")
+            print(f"FAIL USSD Menu: {str(e)}")
 
 
 async def test_ai_functionality():
     """Test AI prediction functionality"""
-    print("\n🤖 Testing AI functionality...")
+    print("\nTesting AI functionality...")
 
     async with aiohttp.ClientSession() as session:
         try:
             async with session.get(f"{API_BASE}/analytics/predictions/") as response:
                 if response.status == 200:
-                    print("✅ AI Predictions: OK")
+                    print("PASS AI Predictions: OK")
                 else:
-                    print(f"❌ AI Predictions: HTTP {response.status}")
+                    print(f"FAIL AI Predictions: HTTP {response.status}")
         except Exception as e:
-            print(f"❌ AI Predictions: {str(e)}")
+            print(f"FAIL AI Predictions: {str(e)}")
 
 
 async def test_database_operations():
     """Test database operations"""
-    print("\n🗄️  Testing database operations...")
+    print("\nTesting database operations...")
 
     async with aiohttp.ClientSession() as session:
         # Test creating a location
@@ -96,7 +96,7 @@ async def test_database_operations():
                 if response.status == 200:
                     result = await response.json()
                     location_id = result.get("id")
-                    print(f"✅ Create Location: OK (ID: {location_id})")
+                    print(f"PASS Create Location: OK (ID: {location_id})")
 
                     # Test adding connectivity data
                     connectivity_data = {
@@ -113,36 +113,36 @@ async def test_database_operations():
                         f"{API_BASE}/connectivity/data/", json=connectivity_data
                     ) as conn_response:
                         if conn_response.status == 200:
-                            print("✅ Add Connectivity Data: OK")
+                            print("PASS Add Connectivity Data: OK")
                         else:
                             print(
-                                f"❌ Add Connectivity Data: HTTP {conn_response.status}"
+                                f"FAIL Add Connectivity Data: HTTP {conn_response.status}"
                             )
 
                 else:
-                    print(f"❌ Create Location: HTTP {response.status}")
+                    print(f"FAIL Create Location: HTTP {response.status}")
         except Exception as e:
-            print(f"❌ Database Operations: {str(e)}")
+            print(f"FAIL Database Operations: {str(e)}")
 
 
 async def test_frontend_availability():
     """Test if frontend is accessible"""
-    print("\n🌐 Testing frontend availability...")
+    print("\nTesting frontend availability...")
 
     async with aiohttp.ClientSession() as session:
         try:
             async with session.get(WEB_BASE) as response:
                 if response.status == 200:
-                    print("✅ Frontend: Accessible")
+                    print("PASS Frontend: Accessible")
                 else:
-                    print(f"❌ Frontend: HTTP {response.status}")
+                    print(f"FAIL Frontend: HTTP {response.status}")
         except Exception as e:
-            print(f"❌ Frontend: {str(e)}")
+            print(f"FAIL Frontend: {str(e)}")
 
 
 def test_system_integration():
     """Test complete system integration"""
-    print("🧪 SRCA System Integration Test")
+    print("SRCA System Integration Test")
     print("=" * 50)
     print(f"Timestamp: {datetime.now()}")
     print(f"API Base: {API_BASE}")
@@ -162,7 +162,7 @@ def test_system_integration():
         loop.run_until_complete(test_database_operations())
         loop.run_until_complete(test_frontend_availability())
 
-        print("\n🎉 Integration test completed!")
+        print("\nIntegration test completed!")
         print("\nNext steps:")
         print("1. Open http://localhost:3000 to access the web interface")
         print("2. Open http://localhost:8000/docs for API documentation")
@@ -170,7 +170,7 @@ def test_system_integration():
         print("4. Check analytics at /analytics/dashboard/")
 
     except Exception as e:
-        print(f"\n❌ Integration test failed: {str(e)}")
+        print(f"\nIntegration test failed: {str(e)}")
     finally:
         try:
             loop.run_until_complete(asyncio.sleep(0))

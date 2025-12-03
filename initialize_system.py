@@ -19,14 +19,14 @@ def run_command(command, cwd=None):
         )
         return result.stdout
     except subprocess.CalledProcessError as e:
-        print(f"❌ Command failed: {command}")
+        print(f"FAIL Command failed: {command}")
         print(f"Error: {e.stderr}")
         return None
 
 
 def check_dependencies():
     """Check if required dependencies are available"""
-    print("🔍 Checking dependencies...")
+    print("Checking dependencies...")
 
     # Check Python
     try:
@@ -34,17 +34,17 @@ def check_dependencies():
         import fastapi
         import uvicorn
 
-        print("✅ Python dependencies OK")
+        print("PASS Python dependencies OK")
     except ImportError as e:
-        print(f"❌ Missing Python dependency: {e}")
+        print(f"FAIL Missing Python dependency: {e}")
         return False
 
     # Check Node.js
     node_version = run_command("node --version")
     if node_version:
-        print(f"✅ Node.js: {node_version.strip()}")
+        print(f"PASS Node.js: {node_version.strip()}")
     else:
-        print("❌ Node.js not found")
+        print("FAIL Node.js not found")
         return False
 
     return True
@@ -52,7 +52,7 @@ def check_dependencies():
 
 def setup_backend():
     """Setup backend environment"""
-    print("🐍 Setting up backend...")
+    print("Setting up backend...")
 
     api_dir = Path("api")
 
@@ -65,12 +65,12 @@ def setup_backend():
     print("Installing Python dependencies...")
     run_command(". venv/bin/activate && pip install -r requirements.txt", cwd=api_dir)
 
-    print("✅ Backend setup complete")
+    print("PASS Backend setup complete")
 
 
 def setup_frontend():
     """Setup frontend environment"""
-    print("🌐 Setting up frontend...")
+    print("Setting up frontend...")
 
     web_dir = Path("web")
 
@@ -78,14 +78,14 @@ def setup_frontend():
     if (web_dir / "package.json").exists():
         print("Installing npm dependencies...")
         run_command("npm install", cwd=web_dir)
-        print("✅ Frontend setup complete")
+        print("PASS Frontend setup complete")
     else:
-        print("❌ package.json not found in web directory")
+        print("FAIL package.json not found in web directory")
 
 
 def start_postgresql():
     """Start PostgreSQL if not running"""
-    print("🐘 Checking PostgreSQL...")
+    print("Checking PostgreSQL...")
 
     # Check if PostgreSQL is running
     pg_check = run_command("pgrep postgres")
@@ -97,12 +97,12 @@ def start_postgresql():
         )
         time.sleep(3)
 
-    print("✅ PostgreSQL ready")
+    print("PASS PostgreSQL ready")
 
 
 def populate_sample_data():
     """Populate database with sample data"""
-    print("📊 Populating sample data...")
+    print("Populating sample data...")
 
     api_dir = Path("api")
     result = run_command(
@@ -110,14 +110,14 @@ def populate_sample_data():
     )
 
     if result:
-        print("✅ Sample data populated")
+        print("PASS Sample data populated")
     else:
-        print("⚠️  Sample data population may have failed")
+        print("WARN Sample data population may have failed")
 
 
 def start_services():
     """Start all services"""
-    print("🚀 Starting services...")
+    print("Starting services...")
 
     # Start backend
     print("Starting FastAPI backend...")
@@ -131,28 +131,28 @@ def start_services():
     print("Starting React frontend...")
     web_process = subprocess.Popen("npm start", shell=True, cwd="web")
 
-    print("✅ Services started!")
-    print("🌐 Frontend: http://localhost:3000")
-    print("🔧 Backend API: http://localhost:8000")
-    print("📚 API Docs: http://localhost:8000/docs")
+    print("PASS Services started!")
+    print("Frontend: http://localhost:3000")
+    print("Backend API: http://localhost:8000")
+    print("API Docs: http://localhost:8000/docs")
 
     try:
         # Keep processes running
         api_process.wait()
         web_process.wait()
     except KeyboardInterrupt:
-        print("\n🛑 Shutting down services...")
+        print("\nShutting down services...")
         api_process.terminate()
         web_process.terminate()
 
 
 def main():
     """Main initialization function"""
-    print("🎯 SRCA System Initialization")
+    print("SRCA System Initialization")
     print("=" * 50)
 
     if not check_dependencies():
-        print("❌ Dependency check failed. Please install missing dependencies.")
+        print("FAIL Dependency check failed. Please install missing dependencies.")
         sys.exit(1)
 
     setup_backend()
@@ -160,7 +160,7 @@ def main():
     start_postgresql()
     populate_sample_data()
 
-    print("\n🎉 System initialization complete!")
+    print("\nSystem initialization complete!")
     print("Ready to start services...")
 
     start_choice = input("\nStart services now? (y/n): ").lower()

@@ -22,29 +22,12 @@ export function AuthGuard({
   const [isAuthorized, setIsAuthorized] = useState(false)
 
   useEffect(() => {
-    const checkAuth = async () => {
-      authService.initializeAuth()
-      const authState = authService.getAuthState()
+    const checkAuth = () => {
+      const isAuthenticated = authService.isAuthenticated()
 
-      if (requireAuth && !authState.isAuthenticated) {
+      if (requireAuth && !isAuthenticated) {
         router.push(redirectTo)
         return
-      }
-
-      if (requiredRole && !authService.hasRole(requiredRole)) {
-        router.push('/dashboard')
-        return
-      }
-
-      // Try to refresh user data if authenticated
-      if (authState.isAuthenticated) {
-        try {
-          await authService.getCurrentUser()
-        } catch (error) {
-          authService.clearAuth()
-          router.push(redirectTo)
-          return
-        }
       }
 
       setIsAuthorized(true)

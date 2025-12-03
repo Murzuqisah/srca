@@ -1,10 +1,10 @@
 # SRCA - Smart Rural Connectivity Assist
 
-## 🌍 Overview
+## Overview
 
 SRCA is an AI-powered connectivity mapping and optimization system designed for rural African communities. It provides real-time network analysis, USSD reporting (*123*1#), SMS alerts, and intelligent recommendations using Vertex AI.
 
-## ⚡ Quick Start
+## Quick Start
 
 ### Prerequisites
 - Python 3.11+
@@ -40,7 +40,7 @@ npm run dev
 - **API**: http://localhost:8000
 - **API Docs**: http://localhost:8000/docs
 
-## 🎯 Key Features
+## Key Features
 
 - **Real-time Network Monitoring**: Track signal strength, speeds, latency
 - **AI-Powered Analysis**: Vertex AI integration for intelligent insights
@@ -49,7 +49,7 @@ npm run dev
 - **Interactive Maps**: Coverage visualization with cell towers
 - **Multi-User Dashboards**: Government, NGO, Community, School interfaces
 
-## 📱 USSD Access
+## USSD Access
 
 Dial **\*123\*1#** to:
 - Check network coverage
@@ -57,14 +57,14 @@ Dial **\*123\*1#** to:
 - Get network optimization tips
 - Access emergency services
 
-## 🔗 Links
+## Links
 
 - [API Documentation](API.md)
 - [User Guide](USER_GUIDE.md)
 - [Developer Guide](DEVELOPER.md)
 - [Deployment Guide](DEPLOYMENT.md)
 
-## 🏗️ Architecture
+## Architecture
 
 \`\`\`
 SRCA/
@@ -74,7 +74,7 @@ SRCA/
 └── scripts/      # Utility scripts
 \`\`\`
 
-## 🤝 Support
+## Support
 
 - **Issues**: GitHub Issues
 - **Email**: support@srca.com

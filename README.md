@@ -6,11 +6,11 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![Node.js 18+](https://img.shields.io/badge/node-18+-green.svg)](https://nodejs.org/)
 
-## 🌍 Overview
+## Overview
 
 SRCA provides real-time network analysis, USSD reporting (*123*1#), SMS alerts, and AI-powered recommendations using Vertex AI to help improve connectivity across rural Africa.
 
-## ⚡ Quick Start
+## Quick Start
 
 ### One-Command Setup
 \`\`\`bash
@@ -42,16 +42,16 @@ npm run dev
 - **API Docs**: http://localhost:8000/docs
 - **USSD**: *123*1#
 
-## 🎯 Key Features
+## Key Features
 
-- **🗺️ Interactive Maps**: Real-time coverage visualization
-- **🤖 AI Analysis**: Vertex AI-powered insights
-- **📱 USSD Integration**: Works on any phone (*123*1#)
-- **💬 SMS Alerts**: Africa's Talking API integration
-- **👥 Multi-User**: Government, NGO, Community, School dashboards
-- **📊 Analytics**: Comprehensive reporting and trends
+- **Interactive Maps**: Real-time coverage visualization
+- **AI Analysis**: Vertex AI-powered insights
+- **USSD Integration**: Works on any phone (*123*1#)
+- **SMS Alerts**: Africa's Talking API integration
+- **Multi-User**: Government, NGO, Community, School dashboards
+- **Analytics**: Comprehensive reporting and trends
 
-## 🏗️ Architecture
+## Architecture
 
 \`\`\`
 smart-rural-connectivity-assist/
@@ -62,14 +62,14 @@ smart-rural-connectivity-assist/
 └── data/         # Sample data
 \`\`\`
 
-## 📚 Documentation
+## Documentation
 
 - **[User Guide](docs/USER_GUIDE.md)** - For all user types
 - **[Developer Guide](docs/DEVELOPER.md)** - Setup and development
 - **[API Documentation](docs/API.md)** - API reference
 - **[Deployment Guide](docs/DEPLOYMENT.md)** - Production deployment
 
-## 🚀 Technology Stack
+## Technology Stack
 
 ### Backend
 - **FastAPI** - Modern Python web framework
@@ -83,7 +83,7 @@ smart-rural-connectivity-assist/
 - **Tailwind CSS** - Styling
 - **Leaflet** - Interactive maps
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create feature branch (`git checkout -b feature/amazing-feature`)
@@ -91,20 +91,20 @@ smart-rural-connectivity-assist/
 4. Push to branch (`git push origin feature/amazing-feature`)
 5. Open Pull Request
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🆘 Support
+## Support
 
 - **Issues**: [GitHub Issues](https://github.com/your-repo/issues)
 - **Email**: support@srca.com
 - **USSD**: *123*1#
 - **Documentation**: [docs/](docs/)
 
-## 🌟 Acknowledgments
+## Acknowledgments
 
-Built for African rural communities with ❤️
+Built for African rural communities with love
 
 - **Africa's Talking** - SMS/USSD services
 - **Google Vertex AI** - AI/ML capabilities

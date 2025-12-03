@@ -10,38 +10,16 @@ export function DashboardRouter() {
 
   useEffect(() => {
     const redirectToDashboard = () => {
-      const authState = authService.getAuthState()
-      
-      if (!authState.isAuthenticated) {
+      if (!authService.isAuthenticated()) {
         router.push('/auth/login')
         return
       }
 
-      // Redirect based on user role
-      switch (authState.user?.role) {
-        case 'admin':
-          router.push('/dashboard/admin')
-          break
-        case 'government':
-          router.push('/dashboard/government')
-          break
-        case 'ngo':
-          router.push('/dashboard/ngo')
-          break
-        case 'school':
-          router.push('/dashboard/school')
-          break
-        case 'community':
-          router.push('/dashboard/community')
-          break
-        default:
-          router.push('/dashboard')
-      }
-      
+      // Default to main dashboard
+      router.push('/dashboard')
       setIsLoading(false)
     }
 
-    authService.initializeAuth()
     redirectToDashboard()
   }, [router])
 

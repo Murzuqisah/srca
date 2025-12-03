@@ -1,6 +1,6 @@
 # SRCA Developer Guide
 
-## 🚀 Quick Setup
+## Quick Setup
 
 ### Prerequisites
 \`\`\`bash
@@ -60,7 +60,7 @@ npm install
 npm run dev
 \`\`\`
 
-## 🏗️ Architecture
+## Architecture
 
 ### Backend (FastAPI)
 \`\`\`
@@ -81,7 +81,7 @@ web/src/
 └── __tests__/      # Test files
 \`\`\`
 
-## 🔌 API Endpoints
+## API Endpoints
 
 ### Authentication
 \`\`\`http
@@ -120,7 +120,7 @@ POST /alerts/send-sms
 GET  /alerts/
 \`\`\`
 
-## 🧪 Testing
+## Testing
 
 ### Backend Tests
 \`\`\`bash
@@ -144,7 +144,7 @@ cd api && python main.py
 cd web && npm test -- --testPathPattern=integration
 \`\`\`
 
-## 🔧 Development Tools
+## Development Tools
 
 ### Code Quality
 \`\`\`bash
@@ -169,7 +169,7 @@ alembic upgrade head
 python init_db.py --reset
 \`\`\`
 
-## 📦 Adding Features
+## Adding Features
 
 ### 1. Backend Feature
 \`\`\`bash
@@ -199,7 +199,7 @@ touch web/src/app/new-page/page.tsx
 touch web/src/__tests__/NewComponent.test.tsx
 \`\`\`
 
-## 🐛 Debugging
+## Debugging
 
 ### Backend Debugging
 \`\`\`python
@@ -231,7 +231,7 @@ curl -X POST http://localhost:8000/auth/login \
 http POST localhost:8000/auth/login email=test@example.com password=password
 \`\`\`
 
-## 🚀 Deployment
+## Deployment
 
 ### Development
 \`\`\`bash
@@ -255,7 +255,7 @@ pm2 start ecosystem.config.js
 docker-compose up -d
 \`\`\`
 
-## 🔐 Security
+## Security
 
 ### Environment Variables
 \`\`\`bash
@@ -272,7 +272,7 @@ docker-compose up -d
 # CORS properly configured
 \`\`\`
 
-## 📊 Monitoring
+## Monitoring
 
 ### Health Checks
 \`\`\`http
@@ -289,7 +289,7 @@ tail -f api/logs/app.log
 # Check browser console
 \`\`\`
 
-## 🤝 Contributing
+## Contributing
 
 ### Git Workflow
 \`\`\`bash
@@ -317,7 +317,7 @@ git push origin feature/new-feature
 - [ ] No breaking changes
 - [ ] Security review completed
 
-## 🆘 Common Issues
+## Common Issues
 
 ### Backend Won't Start
 \`\`\`bash
@@ -350,7 +350,7 @@ curl http://localhost:8000/health
 # Edit api/main_modular.py
 \`\`\`
 
-## 📚 Resources
+## Resources
 
 - [FastAPI Documentation](https://fastapi.tiangolo.com/)
 - [Next.js Documentation](https://nextjs.org/docs)
