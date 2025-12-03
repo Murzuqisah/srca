@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Globe } from 'lucide-react';
-import { ThemeToggle } from '@/components/theme-toggle';
+import { ThemeSwitcher } from '@/components/theme-switcher';
 
 export function Navigation() {
   return (
@@ -32,7 +32,7 @@ export function Navigation() {
             </Link>
           </div>
           <div className="flex items-center gap-3">
-            <ThemeToggle />
+            <ThemeSwitcher />
             <Link href="/auth/login">
               <Button variant="ghost" className="text-gray-300 hover:text-white btn-curvy">
                 Login
