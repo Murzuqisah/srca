@@ -12,28 +12,16 @@ SRCA provides real-time network analysis, USSD reporting (*123*1#), SMS alerts, 
 
 ## Quick Start
 
-### One-Command Setup
+### Development
 \`\`\`bash
 git clone <repository-url>
-cd smart-rural-connectivity-assist
-cp .env.example .env
-# Edit .env with your API keys
-./scripts/dev.sh
+cd srca
+./dev.sh
 \`\`\`
 
-### Manual Setup
+### Production Build
 \`\`\`bash
-# Backend
-cd api
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-python main.py
-
-# Frontend (new terminal)
-cd web
-npm install
-npm run dev
+./prod.sh
 \`\`\`
 
 ### Access Points
@@ -54,12 +42,13 @@ npm run dev
 ## Architecture
 
 \`\`\`
-smart-rural-connectivity-assist/
+srca/
 ├── api/          # FastAPI backend
 ├── web/          # Next.js frontend
 ├── docs/         # Documentation
-├── scripts/      # Utility scripts
-└── data/         # Sample data
+├── dev.sh        # Development script
+├── prod.sh       # Production script
+└── start.sh      # Advanced startup script
 \`\`\`
 
 ## Documentation

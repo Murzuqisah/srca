@@ -1,36 +1,64 @@
 #!/bin/bash
 
-# Quick development server script
-PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# SRCA Development Script
+set -e
 
-echo " Starting SRCA Development Server..."
+echo "🚀 Starting SRCA Development Environment"
+echo "========================================"
 
-# Create venv if not exists
+# Check prerequisites
+if ! command -v python3 &> /dev/null; then
+    echo "❌ Python 3 is required"
+    exit 1
+fi
+
+if ! command -v node &> /dev/null; then
+    echo "❌ Node.js is required"
+    exit 1
+fi
+
+# Setup backend
+echo "🐍 Setting up backend..."
+cd api
+
 if [ ! -d "venv" ]; then
-    echo " Creating virtual environment..."
     python3 -m venv venv
 fi
 
-# Install minimal dependencies
-echo " Installing dependencies..."
-./venv/bin/pip install -q fastapi uvicorn
+source venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
 
-# Start API with test data
-echo " Starting API server..."
-cd api
-../venv/bin/python test_main.py &
-API_PID=$!
+echo "Starting backend server..."
+python main.py &
+BACKEND_PID=$!
 
-# Wait for API to start
-sleep 2
+cd ..
+
+# Setup frontend
+echo "⚛️ Setting up frontend..."
+cd web
+
+if [ ! -d "node_modules" ]; then
+    npm install
+fi
+
+echo "Starting frontend server..."
+npm run dev &
+FRONTEND_PID=$!
+
+cd ..
 
 echo ""
-echo " Development server running!"
-echo " API: http://localhost:8000"
-echo " API Docs: http://localhost:8000/docs"
+echo "🎉 SRCA Development Environment Started!"
+echo "======================================"
+echo "📱 Frontend: http://localhost:3000"
+echo "🔧 Backend:  http://localhost:8000"
+echo "📚 API Docs: http://localhost:8000/docs"
 echo ""
-echo "Press Ctrl+C to stop..."
+echo "Press Ctrl+C to stop all services"
 
-# Wait for interrupt
-trap "kill $API_PID 2>/dev/null" EXIT
-wait $API_PID
+# Cleanup on exit
+trap "echo ''; echo '🛑 Stopping services...'; kill $BACKEND_PID $FRONTEND_PID 2>/dev/null; exit 0" INT
+
+wait

@@ -6,7 +6,7 @@ sleep 2
 
 # Start backend
 cd api
-python main_simple.py &
+python main.py &
 BACKEND_PID=$!
 
 # Wait for backend to start

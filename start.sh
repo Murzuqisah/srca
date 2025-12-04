@@ -64,7 +64,7 @@ start_postgresql() {
     #         if docker ps -a | grep -q srca-postgres; then
     #             docker start srca-postgres
     #         else
-    #             docker run -d --name srca-postgres -p 5432:5432 -e POSTGRES_PASSWORD=password postgres:15 2>/dev/null || {
+    #             docker run -d --name srca-postgres -p 5432:5432 -e POSTGRES_DB=srca -e POSTGRES_USER=srca -e POSTGRES_PASSWORD=srca postgres:15 2>/dev/null || {
     #                 warn "Docker not available or permission denied"
     #                 return 1
     #             }
