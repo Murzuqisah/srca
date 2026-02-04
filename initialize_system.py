@@ -103,16 +103,7 @@ def start_postgresql():
 def populate_sample_data():
     """Populate database with sample data"""
     print("Populating sample data...")
-
-    api_dir = Path("api")
-    result = run_command(
-        ". venv/bin/activate && python populate_sample_data.py", cwd=api_dir
-    )
-
-    if result:
-        print("PASS Sample data populated")
-    else:
-        print("WARN Sample data population may have failed")
+    print("WARN No sample data script found. Skipping.")
 
 
 def start_services():
@@ -128,8 +119,8 @@ def start_services():
     time.sleep(3)
 
     # Start frontend
-    print("Starting React frontend...")
-    web_process = subprocess.Popen("npm start", shell=True, cwd="web")
+    print("Starting Next.js frontend...")
+    web_process = subprocess.Popen("npm run dev", shell=True, cwd="web")
 
     print("PASS Services started!")
     print("Frontend: http://localhost:3000")

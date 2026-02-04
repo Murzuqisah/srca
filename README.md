@@ -67,7 +67,7 @@ srca/
 - **Africa's Talking** - SMS/USSD services
 
 ### Frontend
-- **Next.js 15** - React framework
+- **Next.js 16** - React framework
 - **TypeScript** - Type safety
 - **Tailwind CSS** - Styling
 - **Leaflet** - Interactive maps

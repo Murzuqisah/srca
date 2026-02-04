@@ -45,9 +45,10 @@ USSD/SMS  Communication Module  Connectivity Engine  AI Module  Analytics  Dashb
 
 ## Technology Stack
 - **Backend**: FastAPI (modular)
-- **Frontend**: React PWA
-- **Database**: MongoDB + Redis
+- **Frontend**: Next.js (App Router)
+- **Database**: PostgreSQL (primary) with SQLite for local/dev fallback
+- **Cache**: Redis (optional)
 - **AI/ML**: Vertex AI
 - **SMS**: Africa's Talking
 - **Maps**: Leaflet + OpenStreetMap
-- **Deployment**: Docker + Kubernetes
+- **Deployment**: Docker (optional)

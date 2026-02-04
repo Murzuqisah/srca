@@ -17,7 +17,7 @@ AT_USERNAME=your_africastalking_username
 AT_API_KEY=your_africastalking_api_key
 
 # Frontend
-REACT_APP_API_URL=https://your-api-domain.com
+NEXT_PUBLIC_API_URL=https://your-api-domain.com
 GENERATE_SOURCEMAP=false
 INLINE_RUNTIME_CHUNK=false
 \`\`\`
@@ -35,8 +35,8 @@ GITHUB_CLIENT_SECRET=your_github_client_secret
 ### Frontend Deployment
 1. Connect GitHub repository to Vercel
 2. Set build command: `npm run build`
-3. Set output directory: `build`
-4. Add environment variables in Vercel dashboard
+3. Set output directory: `.next` (or leave default for Next.js)
+4. Add environment variables in Vercel dashboard (use `NEXT_PUBLIC_API_URL`)
 
 ### Backend Deployment
 1. Create separate Vercel project for API
@@ -57,13 +57,12 @@ The app includes CSP headers for security:
 ">
 \`\`\`
 
-## Database Migration
+## Database Initialization
 
 Run database initialization:
 \`\`\`bash
 cd api
 python3 init_db.py
-python3 populate_sample_data.py
 \`\`\`
 
 ## Production Checklist

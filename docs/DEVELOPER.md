@@ -167,14 +167,13 @@ npm run format
 
 ### Database Management
 \`\`\`bash
-# Create migration
-alembic revision --autogenerate -m "description"
+# Initialize tables
+python init_db.py
 
-# Apply migrations
-alembic upgrade head
-
-# Reset database
-python init_db.py --reset
+# Recreate tables (drop and recreate manually if needed)
+# - Stop the API
+# - Drop the database (or delete SQLite file if using sqlite)
+# - Re-run init_db.py
 \`\`\`
 
 ## Adding Features
