@@ -49,6 +49,10 @@ npm run dev
 - **Interactive Maps**: Coverage visualization with cell towers
 - **Multi-User Dashboards**: Government, NGO, Community, School interfaces
 
+## Important Notes
+
+- **Auth persistence**: The current user store is in-memory for local development. Replace with database-backed storage before production.
+
 ## USSD Access
 
 Dial **\*123\*1#** to:

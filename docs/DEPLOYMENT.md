@@ -50,7 +50,7 @@ The app includes CSP headers for security:
 \`\`\`html
 <meta http-equiv="Content-Security-Policy" content="
   default-src 'self';
-  script-src 'self' 'unsafe-inline';
+  script-src 'self';
   style-src 'self' 'unsafe-inline';
   img-src 'self' data: https:;
   connect-src 'self' https://your-api-domain.com;

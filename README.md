@@ -39,6 +39,10 @@ cd srca
 - **Multi-User**: Government, NGO, Community, School dashboards
 - **Analytics**: Comprehensive reporting and trends
 
+## Important Notes
+
+- **Auth persistence**: The current user store is in-memory for local development. For production, replace it with a database-backed implementation.
+
 ## Architecture
 
 \`\`\`

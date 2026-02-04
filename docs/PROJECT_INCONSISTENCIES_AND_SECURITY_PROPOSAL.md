@@ -52,19 +52,19 @@ Files: `node_modules/`, `venv/`, `api/venv/`, `api/srca.db`, `__pycache__/`, `.g
 Files: `api/main.py`, `api/main_modular.py`, `api/sqlite_main.py`, `api/core/config.py`.
 
 11. Authentication and data persistence mismatch documentation.
-Docs describe DB-backed users, but `UserService` uses in-memory storage and creates a default admin user.
-Files: `docs/README.md`, `api/services/user_service.py`, `api/models/user.py`.
+Docs now clarify that user storage is in-memory for local development and should be replaced with a database-backed implementation for production.
+Files: `docs/README.md`, `README.md`, `api/services/user_service.py`, `api/models/user.py`.
 
 12. Error handling returns `200` on failures in multiple places.
-Global exception handler and some routes return status 200 for errors, which conflicts with HTTP semantics and client expectations.
+Resolved: the global exception handler returns `500` with a sanitized response and routes raise proper HTTP errors.
 Files: `api/main.py`, `api/routes/auth.py`, `api/routes/map.py`.
 
 13. Docker healthcheck for the API uses `curl` but the image does not install it.
-This causes failing health checks.
+Resolved by installing `curl` in the API Docker image.
 Files: `api/Dockerfile`.
 
 14. Nginx config references a `srca` user and a CSP with `unsafe-inline`.
-The `srca` user may not exist in container, and the CSP contradicts a hardened security posture.
+Resolved by switching to the `nginx` user and tightening the CSP to remove inline scripts.
 Files: `nginx.conf`, `docs/DEPLOYMENT.md`.
 
 **Proposal: Improvement and Security Plan**
