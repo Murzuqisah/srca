@@ -41,7 +41,9 @@ export default function SchoolDashboard() {
           })
         )
       } catch (error) {
-        console.error("Failed to fetch school dashboard data:", error)
+        if (process.env.NODE_ENV === "development") {
+          console.error("Failed to fetch school dashboard data:", error)
+        }
       } finally {
         setLoading(false)
       }

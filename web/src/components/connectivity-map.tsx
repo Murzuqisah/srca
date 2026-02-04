@@ -153,7 +153,9 @@ export function ConnectivityMap({
               if (isMounted) setError("Map data took too long to load. Showing empty map.")
             } else {
               if (isMounted) setError("Could not load connectivity data. Map will still work.")
-              console.error("Tower data fetch error:", err.message)
+              if (process.env.NODE_ENV === "development") {
+                console.error("Tower data fetch error:", err.message)
+              }
             }
           }
         } finally {
@@ -212,13 +214,17 @@ export function ConnectivityMap({
           })
           .catch((err) => {
             if (isMounted) {
-              console.error("Geolocation error:", err)
+              if (process.env.NODE_ENV === "development") {
+                console.error("Geolocation error:", err)
+              }
             }
           })
       }
     } catch (err) {
       if (isMounted) {
-        console.error("Map initialization error:", err)
+        if (process.env.NODE_ENV === "development") {
+          console.error("Map initialization error:", err)
+        }
         setError("Failed to initialize map. Please refresh the page.")
       }
     }

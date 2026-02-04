@@ -27,7 +27,12 @@ export function usePerformanceMonitor(componentName: string) {
       return result
     } catch (error) {
       const duration = performance.now() - start
-      console.error(`Failed operation in ${componentName}.${operationName} after ${duration.toFixed(2)}ms:`, error)
+      if (process.env.NODE_ENV === "development") {
+        console.error(
+          `Failed operation in ${componentName}.${operationName} after ${duration.toFixed(2)}ms:`,
+          error,
+        )
+      }
       throw error
     }
   }

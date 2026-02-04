@@ -43,7 +43,9 @@ export default function AdminDashboard() {
         const data = await apiClient.get<ApiDashboardStats>("/analytics/dashboard")
         setStats(mapDashboardStats(data))
       } catch (error) {
-        console.error("Failed to fetch dashboard data:", error)
+        if (process.env.NODE_ENV === "development") {
+          console.error("Failed to fetch dashboard data:", error)
+        }
       } finally {
         setLoading(false)
       }

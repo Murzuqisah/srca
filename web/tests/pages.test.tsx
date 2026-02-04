@@ -64,13 +64,15 @@ describe('Page Components', () => {
       render(<LandingPage />);
 
       // Check main heading
-      expect(screen.getByText(/Unbreakable Security/i)).toBeInTheDocument();
+      expect(
+        screen.getByText(/Decisions you can trust/i)
+      ).toBeInTheDocument();
 
       // Check navigation
-      expect(screen.getAllByText('ZytraVPN').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('SRCA').length).toBeGreaterThan(0);
       expect(screen.getAllByText('Features').length).toBeGreaterThan(0);
       expect(screen.getAllByText('Pricing').length).toBeGreaterThan(0);
-      expect(screen.getAllByText('About').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('Impact').length).toBeGreaterThan(0);
 
       // Check CTA buttons
       expect(screen.getByText('Learn More')).toBeInTheDocument();
@@ -78,9 +80,9 @@ describe('Page Components', () => {
 
       // Check features section
       expect(
-        screen.getByText(/Protection\. Zero Fuss\./i)
+        screen.getByText(/Every signal, mapped\./i)
       ).toBeInTheDocument();
-      expect(screen.getByText('Download Now')).toBeInTheDocument();
+      expect(screen.getByText('Explore the platform')).toBeInTheDocument();
     });
 
     test('has proper navigation links', () => {

@@ -44,7 +44,9 @@ export default function NGODashboard() {
           })
         )
       } catch (error) {
-        console.error("Failed to fetch NGO dashboard data:", error)
+        if (process.env.NODE_ENV === "development") {
+          console.error("Failed to fetch NGO dashboard data:", error)
+        }
       } finally {
         setLoading(false)
       }

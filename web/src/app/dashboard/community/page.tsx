@@ -55,7 +55,9 @@ export default function CommunityDashboard() {
         )
         setReports(communityReports)
       } catch (error) {
-        console.error("Failed to fetch community dashboard data:", error)
+        if (process.env.NODE_ENV === "development") {
+          console.error("Failed to fetch community dashboard data:", error)
+        }
       } finally {
         setLoading(false)
       }

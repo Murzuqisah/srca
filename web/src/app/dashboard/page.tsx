@@ -40,7 +40,9 @@ export default function DashboardPage() {
       setStats(data)
     } catch (err) {
       setError("Failed to load dashboard data")
-      console.error(err)
+      if (process.env.NODE_ENV === "development") {
+        console.error(err)
+      }
     } finally {
       setLoading(false)
     }

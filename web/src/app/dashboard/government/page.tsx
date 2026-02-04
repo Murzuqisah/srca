@@ -59,7 +59,9 @@ export default function GovernmentDashboard() {
           })
         )
       } catch (error) {
-        console.error("Failed to fetch government dashboard data:", error)
+        if (process.env.NODE_ENV === "development") {
+          console.error("Failed to fetch government dashboard data:", error)
+        }
       } finally {
         setLoading(false)
       }
