@@ -95,3 +95,4 @@ api/.pytest_cache/*
 .env.*
 README-DEPLOYMENT.md
 CLEANUP_PLAN.md
+/docs/
