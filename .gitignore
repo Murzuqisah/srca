@@ -4,6 +4,7 @@
 .env.development.local
 .env.test.local
 .env.production.local
+!.env.example
 
 # Python
 __pycache__/
@@ -93,6 +94,7 @@ PR.txt
 api/__pycache__/*
 api/.pytest_cache/*
 .env.*
+!.env.example
 README-DEPLOYMENT.md
 CLEANUP_PLAN.md
 /docs/

@@ -118,7 +118,7 @@ start_api() {
     # Check if PostgreSQL is available
     if ! nc -z localhost 5432 2>/dev/null; then
         warn "PostgreSQL not available, using test server"
-        "$VENV_DIR/bin/python" test_main.py &
+        "$VENV_DIR/bin/python" tests/test_main.py &
     else
         info "Starting modular API server"
         "$VENV_DIR/bin/python" main.py &

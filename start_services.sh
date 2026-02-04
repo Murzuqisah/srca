@@ -1,42 +1,65 @@
 #!/bin/bash
 
-# Start MongoDB (if not running)
-if ! pgrep -x "mongod" > /dev/null; then
-    echo "Starting MongoDB..."
-    sudo systemctl start mongod || echo "MongoDB not installed or failed to start"
+# SRCA Service Startup Script
+# Starts the FastAPI backend and Next.js frontend with consistent ports.
+
+set -e
+
+echo "🚀 Starting SRCA Services"
+echo "========================="
+
+if [ ! -f "README.md" ]; then
+    echo "❌ Please run this script from the project root"
+    exit 1
 fi
 
-# Activate virtual environment
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "❌ Python 3 is required"
+    exit 1
+fi
+
+if ! command -v node >/dev/null 2>&1; then
+    echo "❌ Node.js is required"
+    exit 1
+fi
+
+# Backend
+echo "🐍 Starting backend..."
+cd api
+
+if [ ! -d "venv" ]; then
+    python3 -m venv venv
+fi
+
 source venv/bin/activate
+pip install -r requirements.txt >/dev/null
 
-# Start Django migrations
-echo "Running Django migrations..."
-cd backend/django_app
-python manage.py makemigrations
-python manage.py migrate
-python manage.py collectstatic --noinput
+python main.py &
+BACKEND_PID=$!
 
-# Create superuser if needed (optional)
-echo "from django.contrib.auth.models import User; User.objects.create_superuser('admin', 'admin@example.com', 'admin123') if not User.objects.filter(username='admin').exists() else None" | python manage.py shell
+cd ..
 
-# Start Django admin in background
-echo "Starting Django admin server..."
-python manage.py runserver 8001 &
-DJANGO_PID=$!
+# Frontend
+echo "⚛️  Starting frontend..."
+cd web
 
-cd ../../
+if [ ! -d "node_modules" ]; then
+    npm install
+fi
 
-# Start FastAPI server
-echo "Starting FastAPI server..."
-cd backend/fastapi_app
-uvicorn main:app --host 0.0.0.0 --port 8000 --reload &
-FASTAPI_PID=$!
+npm run dev &
+FRONTEND_PID=$!
 
-echo "Services started:"
-echo "- FastAPI: http://localhost:8000"
-echo "- Django Admin: http://localhost:8001/admin"
+cd ..
+
+echo ""
+echo "✅ Services running:"
+echo "- Frontend: http://localhost:3000"
+echo "- Backend:  http://localhost:8000"
 echo "- API Docs: http://localhost:8000/docs"
+echo ""
+echo "Press Ctrl+C to stop all services"
 
-# Wait for interrupt
-trap "kill $DJANGO_PID $FASTAPI_PID" EXIT
+trap "echo ''; echo '🛑 Stopping services...'; kill $BACKEND_PID $FRONTEND_PID 2>/dev/null; exit 0" INT
+
 wait

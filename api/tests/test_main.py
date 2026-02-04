@@ -53,7 +53,7 @@ async def add_connectivity_data(data: dict):
     return {"id": "test-data-id", **data}
 
 
-@app.get("/analytics/dashboard/")
+@app.get("/analytics/dashboard")
 async def get_dashboard_stats():
     return {
         "totalLocations": 5,
@@ -84,4 +84,4 @@ async def get_alerts():
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="0.0.0.0", port=8001)
+    uvicorn.run(app, host="0.0.0.0", port=8000)
