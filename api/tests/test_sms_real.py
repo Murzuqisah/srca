@@ -5,17 +5,19 @@ Test SMS with real phone number
 import asyncio
 
 from dotenv import load_dotenv
+import pytest
 from services.sms_service import sms_service
 
 load_dotenv()
 
 
+@pytest.mark.asyncio
 async def test_real_sms():
     """Test SMS with real phone number"""
 
     phone_number = "<your-phone-number>"
 
-    print(f"Testing SMS to {phone_number}")
+    print(f"📱 Testing SMS to {phone_number}")
     print("=" * 40)
 
     # Test 1: Coverage alert
@@ -38,7 +40,7 @@ async def test_real_sms():
     print(f"Result: {result2}")
 
     print("\n" + "=" * 40)
-    print("SMS tests completed!")
+    print("📱 SMS tests completed!")
 
 
 if __name__ == "__main__":

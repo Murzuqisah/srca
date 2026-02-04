@@ -3,6 +3,8 @@ from contextlib import asynccontextmanager
 
 
 class TestDatabase:
+    __test__ = False
+
     def __init__(self, db_path=":memory:"):
         self.db_path = db_path
         self.connection = None

@@ -6,11 +6,13 @@ import asyncio
 
 import httpx
 from dotenv import load_dotenv
+import pytest
 
 # Load environment variables
 load_dotenv()
 
 
+@pytest.mark.asyncio
 async def test_vertex_ai_endpoints():
     """Test Vertex AI API endpoints"""
 
@@ -21,7 +23,7 @@ async def test_vertex_ai_endpoints():
             # Test 1: Health check
             print("1. Testing health endpoint...")
             response = await client.get(f"{base_url}/health")
-            print(f"PASS Health check: {response.status_code}")
+            print(f"✅ Health check: {response.status_code}")
 
             # Test 2: Network quality prediction
             print("\n2. Testing network quality prediction...")
@@ -37,9 +39,9 @@ async def test_vertex_ai_endpoints():
             )
             if response.status_code == 200:
                 result = response.json()
-                print(f"PASS Prediction: {result['prediction']['predicted_quality']}")
+                print(f"✅ Prediction: {result['prediction']['predicted_quality']}")
             else:
-                print(f"FAIL Failed: {response.status_code}")
+                print(f"❌ Failed: {response.status_code}")
 
             # Test 3: USSD report analysis
             print("\n3. Testing USSD report analysis...")
@@ -52,14 +54,14 @@ async def test_vertex_ai_endpoints():
             )
             if response.status_code == 200:
                 result = response.json()
-                print(f"PASS Analysis: {result['analysis']['issue_category']}")
+                print(f"✅ Analysis: {result['analysis']['issue_category']}")
             else:
-                print(f"FAIL Failed: {response.status_code}")
+                print(f"❌ Failed: {response.status_code}")
 
-            print("\nAPI endpoint tests completed!")
+            print("\n🎉 API endpoint tests completed!")
 
         except Exception as e:
-            print(f"FAIL Test failed: {str(e)}")
+            print(f"❌ Test failed: {str(e)}")
             return False
 
     return True

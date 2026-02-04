@@ -12,7 +12,7 @@ os.environ["GEMINI_API_KEY"] = "test-key"
 @pytest.fixture
 def test_db():
     """Provide test database"""
-    from test_database import TestDatabase
+    from tests.test_database import TestDatabase
 
     db = TestDatabase()
     db.connect()
@@ -24,7 +24,7 @@ def test_db():
 @pytest.fixture
 def client():
     """Provide test client"""
-    from test_main import app
+    from tests.test_main import app
 
     return TestClient(app)
 

@@ -6,22 +6,24 @@ import asyncio
 import os
 
 from dotenv import load_dotenv
+import pytest
 from services.vertex_ai import VertexAIService
 
 # Load environment variables
 load_dotenv()
 
 
+@pytest.mark.asyncio
 async def test_vertex_ai():
     """Test all Vertex AI service methods"""
 
     # Check if API key is configured
     if not os.getenv("GEMINI_API_KEY"):
-        print("FAIL GEMINI_API_KEY not found in environment")
+        print("❌ GEMINI_API_KEY not found in environment")
         print("Please set your API key in .env file")
         return False
 
-    print("Testing Vertex AI Service...")
+    print("🔍 Testing Vertex AI Service...")
 
     # Test data
     location_data = {
@@ -40,7 +42,7 @@ async def test_vertex_ai():
         print("\n1. Testing connectivity analysis...")
         analysis = await VertexAIService.analyze_connectivity_data(location_data)
         print(
-            f"PASS Analysis completed: Quality score {analysis.get('quality_score', 'N/A')}"
+            f"✅ Analysis completed: Quality score {analysis.get('quality_score', 'N/A')}"
         )
 
         # Test 2: Generate SMS recommendation
@@ -48,7 +50,7 @@ async def test_vertex_ai():
         sms = await VertexAIService.generate_sms_recommendation(
             "Kibera", "slow_internet"
         )
-        print(f"PASS SMS generated: {sms[:50]}...")
+        print(f"✅ SMS generated: {sms[:50]}...")
 
         # Test 3: Predict network quality
         print("\n3. Testing network quality prediction...")
@@ -60,14 +62,14 @@ async def test_vertex_ai():
             "tower_distance": 2.5,
         }
         prediction = await VertexAIService.predict_network_quality(features)
-        print(f"PASS Prediction: {prediction.get('predicted_quality', 'N/A')}")
+        print(f"✅ Prediction: {prediction.get('predicted_quality', 'N/A')}")
 
         # Test 4: Analyze USSD report
         print("\n4. Testing USSD report analysis...")
         report_analysis = await VertexAIService.analyze_ussd_report(
             "Network very slow today, cannot load websites", "Kibera"
         )
-        print(f"PASS Report analyzed: {report_analysis.get('issue_category', 'N/A')}")
+        print(f"✅ Report analyzed: {report_analysis.get('issue_category', 'N/A')}")
 
         # Test 5: Generate infrastructure recommendations
         print("\n5. Testing infrastructure recommendations...")
@@ -81,13 +83,13 @@ async def test_vertex_ai():
         recommendations = await VertexAIService.generate_infrastructure_recommendations(
             area_data
         )
-        print(f"PASS Generated {len(recommendations)} recommendations")
+        print(f"✅ Generated {len(recommendations)} recommendations")
 
-        print("\nAll Vertex AI tests passed!")
+        print("\n🎉 All Vertex AI tests passed!")
         return True
 
     except Exception as e:
-        print(f"FAIL Test failed: {str(e)}")
+        print(f"❌ Test failed: {str(e)}")
         return False
 
 

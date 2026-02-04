@@ -1,4 +1,5 @@
 .PHONY: lint format lint-fix format-check install-lint
+.PHONY: test-backend test-frontend test
 
 # Install linting dependencies
 install-lint:
@@ -46,3 +47,12 @@ format-check:
 	cd api && . venv/bin/activate && black --check .
 	cd api && . venv/bin/activate && isort --check-only .
 	cd web && npm run format:check
+
+# Tests
+test-backend:
+	./scripts/run_backend_tests.sh
+
+test-frontend:
+	cd web && npm test -- --watchAll=false
+
+test: test-backend test-frontend
