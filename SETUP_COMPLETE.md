@@ -117,7 +117,7 @@ cd web && npm run dev
 - `README.md` - Main project documentation
 - `API_ROUTES.md` - Backend/frontend API mapping
 - `FRONTEND_ROUTES.md` - Frontend routes status
-- `SECURITY_FIXES.md` - Security improvements applied
+- `docs/SECURITY_FIXES.md` - Security improvements applied
 
 ## Next Steps
 

@@ -1,8 +1,24 @@
+import json
 import os
 from typing import List
 
-from pydantic import ConfigDict
+from pydantic import ConfigDict, field_validator
 from pydantic_settings import BaseSettings
+
+
+DEFAULT_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:3001",
+    "http://127.0.0.1:3001",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+    "https://srca-web.vercel.app",
+    "https://*.vercel.app",
+]
+
+ENV_FILE = os.getenv("ENV_FILE")
+DEFAULT_ENV_FILE = ".env" if os.path.exists(".env") else None
 
 
 class Settings(BaseSettings):
@@ -25,11 +41,7 @@ class Settings(BaseSettings):
     AT_API_KEY: str = os.getenv("AT_API_KEY", "")
 
     # CORS
-    ALLOWED_ORIGINS: List[str] = [
-        "http://localhost:3000",
-        "https://srca-web.vercel.app",
-        "https://*.vercel.app",
-    ]
+    ALLOWED_ORIGINS: List[str] = DEFAULT_ALLOWED_ORIGINS
 
     # Rate Limiting
     RATE_LIMIT_PER_MINUTE: int = 60
@@ -45,9 +57,26 @@ class Settings(BaseSettings):
     GITHUB_CLIENT_ID: str = os.getenv("GITHUB_CLIENT_ID", "")
     GITHUB_CLIENT_SECRET: str = os.getenv("GITHUB_CLIENT_SECRET", "")
 
+    @field_validator("ALLOWED_ORIGINS", mode="before")
+    @classmethod
+    def parse_allowed_origins(cls, value):
+        if value is None or value == "":
+            return DEFAULT_ALLOWED_ORIGINS
+
+        if isinstance(value, str):
+            trimmed = value.strip()
+            if trimmed.startswith("["):
+                try:
+                    return json.loads(trimmed)
+                except json.JSONDecodeError:
+                    return DEFAULT_ALLOWED_ORIGINS
+            return [origin.strip() for origin in trimmed.split(",") if origin.strip()]
+
+        return value
+
     model_config = ConfigDict(
-        # Avoid automatic loading of `.env` during tests (may contain malformed values).
-        env_file=None
+        env_file=ENV_FILE or DEFAULT_ENV_FILE,
+        env_file_encoding="utf-8",
     )
 
 

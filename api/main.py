@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 import os
 from core.middleware import SecurityHeadersMiddleware, RateLimitMiddleware, LoggingMiddleware
+from core.config import settings
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -41,14 +42,7 @@ app.add_middleware(LoggingMiddleware)
 # CORS middleware - Allow dynamic origins and common dev ports
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "http://localhost:3001",
-        "http://127.0.0.1:3001",
-        "http://localhost:8000",
-        "http://127.0.0.1:8000",
-    ],
+    allow_origins=settings.ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
