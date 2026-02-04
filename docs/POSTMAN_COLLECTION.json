@@ -71,21 +71,12 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/x-www-form-urlencoded"
+                "value": "application/json"
               }
             ],
             "body": {
-              "mode": "urlencoded",
-              "urlencoded": [
-                {
-                  "key": "username",
-                  "value": "testuser"
-                },
-                {
-                  "key": "password",
-                  "value": "testpassword123"
-                }
-              ]
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@srca.com\",\n  \"password\": \"admin123\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/auth/login",
@@ -149,30 +140,58 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/connectivity/locations/?skip=0&limit=10",
+              "raw": "{{baseUrl}}/connectivity/locations/",
               "host": ["{{baseUrl}}"],
-              "path": ["connectivity", "locations", ""],
-              "query": [
-                {
-                  "key": "skip",
-                  "value": "0"
-                },
-                {
-                  "key": "limit",
-                  "value": "10"
-                }
-              ]
+              "path": ["connectivity", "locations", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Map Services",
+      "item": [
+        {
+          "name": "Get Map Locations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/map/locations",
+              "host": ["{{baseUrl}}"],
+              "path": ["map", "locations"]
             }
           }
         },
         {
-          "name": "Get Location by ID",
+          "name": "Get Heatmap Data",
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/connectivity/locations/{{locationId}}",
+              "raw": "{{baseUrl}}/map/heatmap",
               "host": ["{{baseUrl}}"],
-              "path": ["connectivity", "locations", "{{locationId}}"]
+              "path": ["map", "heatmap"]
+            }
+          }
+        },
+        {
+          "name": "Get Location Details",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/map/location/{{locationId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["map", "location", "{{locationId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Coverage Summary",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/map/coverage/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["map", "coverage", "summary"]
             }
           }
         }
@@ -193,51 +212,12 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"location_id\": \"{{locationId}}\",\n  \"signal_strength\": \"good\",\n  \"network_type\": \"4G\",\n  \"download_speed\": 25.5,\n  \"upload_speed\": 10.2,\n  \"latency\": 45.0,\n  \"provider\": \"Safaricom\"\n}"
+              "raw": "{\n  \"location_id\": \"{{locationId}}\",\n  \"signal_strength\": -75.0,\n  \"network_type\": \"4G\",\n  \"download_speed\": 25.5,\n  \"upload_speed\": 10.2,\n  \"latency\": 45.0,\n  \"provider\": \"Safaricom\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/connectivity/data/",
               "host": ["{{baseUrl}}"],
               "path": ["connectivity", "data", ""]
-            }
-          }
-        },
-        {
-          "name": "Get Connectivity Data",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "{{baseUrl}}/connectivity/data/{{locationId}}?days=7",
-              "host": ["{{baseUrl}}"],
-              "path": ["connectivity", "data", "{{locationId}}"],
-              "query": [
-                {
-                  "key": "days",
-                  "value": "7"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Get Location Stats",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "{{baseUrl}}/connectivity/stats/{{locationId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["connectivity", "stats", "{{locationId}}"]
-            }
-          }
-        },
-        {
-          "name": "Analyze Connectivity",
-          "request": {
-            "method": "POST",
-            "url": {
-              "raw": "{{baseUrl}}/connectivity/analyze/{{locationId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["connectivity", "analyze", "{{locationId}}"]
             }
           }
         }
@@ -271,7 +251,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"location_id\": \"{{locationId}}\",\n  \"alert_type\": \"degraded\",\n  \"message\": \"Network performance degraded in area\"\n}"
+              "raw": "{\n  \"location\": \"Kibera\",\n  \"alert_type\": \"degraded\",\n  \"message\": \"Network performance degraded in area\",\n  \"severity\": \"medium\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/alerts/",
@@ -285,21 +265,13 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/alerts/?active_only=true&skip=0&limit=10",
+              "raw": "{{baseUrl}}/alerts/?active_only=true",
               "host": ["{{baseUrl}}"],
               "path": ["alerts", ""],
               "query": [
                 {
                   "key": "active_only",
                   "value": "true"
-                },
-                {
-                  "key": "skip",
-                  "value": "0"
-                },
-                {
-                  "key": "limit",
-                  "value": "10"
                 }
               ]
             }
@@ -317,26 +289,21 @@
           }
         },
         {
-          "name": "Send SMS Alert",
+          "name": "Get Alert Stats",
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"location_id\": \"{{locationId}}\",\n  \"alert_type\": \"outage\",\n  \"phone_numbers\": [\"+254700000000\", \"+254700000001\"]\n}"
-            },
+            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/alerts/send-sms/",
+              "raw": "{{baseUrl}}/alerts/stats",
               "host": ["{{baseUrl}}"],
-              "path": ["alerts", "send-sms", ""]
+              "path": ["alerts", "stats"]
             }
           }
-        },
+        }
+      ]
+    },
+    {
+      "name": "USSD",
+      "item": [
         {
           "name": "USSD Request",
           "request": {
@@ -352,9 +319,9 @@
               "raw": "{\n  \"phone_number\": \"+254700000000\",\n  \"session_id\": \"session123\",\n  \"text\": \"1*2\"\n}"
             },
             "url": {
-              "raw": "{{baseUrl}}/alerts/ussd/",
+              "raw": "{{baseUrl}}/ussd/",
               "host": ["{{baseUrl}}"],
-              "path": ["alerts", "ussd", ""]
+              "path": ["ussd", ""]
             }
           }
         }
@@ -368,26 +335,20 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/analytics/dashboard/",
+              "raw": "{{baseUrl}}/analytics/dashboard",
               "host": ["{{baseUrl}}"],
-              "path": ["analytics", "dashboard", ""]
+              "path": ["analytics", "dashboard"]
             }
           }
         },
         {
-          "name": "Connectivity Trends",
+          "name": "Dashboard Summary",
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/analytics/trends/?days=30",
+              "raw": "{{baseUrl}}/analytics/dashboard/summary",
               "host": ["{{baseUrl}}"],
-              "path": ["analytics", "trends", ""],
-              "query": [
-                {
-                  "key": "days",
-                  "value": "30"
-                }
-              ]
+              "path": ["analytics", "dashboard", "summary"]
             }
           }
         },
@@ -414,23 +375,35 @@
           }
         },
         {
-          "name": "Generate Report",
+          "name": "Coverage Trend",
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/analytics/reports/?location_id={{locationId}}&days=7",
+              "raw": "{{baseUrl}}/analytics/coverage-trend",
               "host": ["{{baseUrl}}"],
-              "path": ["analytics", "reports", ""],
-              "query": [
-                {
-                  "key": "location_id",
-                  "value": "{{locationId}}"
-                },
-                {
-                  "key": "days",
-                  "value": "7"
-                }
-              ]
+              "path": ["analytics", "coverage-trend"]
+            }
+          }
+        },
+        {
+          "name": "School Metrics",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/analytics/school-metrics",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "school-metrics"]
+            }
+          }
+        },
+        {
+          "name": "Community Reports",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/analytics/community-reports",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "community-reports"]
             }
           }
         }

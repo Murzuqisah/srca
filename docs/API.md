@@ -53,24 +53,34 @@ Authorization: Bearer <jwt_token>
 - `POST /connectivity/locations/` - Add location
 - `POST /connectivity/data/` - Submit connectivity data
 - `GET /connectivity/locations/` - List locations
-- `POST /connectivity/analyze/{id}` - AI analysis
+
+### Map Services
+
+- `GET /map/locations` - Get monitored locations
+- `GET /map/heatmap` - Heatmap data
+- `GET /map/location/{location_id}` - Location details with AI insights
+- `GET /map/coverage/summary` - Coverage summary
 
 ### Analytics
 
-- `GET /analytics/dashboard/` - Dashboard stats
+- `GET /analytics/dashboard` - Dashboard stats
+- `GET /analytics/dashboard/summary` - Dashboard summary
 - `GET /analytics/heatmap/` - Connectivity heatmap
-- `GET /analytics/trends/` - Performance trends
+- `GET /analytics/predictions/` - AI predictions
+- `GET /analytics/coverage-trend` - Coverage trend series
+- `GET /analytics/school-metrics` - School performance + usage series
+- `GET /analytics/community-reports` - Community report list
 
 ### Alerts
 
-- `POST /alerts/send-sms/` - Send SMS alert
 - `GET /alerts/` - List alerts
 - `POST /alerts/` - Create alert
+- `PUT /alerts/{alert_id}/resolve` - Resolve alert
+- `GET /alerts/stats` - Alert statistics
 
 ### USSD
 
-- `POST /ussd/callback` - USSD callback handler
-- `GET /ussd/menu/{session_id}` - Get USSD menu
+- `POST /ussd/` - USSD handler
 
 ## Data Models
 
@@ -92,8 +102,9 @@ Authorization: Bearer <jwt_token>
   "location_id": "string",
   "signal_strength": "number",
   "network_type": "string",
-  "speed_mbps": "number",
-  "latency_ms": "number",
+  "download_speed": "number",
+  "upload_speed": "number",
+  "latency": "number",
   "provider": "string"
 }
 \`\`\`

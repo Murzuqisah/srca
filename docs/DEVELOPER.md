@@ -87,7 +87,6 @@ web/src/
 \`\`\`http
 POST /auth/login
 POST /auth/register
-POST /auth/refresh
 \`\`\`
 
 ### Connectivity
@@ -95,29 +94,33 @@ POST /auth/refresh
 GET  /connectivity/locations
 POST /connectivity/locations
 POST /connectivity/data
-GET  /connectivity/analyze/{id}
 \`\`\`
 
 ### Analytics
 \`\`\`http
 GET /analytics/dashboard
 GET /analytics/heatmap
-GET /analytics/trends
+GET /analytics/predictions
+GET /analytics/coverage-trend
+GET /analytics/school-metrics
+GET /analytics/community-reports
 \`\`\`
 
 ### Map Services
 \`\`\`http
-GET  /map/towers
-GET  /map/coverage
-POST /map/user-coverage
+GET  /map/locations
+GET  /map/coverage/summary
 GET  /map/heatmap
+GET  /map/location/{location_id}
 \`\`\`
 
 ### Communication
 \`\`\`http
-POST /ussd/callback
-POST /alerts/send-sms
+POST /ussd/
 GET  /alerts/
+POST /alerts/
+PUT  /alerts/{alert_id}/resolve
+GET  /alerts/stats
 \`\`\`
 
 ## Testing
@@ -126,6 +129,11 @@ GET  /alerts/
 \`\`\`bash
 cd api
 pytest tests/ -v --cov=.
+\`\`\`
+
+If you do not have Python 3.11 locally, use the Docker runner:
+\`\`\`bash
+./scripts/run_backend_tests.sh
 \`\`\`
 
 ### Frontend Tests

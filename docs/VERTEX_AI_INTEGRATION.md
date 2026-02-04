@@ -4,30 +4,35 @@
 
 The Smart Rural Connectivity Assist (SRCA) system now includes full Vertex AI integration using Google's Gemini Pro model for intelligent connectivity analysis, predictions, and recommendations.
 
-## Features Implemented
+## Current API Surface (Implemented)
 
-### 1. Connectivity Data Analysis
+- **Endpoint**: `GET /map/location/{location_id}`
+- **Function**: Returns location details with AI insights (Vertex AI-backed)
+
+## Planned Features (Not Exposed by Current API)
+
+### 1. Connectivity Data Analysis (Planned)
 - **Endpoint**: `POST /connectivity/vertex-analyze/{location_id}`
 - **Function**: Analyzes location connectivity data and provides AI-powered insights
 - **Returns**: Quality scores, primary issues, recommendations, best provider, optimal times
 
-### 2. Network Quality Prediction
+### 2. Network Quality Prediction (Planned)
 - **Endpoint**: `POST /connectivity/predict-quality`
 - **Function**: Predicts network quality based on environmental factors
 - **Parameters**: hour, weather, day_of_week, population_density, tower_distance
 - **Returns**: Predicted quality, confidence score, expected speeds, congestion risk
 
-### 3. USSD Report Analysis
+### 3. USSD Report Analysis (Planned)
 - **Endpoint**: `POST /connectivity/analyze-report`
 - **Function**: Analyzes user-submitted connectivity reports via USSD
 - **Returns**: Issue categorization, severity assessment, suggested actions, priority scores
 
-### 4. SMS Recommendations
+### 4. SMS Recommendations (Planned)
 - **Function**: `VertexAIService.generate_sms_recommendation()`
 - **Purpose**: Generates contextual SMS responses for connectivity issues
 - **Output**: Concise, actionable advice (max 160 characters)
 
-### 5. Infrastructure Recommendations
+### 5. Infrastructure Recommendations (Planned)
 - **Function**: `VertexAIService.generate_infrastructure_recommendations()`
 - **Purpose**: Provides infrastructure improvement suggestions for rural areas
 - **Output**: Cost-effective solutions suitable for African contexts
@@ -75,7 +80,7 @@ pydantic-settings==2.6.1
 python-dotenv==1.2.1
 \`\`\`
 
-## API Endpoints
+## API Endpoints (Planned)
 
 ### 1. Vertex AI Location Analysis
 

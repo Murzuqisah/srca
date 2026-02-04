@@ -114,12 +114,10 @@ Interactive network coverage map with OpenStreetMap, cell tower integration, SMS
 
 ### API Endpoints
 
-- `GET /map/towers` - Cell tower data
-- `GET /map/coverage` - Coverage zones
+- `GET /map/locations` - Monitored locations
 - `GET /map/heatmap` - Heatmap points
-- `POST /map/user-coverage` - User location coverage
-- `POST /map/ussd` - USSD request handling
-- `POST /map/sms/send` - SMS sending
+- `GET /map/location/{location_id}` - Location details with AI insights
+- `GET /map/coverage/summary` - Coverage summary
 
 ## Testing Results
 

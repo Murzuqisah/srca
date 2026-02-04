@@ -18,11 +18,14 @@ The Smart Rural Connectivity Assist (SRCA) system now has full Vertex AI integra
 - **Provider Mapping**: Major telecom operators per country
 - **Challenge Identification**: Location-specific connectivity issues
 
-### 3. Enhanced API Endpoints
-- `POST /connectivity/vertex-analyze/{location_id}` - Enhanced location analysis
-- `POST /connectivity/predict-quality` - Network quality prediction with context
-- `POST /connectivity/analyze-report` - USSD report analysis
-- `POST /connectivity/enhanced-insights` - Comprehensive location insights
+### 3. Current API Surface
+- `GET /map/location/{location_id}` - Location details with AI insights (Vertex AI-backed)
+
+Planned but not implemented in the current FastAPI routes:
+- `POST /connectivity/vertex-analyze/{location_id}`
+- `POST /connectivity/predict-quality`
+- `POST /connectivity/analyze-report`
+- `POST /connectivity/enhanced-insights`
 
 ### 4. Real-time Data Integration
 - **Network Performance Metrics**: Speed, latency, availability
