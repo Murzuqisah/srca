@@ -132,8 +132,8 @@ export function ConnectivityMap({
         const timeoutId = setTimeout(() => controller.abort(), 10000)
 
         try {
-          const apiUrl = window.location.origin
-          const url = new URL("/map/towers", apiUrl)
+          const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL
+          const url = new URL("/map/towers", apiBaseUrl || window.location.origin)
 
           const response = await fetch(url.toString(), {
             signal: controller.signal,
