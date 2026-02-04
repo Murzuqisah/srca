@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { useEffect, useState } from "react"
 import { usePathname, useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { ThemeSwitcher } from "@/components/theme-switcher"
@@ -55,12 +56,56 @@ export function DashboardShell({
 }: DashboardShellProps) {
   const pathname = usePathname()
   const router = useRouter()
+  const [apiStatus, setApiStatus] = useState<"unknown" | "up" | "down">("unknown")
+  const [apiMessage, setApiMessage] = useState<string | null>(null)
 
   const handleLogout = async () => {
     await authService.logout()
     apiClient.clearCache()
     router.push("/")
   }
+
+  useEffect(() => {
+    let isMounted = true
+    let timeoutId: ReturnType<typeof setTimeout> | null = null
+
+    const checkHealth = async () => {
+      const controller = new AbortController()
+      const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || window.location.origin
+
+      if (timeoutId) clearTimeout(timeoutId)
+      timeoutId = setTimeout(() => controller.abort(), 4000)
+
+      try {
+        const response = await fetch(`${apiBaseUrl}/health`, { signal: controller.signal })
+        if (!response.ok) throw new Error(`Health check failed: ${response.status}`)
+        const data = await response.json().catch(() => null)
+        if (isMounted) {
+          setApiStatus("up")
+          setApiMessage(data?.status ? `API ${data.status}` : null)
+        }
+      } catch {
+        if (isMounted) {
+          setApiStatus("down")
+          setApiMessage("Unable to reach the SRCA API. Data may be stale.")
+        }
+      } finally {
+        if (timeoutId) {
+          clearTimeout(timeoutId)
+          timeoutId = null
+        }
+      }
+    }
+
+    checkHealth()
+    const intervalId = setInterval(checkHealth, 60000)
+
+    return () => {
+      isMounted = false
+      clearInterval(intervalId)
+      if (timeoutId) clearTimeout(timeoutId)
+    }
+  }, [])
 
   return (
     <div className="min-h-screen dashboard-surface text-foreground">
@@ -130,6 +175,12 @@ export function DashboardShell({
                   )}
                 </div>
               </div>
+              {apiStatus === "down" && (
+                <div className="rounded-2xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-100">
+                  <span className="font-semibold">API unavailable.</span>{" "}
+                  {apiMessage || "Some live data may not load right now."}
+                </div>
+              )}
             </header>
 
             <main className="px-6 py-8 lg:px-10">{children}</main>
