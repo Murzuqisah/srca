@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, validator
+from pydantic import BaseModel, field_validator
 import re
 
 router = APIRouter()
@@ -10,14 +10,16 @@ class USSDRequest(BaseModel):
     session_id: str
     text: str
     
-    @validator('phone_number')
+    @field_validator('phone_number')
+    @classmethod
     def validate_phone_number(cls, v):
         # Validate international phone number format
         if not re.match(r'^\+?[1-9]\d{1,14}$', v.replace(' ', '').replace('-', '')):
             raise ValueError('Invalid phone number format')
         return v
     
-    @validator('session_id')
+    @field_validator('session_id')
+    @classmethod
     def validate_session_id(cls, v):
         if not v or len(v.strip()) == 0:
             raise ValueError('Session ID cannot be empty')

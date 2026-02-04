@@ -51,7 +51,7 @@ async def login(login_data: UserLogin):
         access_token=access_token,
         token_type="bearer",
         expires_in=ACCESS_TOKEN_EXPIRE_MINUTES * 60,
-        user=User(**user.dict())
+        user=User(**user.model_dump())
     )
 
 @router.get("/me", response_model=User)

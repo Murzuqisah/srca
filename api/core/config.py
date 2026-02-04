@@ -1,6 +1,7 @@
 import os
 from typing import List
 
+from pydantic import ConfigDict
 from pydantic_settings import BaseSettings
 
 
@@ -44,9 +45,10 @@ class Settings(BaseSettings):
     GITHUB_CLIENT_ID: str = os.getenv("GITHUB_CLIENT_ID", "")
     GITHUB_CLIENT_SECRET: str = os.getenv("GITHUB_CLIENT_SECRET", "")
 
-    class Config:
+    model_config = ConfigDict(
         # Avoid automatic loading of `.env` during tests (may contain malformed values).
-        env_file = None
+        env_file=None
+    )
 
 
 try:

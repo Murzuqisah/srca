@@ -37,7 +37,7 @@ class UserService:
         
         users_db[user_id] = user_in_db
         
-        return User(**user_in_db.dict())
+        return User(**user_in_db.model_dump())
     
     @staticmethod
     async def authenticate_user(login_data: UserLogin) -> Optional[UserInDB]:
@@ -55,12 +55,12 @@ class UserService:
     @staticmethod
     async def get_user_by_id(user_id: str) -> Optional[User]:
         user = users_db.get(user_id)
-        return User(**user.dict()) if user else None
+        return User(**user.model_dump()) if user else None
     
     @staticmethod
     async def get_user_by_email(email: str) -> Optional[User]:
         user = next((u for u in users_db.values() if u.email == email), None)
-        return User(**user.dict()) if user else None
+        return User(**user.model_dump()) if user else None
 
 # Create default admin user
 async def create_default_users():
