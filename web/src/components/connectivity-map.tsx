@@ -245,7 +245,7 @@ export function ConnectivityMap({
     } else {
       const userIcon = L.divIcon({
         html: `
-          <div class="w-4 h-4 bg-blue-500 rounded-full border-2 border-white shadow-lg" style="box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);"></div>
+          <div class="w-4 h-4 bg-cyan-400 rounded-full border-2 border-white shadow-lg" style="box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);"></div>
         `,
         iconSize: [24, 24],
         className: "",

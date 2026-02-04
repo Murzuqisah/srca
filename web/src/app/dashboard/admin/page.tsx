@@ -2,11 +2,14 @@
 
 export const dynamic = 'force-dynamic'
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { AuthGuard } from "@/components/auth-guard"
+import { DashboardShell } from "@/components/dashboard/dashboard-shell"
+import { StatTile } from "@/components/dashboard/stat-tile"
+import { DashboardSkeleton } from "@/components/dashboard-skeleton"
 import {
   LineChart,
   Line,
@@ -22,32 +25,23 @@ import {
   Cell,
 } from "recharts"
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
-import { AlertCircle, Users, MapPin, Activity, Download, Signal, TrendingUp, AlertTriangle } from "lucide-react"
+import { AlertCircle, Users, MapPin, Download, Signal, AlertTriangle } from "lucide-react"
 
 import { apiClient } from "@/lib/api-client"
 import { ConnectivityMap } from "@/components/connectivity-map"
-import { ThemeSwitcher } from "@/components/theme-switcher"
 import { Badge } from "@/components/ui/badge"
-
-interface DashboardStats {
-  total_users: number
-  active_locations: number
-  alerts_today: number
-  avg_signal_strength: number
-  trend_data: Array<{ date: string; users: number; locations: number; signals: number }>
-  connectivity_data: Array<{ name: string; value: number }>
-}
+import { mapDashboardStats, type ApiDashboardStats, type UiDashboardStats } from "@/lib/api-adapters"
 
 export default function AdminDashboard() {
-  const [stats, setStats] = useState<DashboardStats | null>(null)
+  const [stats, setStats] = useState<UiDashboardStats | null>(null)
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState("overview")
 
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
-        const data = await apiClient.get<DashboardStats>("/analytics/dashboard")
-        setStats(data)
+        const data = await apiClient.get<ApiDashboardStats>("/analytics/dashboard")
+        setStats(mapDashboardStats(data))
       } catch (error) {
         console.error("Failed to fetch dashboard data:", error)
       } finally {
@@ -58,295 +52,253 @@ export default function AdminDashboard() {
     fetchDashboard()
   }, [])
 
-  const COLORS = ["#a67c52", "#8d6e4c", "#735a3a", "#b3906f", "#c0a080"]
+  const COLORS = ["#46d6c8", "#ffc46b", "#4aa3ff", "#76e08f", "#f39fa5"]
 
   // Real connectivity data for map visualization
-  const connectivityPoints = stats?.trend_data?.map((item, idx) => ({
-    latitude: -1.2921 + (idx * 0.1), // Kenya coordinates
-    longitude: 36.8219 + (idx * 0.1),
-    weight: (stats.avg_signal_strength || 0) / 100,
-  })) || []
+  const connectivityPoints = useMemo(
+    () =>
+      stats?.trend_data?.map((item, idx) => ({
+        latitude: -1.2921 + idx * 0.08,
+        longitude: 36.8219 + idx * 0.06,
+        weight: (stats.avg_signal_strength || 0) / 100,
+      })) || [],
+    [stats]
+  )
+
+  if (loading) {
+    return <DashboardSkeleton />
+  }
 
   return (
     <AuthGuard requiredRole="admin">
-      <div className="min-h-screen bg-background">
-      <main className="p-4 sm:p-6 lg:p-8">
-        {/* Header with Title and Theme Switcher */}
-        <div className="flex justify-between items-start mb-8">
-          <div>
-            <h1 className="text-3xl font-bold">Admin Dashboard</h1>
-            <p className="text-muted-foreground mt-2">System overview and network management</p>
-          </div>
-          <ThemeSwitcher />
+      <DashboardShell
+        title="Admin Command Center"
+        subtitle="Security, coverage, and operational insight in one view"
+        badge="Admin"
+      >
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <StatTile
+            title="Total Users"
+            value={stats?.total_users || 0}
+            helper="+12% from last week"
+            icon={Users}
+            tone="cyan"
+          />
+          <StatTile
+            title="Active Locations"
+            value={stats?.active_locations || 0}
+            helper="Coverage expansion"
+            icon={MapPin}
+            tone="amber"
+          />
+          <StatTile
+            title="Alerts Today"
+            value={stats?.alerts_today || 0}
+            helper="Monitor needed"
+            icon={AlertTriangle}
+            tone="rose"
+          />
+          <StatTile
+            title="Avg Signal"
+            value={`${stats?.avg_signal_strength || 0}%`}
+            helper="Excellent"
+            icon={Signal}
+            tone="emerald"
+          />
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {/* Total Users Card */}
-          <Card className="p-6 border-l-4 border-l-primary bg-card/50 backdrop-blur-sm">
-            <div className="flex justify-between items-start">
-              <div>
-                <p className="text-sm text-muted-foreground font-medium">Total Users</p>
-                <p className="text-3xl font-bold mt-2 text-foreground">{stats?.total_users || 0}</p>
-                <div className="flex items-center gap-1 mt-3">
-                  <TrendingUp className="w-3 h-3 text-green-600" />
-                  <span className="text-xs text-green-600">+12% from last week</span>
-                </div>
-              </div>
-              <div className="p-3 bg-primary/10 rounded-lg">
-                <Users className="w-6 h-6 text-primary" />
-              </div>
-            </div>
-          </Card>
+        <div className="mt-8">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+            <TabsList className="grid w-full grid-cols-4 bg-white/5">
+              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="map">Coverage Map</TabsTrigger>
+              <TabsTrigger value="users">Users</TabsTrigger>
+              <TabsTrigger value="alerts">Alerts</TabsTrigger>
+            </TabsList>
 
-          {/* Active Locations Card */}
-          <Card className="p-6 border-l-4 border-l-amber-600 bg-card/50 backdrop-blur-sm">
-            <div className="flex justify-between items-start">
-              <div>
-                <p className="text-sm text-muted-foreground font-medium">Active Locations</p>
-                <p className="text-3xl font-bold mt-2 text-foreground">{stats?.active_locations || 0}</p>
-                <div className="flex items-center gap-1 mt-3">
-                  <TrendingUp className="w-3 h-3 text-green-600" />
-                  <span className="text-xs text-green-600">+8% expansion</span>
-                </div>
-              </div>
-              <div className="p-3 bg-amber-600/10 rounded-lg">
-                <MapPin className="w-6 h-6 text-amber-600" />
-              </div>
-            </div>
-          </Card>
-
-          {/* Alerts Today Card */}
-          <Card className="p-6 border-l-4 border-l-red-600 bg-card/50 backdrop-blur-sm">
-            <div className="flex justify-between items-start">
-              <div>
-                <p className="text-sm text-muted-foreground font-medium">Alerts Today</p>
-                <p className="text-3xl font-bold mt-2 text-foreground">{stats?.alerts_today || 0}</p>
-                <Badge variant="outline" className="mt-3 text-red-600 border-red-600">
-                  <AlertTriangle className="w-3 h-3 mr-1" />
-                  Monitor needed
-                </Badge>
-              </div>
-              <div className="p-3 bg-red-600/10 rounded-lg">
-                <AlertCircle className="w-6 h-6 text-red-600" />
-              </div>
-            </div>
-          </Card>
-
-          {/* Avg Signal Card */}
-          <Card className="p-6 border-l-4 border-l-green-600 bg-card/50 backdrop-blur-sm">
-            <div className="flex justify-between items-start">
-              <div>
-                <p className="text-sm text-muted-foreground font-medium">Avg Signal Strength</p>
-                <p className="text-3xl font-bold mt-2 text-foreground">{stats?.avg_signal_strength || 0}%</p>
-                <div className="flex items-center gap-1 mt-3">
-                  <Signal className="w-3 h-3 text-green-600" />
-                  <span className="text-xs text-green-600">Excellent</span>
-                </div>
-              </div>
-              <div className="p-3 bg-green-600/10 rounded-lg">
-                <Activity className="w-6 h-6 text-green-600" />
-              </div>
-            </div>
-          </Card>
-        </div>
-
-        {/* Map and Tabs */}
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="map">Coverage Map</TabsTrigger>
-            <TabsTrigger value="users">Users</TabsTrigger>
-            <TabsTrigger value="alerts">Alerts</TabsTrigger>
-          </TabsList>
-
-          {/* Overview Tab */}
-          <TabsContent value="overview" className="space-y-6">
-            {stats?.trend_data && (
-              <Card className="p-6">
-                <h2 className="text-xl font-semibold mb-4">System Trends</h2>
-                <ChartContainer
-                  config={{
-                    users: {
-                      label: "Users",
-                      color: "hsl(var(--chart-1))",
-                    },
-                    locations: {
-                      label: "Locations",
-                      color: "hsl(var(--chart-2))",
-                    },
-                  }}
-                  className="h-[300px]"
-                >
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={stats.trend_data}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="date" />
-                      <YAxis />
-                      <ChartTooltip content={<ChartTooltipContent />} />
-                      <Legend />
-                      <Line type="monotone" dataKey="users" stroke="var(--color-users)" name="Users" />
-                      <Line type="monotone" dataKey="locations" stroke="var(--color-locations)" name="Locations" />
-                    </LineChart>
-                  </ResponsiveContainer>
-                </ChartContainer>
-              </Card>
-            )}
-
-            {stats?.connectivity_data && (
-              <div className="grid lg:grid-cols-2 gap-6">
-                <Card className="p-6">
-                  <h2 className="text-xl font-semibold mb-4">Connectivity Distribution</h2>
+            <TabsContent value="overview" className="space-y-6">
+              {stats?.trend_data && (
+                <Card className="dashboard-card p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">System Trends</p>
+                      <h2 className="mt-2 text-xl font-semibold">Users vs locations</h2>
+                    </div>
+                    <Badge className="bg-white/10 text-cyan-100">Last 30 days</Badge>
+                  </div>
                   <ChartContainer
                     config={{
-                      value: {
-                        label: "Count",
+                      users: {
+                        label: "Users",
                         color: "hsl(var(--chart-1))",
                       },
-                    }}
-                    className="h-[300px]"
-                  >
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          data={stats.connectivity_data}
-                          cx="50%"
-                          cy="50%"
-                          labelLine={false}
-                          label={({ name, value }) => `${name}: ${value}`}
-                          outerRadius={100}
-                          fill="#8884d8"
-                          dataKey="value"
-                        >
-                          {stats.connectivity_data.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                          ))}
-                        </Pie>
-                        <ChartTooltip content={<ChartTooltipContent />} />
-                      </PieChart>
-                    </ResponsiveContainer>
-                  </ChartContainer>
-                </Card>
-
-                <Card className="p-6">
-                  <h2 className="text-xl font-semibold mb-4">Network Performance</h2>
-                  <ChartContainer
-                    config={{
-                      speed: {
-                        label: "Speed (Mbps)",
+                      locations: {
+                        label: "Locations",
                         color: "hsl(var(--chart-2))",
                       },
                     }}
-                    className="h-[300px]"
+                    className="mt-6 h-[300px]"
                   >
                     <ResponsiveContainer width="100%" height="100%">
-                      <AreaChart data={stats.trend_data || []}>
-                        <defs>
-                          <linearGradient id="colorSpeed" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor="var(--color-speed)" stopOpacity={0.8} />
-                            <stop offset="95%" stopColor="var(--color-speed)" stopOpacity={0} />
-                          </linearGradient>
-                        </defs>
+                      <LineChart data={stats.trend_data}>
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="date" />
                         <YAxis />
                         <ChartTooltip content={<ChartTooltipContent />} />
-                        <Area
-                          type="monotone"
-                          dataKey="signals"
-                          stroke="var(--color-speed)"
-                          fillOpacity={1}
-                          fill="url(#colorSpeed)"
-                          name="Signal Strength"
-                        />
-                      </AreaChart>
+                        <Legend />
+                        <Line type="monotone" dataKey="users" stroke="var(--color-users)" name="Users" />
+                        <Line type="monotone" dataKey="locations" stroke="var(--color-locations)" name="Locations" />
+                      </LineChart>
                     </ResponsiveContainer>
                   </ChartContainer>
                 </Card>
-              </div>
-            )}
-          </TabsContent>
+              )}
 
-          {/* Coverage Map Tab */}
-          <TabsContent value="map" className="space-y-6">
-            <Card className="p-6">
-              <h2 className="text-xl font-semibold mb-4">Network Coverage Map</h2>
-              <ConnectivityMap
-                connectivityData={connectivityPoints}
-                showUserLocation={true}
-                showHeatmap={true}
-                height="h-96 md:h-[500px]"
-              />
-            </Card>
-          </TabsContent>
+              {stats?.connectivity_data && (
+                <div className="grid gap-6 lg:grid-cols-2">
+                  <Card className="dashboard-card p-6">
+                    <h2 className="text-lg font-semibold">Connectivity Distribution</h2>
+                    <ChartContainer
+                      config={{
+                        value: {
+                          label: "Count",
+                          color: "hsl(var(--chart-1))",
+                        },
+                      }}
+                      className="mt-6 h-[280px]"
+                    >
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie
+                            data={stats.connectivity_data}
+                            cx="50%"
+                            cy="50%"
+                            labelLine={false}
+                            label={({ name, value }) => `${name}: ${value}`}
+                            outerRadius={100}
+                            fill="#8884d8"
+                            dataKey="value"
+                          >
+                            {stats.connectivity_data.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                            ))}
+                          </Pie>
+                          <ChartTooltip content={<ChartTooltipContent />} />
+                        </PieChart>
+                      </ResponsiveContainer>
+                    </ChartContainer>
+                  </Card>
 
-          {/* Users Tab */}
-          <TabsContent value="users">
-            <Card className="p-6">
-              <div className="flex justify-between items-center mb-6">
-                <h2 className="text-xl font-semibold">User Management</h2>
-                <Button className="bg-primary text-primary-foreground hover:bg-primary/90">Add User</Button>
-              </div>
-              <div className="space-y-4">
-                <p className="text-muted-foreground">
-                  User management interface will be implemented with full CRUD operations
-                </p>
-              </div>
-            </Card>
-          </TabsContent>
+                  <Card className="dashboard-card p-6">
+                    <h2 className="text-lg font-semibold">Network Performance</h2>
+                    <ChartContainer
+                      config={{
+                        speed: {
+                          label: "Signal",
+                          color: "hsl(var(--chart-2))",
+                        },
+                      }}
+                      className="mt-6 h-[280px]"
+                    >
+                      <ResponsiveContainer width="100%" height="100%">
+                        <AreaChart data={stats.trend_data || []}>
+                          <defs>
+                            <linearGradient id="colorSpeed" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="var(--color-speed)" stopOpacity={0.8} />
+                              <stop offset="95%" stopColor="var(--color-speed)" stopOpacity={0} />
+                            </linearGradient>
+                          </defs>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="date" />
+                          <YAxis />
+                          <ChartTooltip content={<ChartTooltipContent />} />
+                          <Area
+                            type="monotone"
+                            dataKey="signals"
+                            stroke="var(--color-speed)"
+                            fillOpacity={1}
+                            fill="url(#colorSpeed)"
+                            name="Signal Strength"
+                          />
+                        </AreaChart>
+                      </ResponsiveContainer>
+                    </ChartContainer>
+                  </Card>
+                </div>
+              )}
+            </TabsContent>
 
-          {/* Reports Tab */}
-          <TabsContent value="reports">
-            <Card className="p-6">
-              <div className="flex justify-between items-center mb-6">
-                <h2 className="text-xl font-semibold">Reports</h2>
-                <Button variant="outline">
-                  <Download className="w-4 h-4 mr-2" />
-                  Export
-                </Button>
-              </div>
-              <div className="space-y-4">
-                <p className="text-muted-foreground">Connectivity reports, trends analysis, and regional breakdowns</p>
-              </div>
-            </Card>
-          </TabsContent>
-
-          {/* Alerts Tab */}
-          <TabsContent value="alerts">
-            <Card className="p-6">
-              <h2 className="text-xl font-semibold mb-6">System Alerts</h2>
-              <div className="space-y-3">
-                {[
-                  {
-                    level: "warning",
-                    title: "High Latency Detected",
-                    location: "East Africa Region",
-                    time: "2 hours ago",
-                  },
-                  { level: "info", title: "New User Registration", location: "School in Nairobi", time: "4 hours ago" },
-                  {
-                    level: "warning",
-                    title: "Signal Strength Drop",
-                    location: "West Africa Region",
-                    time: "6 hours ago",
-                  },
-                ].map((alert, idx) => (
-                  <div key={idx} className="flex gap-4 p-3 border border-border rounded-lg">
-                    <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-primary" />
-                    <div className="flex-1">
-                      <p className="font-semibold">{alert.title}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {alert.location} • {alert.time}
-                      </p>
-                    </div>
+            <TabsContent value="map" className="space-y-6">
+              <Card className="dashboard-card p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Network Coverage</p>
+                    <h2 className="mt-2 text-lg font-semibold">Live heatmap</h2>
                   </div>
-                ))}
-              </div>
-            </Card>
-          </TabsContent>
-        </Tabs>
-      </main>
-    </div>
+                  <Badge className="bg-white/10 text-cyan-100">Live</Badge>
+                </div>
+                <div className="mt-6">
+                  <ConnectivityMap
+                    connectivityData={connectivityPoints}
+                    showUserLocation={true}
+                    showHeatmap={true}
+                    height="h-96 md:h-[520px]"
+                  />
+                </div>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="users">
+              <Card className="dashboard-card p-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="text-lg font-semibold">User Management</h2>
+                  <Button className="bg-cyan-500 text-white hover:bg-cyan-400">Add User</Button>
+                </div>
+                <p className="mt-4 text-sm text-muted-foreground">
+                  Invite administrators, manage permissions, and monitor active sessions from one workspace.
+                </p>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="alerts">
+              <Card className="dashboard-card p-6">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-lg font-semibold">System Alerts</h2>
+                  <Button variant="outline" className="border-white/10 bg-white/5 text-white">
+                    <Download className="mr-2 h-4 w-4" />
+                    Export
+                  </Button>
+                </div>
+                <div className="mt-6 space-y-3">
+                  {[
+                    {
+                      title: "High latency detected",
+                      location: "East Africa region",
+                      time: "2 hours ago",
+                    },
+                    { title: "New administrator access", location: "School in Nairobi", time: "4 hours ago" },
+                    {
+                      title: "Signal strength drop",
+                      location: "West Africa region",
+                      time: "6 hours ago",
+                    },
+                  ].map((alert, idx) => (
+                    <div key={idx} className="flex gap-4 rounded-2xl border border-white/10 bg-white/5 p-4">
+                      <AlertCircle className="h-5 w-5 text-cyan-300" />
+                      <div>
+                        <p className="font-semibold">{alert.title}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {alert.location} • {alert.time}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            </TabsContent>
+          </Tabs>
+        </div>
+      </DashboardShell>
     </AuthGuard>
   )
 }
