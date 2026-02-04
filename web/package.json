@@ -10,8 +10,8 @@
     "lint:fix": "eslint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "jest",
-    "test:watch": "jest --watch",
+    "test": "node -r ./jest.preload.js ./node_modules/.bin/jest",
+    "test:watch": "node -r ./jest.preload.js ./node_modules/.bin/jest --watch",
     "analyze": "ANALYZE=true npm run build",
     "clean": "rm -rf .next out"
   },
