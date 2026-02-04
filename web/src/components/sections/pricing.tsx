@@ -12,56 +12,56 @@ export function Pricing() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              <span className="text-foreground">Plans to Stay Secure</span>
+              <span className="text-foreground">Programs for every mission</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Choose the perfect plan for your security needs. All plans include our core protection features.
+              Scale from pilot mapping to national connectivity strategy with role-based dashboards and reporting.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                name: 'Zero Standard',
-                price: '$2.99',
-                period: '/month',
+                name: 'Pilot',
+                price: 'Free',
+                period: '',
                 features: [
-                  'Secure up to 5 devices',
-                  'Basic malware protection',
-                  'Email support',
-                  'Standard VPN access'
+                  'Up to 3 districts',
+                  'Community reporting',
+                  'Basic analytics',
+                  'Email support'
                 ]
               },
               {
-                name: 'Zero Plus',
-                price: '$20.99',
-                period: '/month',
+                name: 'Growth',
+                price: 'Custom',
+                period: '',
                 popular: true,
                 features: [
-                  'Unlimited device protection',
-                  'Advanced threat detection',
+                  'Nationwide coverage',
+                  'Advanced verification',
+                  'Multi-team workspaces',
                   'Priority support',
-                  'Premium VPN servers',
-                  'Identity monitoring'
+                  'Impact reporting'
                 ]
               },
               {
-                name: 'Zero Ultimate',
-                price: '$35.99',
-                period: '/month',
+                name: 'Enterprise',
+                price: 'Contact us',
+                period: '',
                 features: [
-                  'Everything in Plus',
-                  'Business-grade security',
-                  'Dedicated account manager',
-                  'Custom security policies',
-                  'Advanced reporting'
+                  'Dedicated success team',
+                  'Custom integrations',
+                  'Data residency controls',
+                  'SLA & governance',
+                  'Advanced modeling'
                 ]
               }
             ].map((plan, idx) => (
-              <Card key={idx} className={`relative p-8 glass-card ${plan.popular ? 'border-primary-500' : ''}`}>
+              <Card key={idx} className={`relative p-8 dashboard-card ${plan.popular ? 'border-cyan-400/60' : ''}`}>
                 {plan.popular && (
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <span className="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-4 py-2 rounded-full text-sm font-semibold btn-curvy">
+                    <span className="bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 px-4 py-2 rounded-full text-sm font-semibold btn-curvy shadow-lg shadow-cyan-500/20">
                       Most Popular
                     </span>
                   </div>
@@ -76,18 +76,18 @@ export function Pricing() {
                 <ul className="space-y-4 mb-8">
                   {plan.features.map((feature, featureIdx) => (
                     <li key={featureIdx} className="flex items-center gap-3">
-                      <CheckCircle className="w-5 h-5 text-blue-400" />
+                      <CheckCircle className="w-5 h-5 text-cyan-200" />
                       <span className="text-muted-foreground">{feature}</span>
                     </li>
                   ))}
                 </ul>
                 <Button 
                   className={`w-full btn-curvy ${plan.popular 
-                    ? 'bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white border-0' 
-                    : 'glass-card hover:bg-gray-700 text-white'
+                    ? 'bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 border-0'
+                    : 'glass-card hover:bg-white/10 text-white'
                   }`}
                 >
-                  Get Started
+                  {plan.popular ? 'Talk to sales' : 'Get started'}
                 </Button>
               </Card>
             ))}

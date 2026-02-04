@@ -115,7 +115,9 @@ export default function SignupPage() {
       }))
     } catch (err) {
       // Silently fail - we have coordinates which is enough
-      console.log("[v0] Reverse geocoding failed, continuing with coordinates only")
+      if (process.env.NODE_ENV === "development") {
+        console.info("[signup] Reverse geocoding failed, continuing with coordinates only")
+      }
     }
   }
 
@@ -185,16 +187,16 @@ export default function SignupPage() {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-background flex flex-col">
-        <div className="border-b border-border">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <Link href="/" className="text-2xl font-bold text-primary">
+      <div className="min-h-screen auth-surface flex flex-col">
+        <div className="border-b border-white/10 bg-black/30 backdrop-blur">
+          <div className="max-w-7xl mx-auto px-6 py-4">
+            <Link href="/" className="text-2xl font-semibold text-white">
               SRCA
             </Link>
           </div>
         </div>
         <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8">
-          <Card className="w-full max-w-md p-8 text-center">
+          <Card className="w-full max-w-md p-8 text-center dashboard-card">
             <CheckCircle className="w-16 h-16 text-primary mx-auto mb-4" />
             <h2 className="text-2xl font-bold mb-2">Account Created!</h2>
             <p className="text-muted-foreground mb-4">
@@ -207,17 +209,17 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <div className="border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <Link href="/" className="text-2xl font-bold text-primary">
+    <div className="min-h-screen auth-surface flex flex-col">
+      <div className="border-b border-white/10 bg-black/30 backdrop-blur">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <Link href="/" className="text-2xl font-semibold text-white">
             SRCA
           </Link>
         </div>
       </div>
 
       <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12">
-        <Card className="w-full max-w-2xl p-8">
+        <Card className="w-full max-w-2xl p-8 dashboard-card">
           <div className="mb-8">
             <h1 className="text-3xl font-bold mb-2">Create Your Account</h1>
             <p className="text-muted-foreground">Join SRCA to start mapping connectivity</p>
@@ -236,7 +238,7 @@ export default function SignupPage() {
                 ? "bg-green-500/10 border border-green-500"
                 : locationData.status === "error"
                   ? "bg-amber-500/10 border border-amber-500"
-                  : "bg-blue-500/10 border border-blue-500"
+                  : "bg-cyan-500/10 border border-cyan-500"
             }`}
           >
             <MapPin
@@ -245,7 +247,7 @@ export default function SignupPage() {
                   ? "text-green-500"
                   : locationData.status === "error"
                     ? "text-amber-500"
-                    : "text-blue-500"
+                    : "text-cyan-500"
               }`}
             />
             <div className="text-sm">
@@ -260,8 +262,8 @@ export default function SignupPage() {
               )}
               {locationData.status === "requesting" && (
                 <>
-                  <p className="font-semibold text-blue-700 dark:text-blue-400">Detecting Location...</p>
-                  <p className="text-blue-600 dark:text-blue-300">
+                  <p className="font-semibold text-cyan-700 dark:text-cyan-300">Detecting Location...</p>
+                  <p className="text-cyan-600 dark:text-cyan-200">
                     Requesting access to your location for connectivity tracking
                   </p>
                 </>
@@ -394,7 +396,7 @@ export default function SignupPage() {
             <Button
               type="submit"
               disabled={loading}
-              className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+              className="w-full bg-cyan-500 text-white hover:bg-cyan-400"
             >
               {loading ? (
                 <>
@@ -410,7 +412,7 @@ export default function SignupPage() {
           <div className="mt-6 text-center">
             <p className="text-sm text-muted-foreground">
               Already have an account?{" "}
-              <Link href="/auth/login" className="text-primary font-semibold hover:underline">
+              <Link href="/auth/login" className="text-cyan-200 font-semibold hover:underline">
                 Sign In
               </Link>
             </p>

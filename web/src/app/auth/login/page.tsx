@@ -38,22 +38,20 @@ export default function LoginPage() {
   }, [email, password, router])
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      {/* Header */}
-      <div className="border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <Link href="/" className="text-2xl font-bold text-primary">
+    <div className="min-h-screen auth-surface flex flex-col">
+      <div className="border-b border-white/10 bg-black/30 backdrop-blur">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <Link href="/" className="text-2xl font-semibold text-white">
             SRCA
           </Link>
         </div>
       </div>
 
-      {/* Login Form */}
       <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12">
-        <Card className="w-full max-w-md p-8">
+        <Card className="w-full max-w-md p-8 dashboard-card">
           <div className="mb-8">
             <h1 className="text-3xl font-bold mb-2">Welcome Back</h1>
-            <p className="text-muted-foreground">Sign in to your SRCA account</p>
+            <p className="text-muted-foreground">Sign in to monitor connectivity health.</p>
           </div>
 
           {error && (
@@ -90,15 +88,15 @@ export default function LoginPage() {
               />
             </div>
 
-            <Button
-              type="submit"
-              disabled={loading || !email || !password}
-              className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
-            >
-              {loading ? (
-                <LoadingSpinner size="sm" text="Signing in..." />
-              ) : (
-                "Sign In"
+          <Button
+            type="submit"
+            disabled={loading || !email || !password}
+            className="w-full bg-cyan-500 text-white hover:bg-cyan-400"
+          >
+            {loading ? (
+              <LoadingSpinner size="sm" text="Signing in..." />
+            ) : (
+              "Sign In"
               )}
             </Button>
           </form>
@@ -106,19 +104,19 @@ export default function LoginPage() {
           <div className="mt-6 text-center">
             <p className="text-sm text-muted-foreground">
               Don't have an account?{" "}
-              <Link href="/auth/signup" className="text-primary font-semibold hover:underline">
+              <Link href="/auth/signup" className="text-cyan-200 font-semibold hover:underline">
                 Sign Up
               </Link>
             </p>
           </div>
 
-          <div className="mt-6 pt-6 border-t border-border">
+          <div className="mt-6 pt-6 border-t border-white/10">
             <p className="text-xs text-muted-foreground text-center mb-4">Other login methods coming soon</p>
             <div className="space-y-2">
-              <Button variant="outline" className="w-full bg-transparent" disabled>
+              <Button variant="outline" className="w-full bg-white/5 border-white/10 text-white" disabled>
                 Continue with Google
               </Button>
-              <Button variant="outline" className="w-full bg-transparent" disabled>
+              <Button variant="outline" className="w-full bg-white/5 border-white/10 text-white" disabled>
                 Continue with Phone
               </Button>
             </div>
