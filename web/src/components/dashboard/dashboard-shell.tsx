@@ -181,6 +181,12 @@ export function DashboardShell({
                   {apiMessage || "Some live data may not load right now."}
                 </div>
               )}
+              {apiStatus === "up" && (
+                <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs text-emerald-100">
+                  <span className="font-semibold">API online</span>
+                  {apiMessage && <span className="text-emerald-200/90">{apiMessage}</span>}
+                </div>
+              )}
             </header>
 
             <main className="px-6 py-8 lg:px-10">{children}</main>
