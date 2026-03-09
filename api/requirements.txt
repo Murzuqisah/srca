@@ -1,6 +1,6 @@
 # Core FastAPI
 fastapi==0.121.3
-uvicorn[standard]==0.38.0
+uvicorn[standard]==0.41.0
 pydantic==2.9.2
 pydantic[email]==2.9.2
 pydantic-settings==2.6.1
