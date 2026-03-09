@@ -1,9 +1,7 @@
-# Environment variables
+# Environment
 .env
 .env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*.local
 !.env.example
 
 # Python
@@ -13,44 +11,29 @@ __pycache__/
 *.so
 .Python
 build/
-develop-eggs/
 dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
-
-# Virtual environments
+.venv/
 venv/
 env/
-ENV/
-env.bak/
-venv.bak/
+.pytest_cache/
+.coverage
+htmlcov/
 
-# IDEs
+# Node
+node_modules/
+.next/
+out/
+npm-debug.log*
+yarn-debug.log*
+package-lock.json
+
+# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
-*~
-
-# OS
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
 
 # Logs
 *.log
@@ -60,41 +43,17 @@ logs/
 *.db
 *.sqlite3
 
-# Node.js
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# React build
-web/build/
-web/dist/
-
-# Coverage reports
-htmlcov/
-.coverage
-.coverage.*
-coverage.xml
-*.cover
-.hypothesis/
-.pytest_cache/
-
-# Docker
-.dockerignore
-
-# Kubernetes secrets
-kubernetes/secrets/
-
-# Temporary files
+# Temp
 *.tmp
 *.temp
 .cache/
-PR.txt
-.amazonq/*
-api/__pycache__/*
-api/.pytest_cache/*
-.env.*
-!.env.example
-README-DEPLOYMENT.md
-CLEANUP_PLAN.md
-# /docs/
+.api.pid
+.web.pid
+
+# Build
+web/build/
+web/dist/
+
+# Misc
+.dockerignore
+.amazonq/
