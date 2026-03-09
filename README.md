@@ -13,22 +13,35 @@ SRCA provides real-time network analysis, USSD reporting (*123*1#), SMS alerts, 
 ## Quick Start
 
 ### Development
-\`\`\`bash
-git clone <repository-url>
-cd srca
-./dev.sh
-\`\`\`
+```bash
+npm run dev
+```
 
-### Production Build
-\`\`\`bash
-./prod.sh
-\`\`\`
+### Production
+```bash
+npm run build
+npm start
+```
 
 ### Access Points
 - **Web App**: http://localhost:3000
+- **Modern Dashboard**: http://localhost:3000/dashboard/modern
 - **API**: http://localhost:8000
 - **API Docs**: http://localhost:8000/docs
 - **USSD**: *123*1#
+
+## NPM Commands
+
+```bash
+npm run dev          # Start both API and web in development
+npm start            # Start both in production
+npm run build        # Build web application
+npm test             # Run all tests
+npm run lint         # Lint frontend code
+npm run lint:fix     # Auto-fix linting issues
+npm run setup        # Install all dependencies
+npm run clean        # Clean build artifacts
+```
 
 ## Key Features
 
@@ -38,28 +51,95 @@ cd srca
 - **SMS Alerts**: Africa's Talking API integration
 - **Multi-User**: Government, NGO, Community, School dashboards
 - **Analytics**: Comprehensive reporting and trends
+- **Modern UI**: Environmental monitoring-inspired design
 
-## Important Notes
+## Setup
 
-- **Auth persistence**: The current user store is in-memory for local development. For production, replace it with a database-backed implementation.
+### 1. Install Dependencies
+```bash
+npm run setup
+```
+
+### 2. Configure Environment
+```bash
+cp .env.example .env
+# Edit .env with your API keys
+```
+
+Required variables:
+- `SECRET_KEY` - Generate: `openssl rand -hex 32`
+- `GEMINI_API_KEY` - From Google AI Studio
+- `AT_API_KEY` - From Africa's Talking
+
+### 3. Start Services
+```bash
+npm run dev
+```
+
+## New UI Components
+
+### MetricCard
+```tsx
+import { MetricCard } from '@/components/ui/metric-card';
+import { Radio } from 'lucide-react';
+
+<MetricCard
+  title="Network Coverage"
+  value="72%"
+  change={5.2}
+  trend="up"
+  icon={Radio}
+  color="blue"
+/>
+```
+
+### StatusIndicator
+```tsx
+import { StatusIndicator } from '@/components/ui/status-indicator';
+
+<StatusIndicator status="online" label="System Online" />
+```
+
+### DataChart
+```tsx
+import { DataChart } from '@/components/ui/data-chart';
+
+<DataChart title="Coverage Trend" subtitle="24-hour data">
+  {/* Your chart component */}
+</DataChart>
+```
 
 ## Architecture
 
-\`\`\`
+```
 srca/
-├── api/          # FastAPI backend
-├── web/          # Next.js frontend
-├── docs/         # Documentation
-├── dev.sh        # Development script
-├── prod.sh       # Production script
-└── start.sh      # Advanced startup script
-\`\`\`
+├── api/                    # FastAPI backend
+│   ├── core/              # Auth, config, middleware
+│   ├── models/            # Database models
+│   ├── routes/            # API endpoints
+│   ├── services/          # Business logic
+│   └── tests/             # API tests
+├── web/                    # Next.js frontend
+│   ├── src/
+│   │   ├── app/           # Pages and routes
+│   │   ├── components/    # React components
+│   │   │   └── ui/        # Modern UI components
+│   │   └── hooks/         # Custom hooks
+│   └── tests/             # Frontend tests
+├── docs/                   # Documentation
+├── package.json           # Root npm scripts
+└── .env.example           # Environment template
+```
 
 ## Documentation
 
-- **[User Guide](docs/USER_GUIDE.md)** - For all user types
-- **[Developer Guide](docs/DEVELOPER.md)** - Setup and development
+- **[Error Analysis](docs/ERROR_ANALYSIS_AND_FIX_PLAN.md)** - Complete error breakdown
+- **[Implementation Guide](docs/IMPLEMENTATION_GUIDE.md)** - Step-by-step setup
+- **[Fix Summary](docs/FIX_SUMMARY.md)** - What was fixed
+- **[Project Status](docs/PROJECT_STATUS.md)** - Current status
 - **[API Documentation](docs/API.md)** - API reference
+- **[User Guide](docs/USER_GUIDE.md)** - For all user types
+- **[Developer Guide](docs/DEVELOPER.md)** - Development setup
 - **[Deployment Guide](docs/DEPLOYMENT.md)** - Production deployment
 
 ## Technology Stack
@@ -75,6 +155,32 @@ srca/
 - **TypeScript** - Type safety
 - **Tailwind CSS** - Styling
 - **Leaflet** - Interactive maps
+- **Recharts** - Data visualization
+- **Framer Motion** - Animations
+
+## Testing
+
+```bash
+# Run all tests
+npm test
+
+# API tests only
+cd api && python -m pytest tests/ -v
+
+# Frontend tests only
+cd web && npm test
+```
+
+## Recent Updates
+
+### Version 2.0 (Latest)
+- ✅ Fixed all critical errors (deprecated APIs, config conflicts)
+- ✅ Modern UI redesign with environmental monitoring aesthetic
+- ✅ New components: MetricCard, StatusIndicator, DataChart, ErrorBoundary
+- ✅ Unified npm commands for development workflow
+- ✅ Comprehensive documentation and guides
+- ✅ Clean .gitignore structure
+- ✅ Grouped git commits
 
 ## Contributing
 
@@ -97,8 +203,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Acknowledgments
 
-Built for African rural communities with love
+Built for African rural communities with love ❤️
 
 - **Africa's Talking** - SMS/USSD services
 - **Google Vertex AI** - AI/ML capabilities
 - **OpenStreetMap** - Mapping data
+- **Dribbble** - UI design inspiration
