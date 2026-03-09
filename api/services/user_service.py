@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from fastapi import HTTPException, status
 from core.auth import auth_manager
@@ -32,7 +32,7 @@ class UserService:
             organization=user_data.organization,
             location=user_data.location,
             hashed_password=hashed_password,
-            created_at=datetime.utcnow()
+            created_at=datetime.now(timezone.utc)
         )
         
         users_db[user_id] = user_in_db
@@ -49,7 +49,7 @@ class UserService:
             return None
         
         # Update last login
-        user.last_login = datetime.utcnow()
+        user.last_login = datetime.now(timezone.utc)
         return user
     
     @staticmethod
@@ -77,7 +77,7 @@ async def create_default_users():
             role=UserRole.ADMIN,
             organization="SRCA",
             hashed_password=hashed_password,
-            created_at=datetime.utcnow()
+            created_at=datetime.now(timezone.utc)
         )
         
         users_db[user_id] = admin_user
