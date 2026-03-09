@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "pylon": {
+      "type": "http",
+      "url": "http://127.0.0.1:27681/mcp"
+    },
+    "firebase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "firebase-tools@latest",
+        "experimental:mcp",
+        "--only",
+        "auth,firestore"
+      ]
+    }
+  }
+}

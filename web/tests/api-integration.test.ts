@@ -3,7 +3,7 @@
  * Tests all frontend-backend connections
  */
 
-import { apiClient } from '@/lib/api-client';
+import { apiClient } from '../lib/api-client';
 
 // Mock fetch for testing
 global.fetch = jest.fn();

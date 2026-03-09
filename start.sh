@@ -58,21 +58,21 @@ install_dependencies() {
 start_postgresql() {
     log "Starting PostgreSQL..."
     
-    # # Try Docker first
-    # if command -v docker &> /dev/null; then
-    #     if ! docker ps | grep -q srca-postgres; then
-    #         if docker ps -a | grep -q srca-postgres; then
-    #             docker start srca-postgres
-    #         else
-    #             docker run -d --name srca-postgres -p 5432:5432 -e POSTGRES_DB=srca -e POSTGRES_USER=srca -e POSTGRES_PASSWORD=srca postgres:15 2>/dev/null || {
-    #                 warn "Docker not available or permission denied"
-    #                 return 1
-    #             }
-    #         fi
-    #     fi
-    #     log "PostgreSQL running on Docker"
-    #     return 0
-    # fi
+    # Try Docker first
+    if command -v docker &> /dev/null; then
+        if ! docker ps | grep -q srca-postgres; then
+            if docker ps -a | grep -q srca-postgres; then
+                docker start srca-postgres
+            else
+                docker run -d --name srca-postgres -p 5432:5432 -e POSTGRES_DB=srca -e POSTGRES_USER=srca -e POSTGRES_PASSWORD=srca postgres:15 2>/dev/null || {
+                    warn "Docker not available or permission denied"
+                    return 1
+                }
+            fi
+        fi
+        log "PostgreSQL running on Docker"
+        return 0
+    fi
     
     # Try system service
     if command -v systemctl &> /dev/null; then
