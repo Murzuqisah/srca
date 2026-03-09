@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 import asyncio
+import os
+from dotenv import load_dotenv
 
 from models.database import Base
 from sqlalchemy.ext.asyncio import create_async_engine
 
-DATABASE_URL = "postgresql+asyncpg://postgres:password@localhost:5432/srca_db"
+load_dotenv()
+
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "postgresql+asyncpg://postgres:password@localhost:5432/srca_db"
+)
 
 
 async def init_database():
