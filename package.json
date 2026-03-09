@@ -1,0 +1,30 @@
+{
+  "name": "srca",
+  "version": "2.0.0",
+  "description": "Smart Rural Connectivity Assist - AI-powered connectivity mapping",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "cd api && python3 main.py",
+    "dev:web": "cd web && npm run dev",
+    "build": "cd web && npm run build",
+    "start": "concurrently \"npm run start:api\" \"npm run start:web\"",
+    "start:api": "cd api && python3 main.py",
+    "start:web": "cd web && npm start",
+    "test": "concurrently \"npm run test:api\" \"npm run test:web\"",
+    "test:api": "cd api && python3 -m pytest tests/ -v",
+    "test:web": "cd web && npm test -- --watchAll=false",
+    "lint": "cd web && npm run lint",
+    "lint:fix": "cd web && npm run lint:fix",
+    "format": "cd web && npm run format",
+    "clean": "rm -rf web/node_modules web/.next api/__pycache__ api/.pytest_cache .venv",
+    "setup": "npm install && cd web && npm install && cd ../api && pip install -r requirements.txt"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
